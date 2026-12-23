@@ -1,5 +1,7 @@
 # When all the arms take the same side
 
+![MuJoCo render of the simulated task: four planar arms, each passing its own bar on the same side on the way to its own goal.](docs/assets/narm_mujoco.png)
+
 A solo simulation study comparing two robot-learning policies, flow matching and a two-step regression policy (MIP), on teams of 1 to 8 planar arms, with the analysis plan fixed before the main runs.
 
 **TL;DR.** In a 2D multi-arm task, when all demonstrated arms pass their obstacle on the same side, with each arm's own demonstration distribution unchanged, the per-arm success of a centralized two-step regression policy (MIP) is higher than with independent sides by **17 percentage points** on average in four 2- and 4-arm setups, and by **23 and 27 points** in two 8-arm setups.
@@ -26,9 +28,18 @@ The practical point: a policy comparison on multi-robot data can change with how
 
 *Rendered in MuJoCo (simulation only; no physical robot was used), in real time: expert demonstrations for 4 arms with 4 links each, no trained policy. Each arm steers its tip around its own bar to its own goal, and the arms do not interact. The two demonstration sets share goals and start poses and differ only in the sides taken. [Higher-quality MP4](docs/assets/narm_mujoco.mp4).*
 
-![A 4-link planar arm at its start pose, with two expert paths going above and below a bar to the goal.](docs/assets/narm_scene.png)
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/narm_scene.png" alt="A 4-link planar arm at its start pose, with two expert paths going above and below a bar to the goal."></td>
+<td width="50%"><img src="docs/assets/narm_demos.gif" alt="Top-down schematic animation: with independent sides two arms pass above the bar and two below; with the same side all four pass above."></td>
+</tr>
+<tr>
+<td><em>One arm in detail. Only the arm tip must avoid the bar; the links may cross it.</em></td>
+<td><em>The same episode as a top-down schematic.</em></td>
+</tr>
+</table>
 
-*One arm in detail. Only the arm tip must avoid the bar; the links may cross it. Drawn by `scripts/narm_fig_scene.py`; the animation by `scripts/narm_render_mujoco.py`. Both use expert demonstrations only (no trained policy).*
+*The MuJoCo images are drawn by `scripts/narm_render_mujoco.py` and the schematics by `scripts/narm_fig_scene.py`. All of them use expert demonstrations only (no trained policy).*
 
 ## Key findings
 

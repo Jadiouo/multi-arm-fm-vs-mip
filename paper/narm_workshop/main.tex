@@ -289,10 +289,17 @@ The literature search for work at fixed total action dimension is recorded in th
 
 \subsection*{B. Environment, demonstrations and training}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/narm_mujoco.png}
+\caption{MuJoCo rendering (illustration only): four $k=4$ arms in a same-side expert demonstration, drawn apart; each has its own bar and goal, and only the end effector must avoid the bar. Colours are cosmetic.}
+\label{fig:render}
+\end{figure}
+
 How exactly were the task, the demonstrations and the policies set up (Sec.~\ref{sec:method})?
 
 \emph{Arms and control.}
-Each arm is a planar chain of $k$ equal links (total length 1, joint limits $\pm2.8$ rad) simulated in MuJoCo with time step 0.005\,s, ten sub-steps per control step of 0.05\,s, and no gravity; links do not collide with anything.
+Each arm is a planar chain of $k$ equal links (total length 1, joint limits $\pm2.8$ rad) simulated in MuJoCo (Fig.~\ref{fig:render}) with time step 0.005\,s, ten sub-steps per control step of 0.05\,s, and no gravity; links do not collide with anything.
 Joints are driven by velocity actuators (gain 20, command range $\pm3$ rad/s, armature 0.02); an action is the vector of normalized joint-velocity commands in $[-1,1]^k$.
 An episode has $T=60$ control steps.
 
