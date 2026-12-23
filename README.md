@@ -22,13 +22,13 @@ The practical point: a policy comparison on multi-robot data can change with how
 - **Same-side demonstrations.** All arms follow arm 1's side. Each single arm still goes above and below equally often, regardless of its goal.
 - **Methods.** FM is flow matching with 20 integration steps. MIP (Minimal Iterative Policy, Pan et al.) is a regression policy that runs its network twice.
 
-![Four arms following expert demonstrations: with independent sides two pass above the bar and two below; with same side all four pass above.](docs/assets/narm_demos.gif)
+![Side-by-side MuJoCo animation of four planar arms rounding their bars: with independent sides two pass on one side and two on the other; with the same side all four pass on one side.](docs/assets/narm_mujoco.gif)
 
-*Expert demonstrations for 4 arms with 4 links each. Each arm steers its tip around its own bar to its own goal; the two demonstration sets share goals and start poses and differ only in the sides taken.*
+*Rendered in MuJoCo (simulation only; no physical robot was used), in real time: expert demonstrations for 4 arms with 4 links each, no trained policy. Each arm steers its tip around its own bar to its own goal, and the arms do not interact. The two demonstration sets share goals and start poses and differ only in the sides taken. [Higher-quality MP4](docs/assets/narm_mujoco.mp4).*
 
 ![A 4-link planar arm at its start pose, with two expert paths going above and below a bar to the goal.](docs/assets/narm_scene.png)
 
-*One arm in detail. Only the arm tip must avoid the bar; the links may cross it. Drawn by `scripts/narm_fig_scene.py` from expert demonstrations only (no trained policy).*
+*One arm in detail. Only the arm tip must avoid the bar; the links may cross it. Drawn by `scripts/narm_fig_scene.py`; the animation by `scripts/narm_render_mujoco.py`. Both use expert demonstrations only (no trained policy).*
 
 ## Key findings
 
@@ -122,7 +122,7 @@ It matched the side the arm actually took in **0.4994** of 48,580 arm-episodes: 
 
 ## Honest limitations
 
-1. **A 2D toy.** A thin bar, scripted demonstrations, arms that never interact, one centralized policy, at most 8 arms.
+1. **A 2D toy, in simulation only.** No physical robot was used. A thin bar, scripted demonstrations, arms that never interact, one centralized policy, at most 8 arms.
 2. **One operating point.** A single start-position noise level, chosen with the sign of a pilot result in view.
 3. **One setting per method.** Learning rate fixed at 1e-3 (varied at one cell only). FM also has the larger network, twice the training steps and 20 passes per action chunk against MIP's 2.
 4. **Mechanism unexplained.** It is not known why MIP's success rises under same-side demonstrations.
