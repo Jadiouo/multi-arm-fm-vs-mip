@@ -1,0 +1,59 @@
+{
+ "integrity": {
+  "n_rows": 600,
+  "n_unique": 600,
+  "duplicates": 0,
+  "extra": [],
+  "bar_half_values": [
+   0.16
+  ],
+  "T_values": [
+   60
+  ],
+  "steps_values": [
+   24000
+  ],
+  "eval_eps": [
+   100
+  ],
+  "expert_min": 1.0
+ },
+ "C1": false,
+ "C2": false,
+ "C3": true,
+ "auc_slope": [
+  -0.3080774761077788,
+  -0.3289927590484353,
+  -0.28717453905600004
+ ],
+ "n90_slope": [
+  2.8826066131278627,
+  2.8228088450900626,
+  2.8826066131278627
+ ],
+ "delta_slope": [
+  -0.10758671412600543,
+  -0.14822870781089711,
+  -0.06426158174413829
+ ],
+ "diag": {
+  "D1": {
+   "goal \u7576\u96dc\u6e4a": 5,
+   "\u90e8\u5206\uff0f\u4e0d\u78ba\u5b9a": 3
+  },
+  "D3": {
+   "\u56de\u6b78\u5d29\u6f70\u4f9d\u8cf4\u8d77\u9ede\u7121\u6296\u52d5": 4
+  },
+  "D4": {
+   "\u5d29\u6f70\u4e0d\u662f\u6b20\u64ec\u5408": 2
+  }
+ },
+ "meta": {
+  "git_sha": "82c6928c9489516e8a4c8335ec25398a7f14acf4",
+  "git_dirty": false,
+  "argv": [
+   "scripts/analyze_s1a.py"
+  ],
+  "torch_version": "2.14.1+cpu"
+ }
+}

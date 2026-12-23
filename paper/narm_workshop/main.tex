@@ -1,0 +1,1130 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.16}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{url}
+\setlength{\textfloatsep}{3pt plus 2pt minus 2pt}
+\setlength{\floatsep}{3pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
+
+% numbers and intervals are copied digit for digit from the canonical tables
+\newcommand{\n}[1]{\ensuremath{#1}}
+\newcommand{\ci}[2]{\ensuremath{[#1,\,#2]}}
+\newcommand{\FM}{\ensuremath{\mathrm{FM}}}
+\newcommand{\MIP}{\ensuremath{\mathrm{MIP}}}
+\newcommand{\rhoz}{\rho_0}
+\newcommand{\sameside}{under the same-side rule}
+\newcommand{\Sameside}{Under the same-side rule}
+
+\begin{document}
+
+\title{When All Demonstrated Arms Take the Same Side, a Two-Step Regression Policy Improves:\\
+A Multi-Arm Testbed at Fixed Action Dimension}
+
+\author{\IEEEauthorblockN{Hao-Ting Ho}}
+
+\maketitle
+
+\begin{abstract}
+Does a policy comparison change when each arm's own demonstrations keep their distribution and only their agreement changes?
+On 1--8 planar arms passing a bar, we compared flow matching (\FM)~\cite{lipman2023} with \MIP~\cite{pan2025}, a two-step regression policy.
+In a pre-specified secondary contrast, \FM's advantage is lower when demonstrations send all arms to the same side; post hoc, \MIP's per-arm success rises from 0.736 to 0.907, and \FM's, already 0.943, by 0.033; that drop's size is scale-dependent.
+The pre-specified main question, how \FM's advantage varies with arm count at fixed action dimension, is undetermined, although \FM{} leads in all 11 independent-demonstration configurations; we chose our focus after seeing both results.
+Seven additional experiments with pre-written rules add: the rise persists at 8 arms, where at one configuration same-side \MIP{} is above \FM{} (not predicted) and failed \FM{} episodes never split arms across sides before the bar; one-arm-in, one-arm-out \MIP{} averages 0.72 (centralized: 0.75 independent, 0.92 same-side); post hoc, same-side \MIP's first pass puts all arms on one side in 0.50--0.78 of episodes by arm count, the second adding 0.10--0.18; at one cell, the larger \MIP's low-success group is gone at lower learning rates (rule: cannot tell).
+We suggest reporting cross-robot demonstration correlation.
+\end{abstract}
+
+\section{Introduction}
+
+Demonstrations of a robot team can be correlated across robots.
+We ask whether a comparison between two policies changes when only this correlation changes, while each robot's own demonstrations keep the same distribution.
+We compare flow matching (\FM) with the Minimal Iterative Policy (\MIP)~\cite{pan2025}, a two-step regression policy, and call the difference in their success the advantage $G$.
+The arms do not touch and we recommend no policy for a robot team, only that comparisons on multi-robot data report this correlation, since changing only it changed the comparison here (Sec.~\ref{sec:dc}).
+
+The testbed was built for another question: does a generative policy such as Diffusion Policy~\cite{chi2023} keep its advantage over regression when a fixed total action dimension $D=N{\times}k$ is divided among more arms $N$, each with $k$ links, or does the advantage depend on $D$ alone?
+We found no study that holds $D$ fixed while comparing generative and regression policies (search record in the supplementary repository), and an earlier single-arm testbed (Supplementary~A) cannot answer this: there $D$ moved with other task properties.
+
+The analysis plan, frozen before the main runs, registered this as the one primary question, read through the slope $\theta$ of $G$ on $\ln N$ at fixed $D$, with three competing predictions (Sec.~\ref{sec:theta}).
+It also registered a secondary contrast between independent demonstrations and same-side ones, in which all arms pass the bar on the same side; under both, each arm passes either side equally often, independently of its goal.
+The primary question came out undetermined.
+The secondary contrast, planned as a test of whether the arms' joint choice of sides changes $G$, is the clearer result, and we make it the focus of this paper; that choice was made after we had seen both results.
+We then ran seven additional experiments, five of them on this contrast, each with its predictions and reading rules written down before the run (Supplementary~I): the rise persists at 8 arms, \MIP{} that sees and outputs one arm stays below the same-side level, and, post hoc, \FM's extra same-side failures at $(8,4)$, $n\ge800$, are timeouts past the bar, not split arms (Secs.~\ref{sec:dc} and~\ref{sec:disc}).
+
+We make two contributions.
+\begin{enumerate}
+\item A multi-arm testbed with the total action dimension held fixed, a complete specification, and an analysis plan frozen before the main runs (Supplementary~A--C).
+\item A secondary result: under same-side demonstrations, post hoc, \MIP's own success rises (+0.17, also for a larger \MIP) while \FM{} is already near its ceiling; in the pre-specified contrast \FM's advantage is lower; the size of the change depends on the scale. The rise persists at 8 arms, where at one configuration same-side \MIP{} ends above \FM, which we did not predict (Sec.~\ref{sec:dc}).
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+Pan et al.~\cite{pan2025} attribute the advantage of flow-based policies to supervised iterative computation with injected stochasticity; their \MIP{} uses two iterations and deterministic inference.
+Mazza et al.~\cite{mazza2026} estimate little conditional multimodality in standard benchmarks, and Zhou et al.~\cite{zhou2026} point to heavy-tailed, state-dependent residuals.
+None of the three predicts a dependence on $D$ or $N$, or on whether the arms' demonstrations agree, and we test none of them.
+Multi-agent or factored diffusion policies couple independently trained single-robot policies~\cite{peters2026}, factor the task rather than the agents~\cite{mitra2026}, or run a decentralized policy per robot~\cite{vatnsdal2025}; none reports a comparison at fixed total action dimension.
+
+\section{Testbed and Design}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=0.28cm,>=stealth,font=\footnotesize]
+  \foreach \yy/\lab/\up in {2.6/{arm 1}/1, 1.3/{arm 2}/-1, -0.9/{arm $N$}/1} {
+    % links
+    \draw[thick] (0,\yy) -- (0.45,\yy+0.18) -- (0.9,\yy-0.07) -- (1.2,\yy);
+    \fill (0,\yy) circle (1.6pt);
+    \fill (0.45,\yy+0.18) circle (1.3pt);
+    \fill (0.9,\yy-0.07) circle (1.3pt);
+    \draw (1.2,\yy) circle (1.8pt);
+    \node[anchor=east] at (-0.1,\yy) {\lab};
+    % thin bar
+    \draw[line width=1.6pt] (2.0,\yy-0.42) -- (2.0,\yy+0.42);
+    % goal
+    \node at (3.0,\yy) {$\star$};
+    % chosen side
+    \draw[dashed,->] (1.25,\yy) .. controls (1.6,\yy+\up*0.6) and (2.4,\yy+\up*0.6) .. (2.9,\yy);
+  }
+  \node[inner sep=0pt] at (0.6,0.55) {$\vdots$};
+  \node[inner sep=0pt] at (2.0,0.55) {$\vdots$};
+  \node[anchor=south] at (2.0,3.15) {thin bar};
+  \node[anchor=south] at (3.0,3.15) {goal};
+  \node[anchor=south] at (1.2,3.15) {start};
+  \node[draw,rounded corners,inner sep=2.5pt] at (1.5,-2.75) {one centralized policy, $a\in\mathbb{R}^{N\times k}$, $D=N{\times}k$};
+\end{tikzpicture}
+\caption{Environment schematic. $N$ identical planar $k$-link arms start at the same nominal end-effector position, pass a thin bar on one side, and reach a goal. Dashed arrows: one side per arm, independent or shared (same-side demonstrations).}
+\label{fig:env}
+\end{figure}
+
+\emph{Task.}
+$N$ identical planar arms with $k$ links each, driven by one centralized policy of dimension $D=N{\times}k$, must each pass a thin bar on one of its two sides and reach its own goal (Fig.~\ref{fig:env}; the arms never interact).
+Both policies are MLPs that predict 16-step action chunks~\cite{zhao2023,chi2023}, execute 8 and replan from all arms' observations ($N(k{+}4)=D+4N$ inputs); \FM{} samples with 20 integration steps and \MIP{} makes two passes, in the simplified form of its authors' code (equations and all settings in Supplementary~B).
+Independent demonstrations draw each arm's side alone; same-side demonstrations send all arms to the side of arm~1, a rule for generating demonstrations rather than a physical interaction.
+Each arm starts at one nominal end-effector position, scattered by a start-scatter level $\rhoz=0.017$.
+
+\emph{Design.}
+We fix $D$ at 8, 16 and 32 and divide it as $(N,k)$ with $N\in\{1,2,4,8\}$, $k\ge2$, giving 11 configurations (listed in Supplementary~D).
+Each runs at $n\in\{50,200,800,3200\}$ demonstrations (episodes), with 12 seeds and 300 evaluation episodes per policy.
+Four configurations, $(2,8),(4,4),(2,16),(4,8)$, also run with same-side demonstrations; $(8,2)$ and $(8,4)$ were added later with same-side demonstrations (Sec.~\ref{sec:dc}).
+\FM{} and \MIP{} each use one setting tuned on a separate grid (Supplementary~C).
+
+\emph{Measures.}
+An arm succeeds if it reaches its goal without touching the bar, and per-arm success $y$ is the fraction of arms that succeed (the expert succeeded in every episode, so we report raw rates).
+For each seed, the area under the curve (AUC) of per-arm success against $\ln n$ is the trapezoid average $\mathrm{AUC}=(y_{50}+2y_{200}+2y_{800}+y_{3200})/6$, and the advantage is $G=\mathrm{AUC}_{\FM}-\mathrm{AUC}_{\MIP}$.
+A configuration is \emph{at the \FM{} ceiling} when \FM's per-arm success, averaged over the four $n$, is at least 0.95; there $G\le1-\mathrm{AUC}_{\MIP}$, so $G$ cannot show \FM's advantage growing (5 of 11: the whole $D=8$ block, $(1,16)$ and $(2,8)$).
+The slope $\theta$ is the least-squares slope of $G$ on $\ln N$ with one intercept per $D$ and one value per seed; $\theta_8,\theta_{16},\theta_{32}$ are the slopes within each $D$.
+The same-side contrast $\Delta_C$ is the same-side minus independent difference of $G$ over the four paired configurations; its primary form uses adjacent-pair success (adjacent arms both succeed and, with same-side demonstrations, pass on the same side), and a per-arm version has no side condition.
+The rule for $\theta$ sorts its interval into four categories with a band of $\pm0.04$, and returns ``undetermined (sign depends on $D$)'' when two $D$ blocks have intervals that exclude 0 with opposite signs; $\Delta_C$ is read against $\pm0.10$ (pair) or $\pm0.06$ (per arm) (Supplementary~C).
+Intervals are 95\% $t$ intervals over 12 seeds, conditional on the configurations run.
+The labels pre-specified, follow-up, post hoc and additional are defined in Supplementary~A.
+
+\section{Results}
+
+\subsection{\MIP's success rises under same-side demonstrations}
+\label{sec:dc}
+
+\emph{Registered result.}
+\Sameside, \FM's advantage is lower than under independent demonstrations: $\Delta_C=\n{-0.1384}$ \ci{-0.1453}{-0.1316} per arm (band $\pm0.06$) and $\n{-0.2843}$ \ci{-0.2931}{-0.2755} on adjacent-pair success (band $\pm0.10$), both entirely beyond their bands (design-time equivalence power $0.90$--$0.93$, or $0.51$ with $1.4$ times noisier same-side runs; Supplementary~C).
+We read the per-arm version first, which has no side condition (Supplementary~E); the choice changes no outcome.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/narm_sameside.pdf}
+\caption{Post hoc, with an additional experiment at 8 arms: per-arm success (AUC) of \FM{} and \MIP{} with independent (hollow) and same-side (filled) demonstrations, at the four paired configurations and their mean, and at $(8,2)$ and $(8,4)$ (additional experiment: new same-side runs against the published independent runs); bars are 95\% $t$ intervals over 12 seeds; arrows run from independent to same-side; dotted line at 0.95. At $(8,4)$ \FM's AUC rises although its success at $n=800$ and $3200$ falls. Values: Supplementary~E and I.}
+\label{fig:ss}
+\end{figure}
+
+\emph{What moved.}
+Post hoc, averaged over the four paired configurations, \MIP's per-arm AUC rises from $0.7360$ to $0.9071$ ($+0.1711$ \ci{+0.1639}{+0.1783}) and \FM's from $0.9429$ to $0.9756$ ($+0.0327$ \ci{+0.0307}{+0.0347}; Fig.~\ref{fig:ss}).
+\MIP's rise is $+0.14$ to $+0.20$ in each configuration, every interval above 0.
+\MIP-L, \MIP{} given \FM's width and training steps, rises by about as much ($+0.1691$ \ci{+0.1627}{+0.1756}).
+So the part of $\Delta_C$ that \FM's ceiling cannot compress is \MIP's own rise; we attribute no mechanism to it.
+
+\emph{Eight arms (additional experiment E2).}
+We added same-side demonstrations at $(8,2)$ and $(8,4)$ (both methods, 12 seeds; prediction and reading rule written before the runs, Supplementary~I).
+\MIP's rise against the published independent runs of the same seeds, averaged over the two configurations and $n\in\{200,800\}$, is $\n{0.2135}$ \ci{0.2081}{0.2188}, by the same measure $0.1456$ at 2 arms and $0.1945$ at 4; we had predicted about $0.22$, and the rule for ``the rise is still there'' returns ``consistent with'' (Fig.~\ref{fig:ss}).
+We did not predict that at $(8,4)$ \MIP{} ends above \FM{} at $n=800$ and $3200$ (failure rates $0.015$ and $0.014$ against $0.121$ and $0.135$, in 12 of 12 seeds); there \FM{} itself fails more often than with independent demonstrations ($0.085$, $0.091$), while at $(8,2)$ \FM{} stays ahead.
+We retrained that same-side \FM{} and recorded its paths (additional experiment D2): none of $2{,}434$ failed episodes has arms on both sides of the bar at replanning step 16 or 24 (we had predicted a share of at most $0.10$), and for ``most failed episodes are split'' the rule returns ``inconsistent with''.
+Failed arms are about half collisions and half timeouts; post hoc, all $1{,}894$ timed-out arms passed the bar on their episode's common side and narrowly missed the goal (median closest distance $0.0275$, tolerance $0.02$), and \FM's collisions alone ($0.0636$, $0.0675$) exceed all of \MIP's failures.
+So ``\FM{} leads in every configuration'' holds with independent demonstrations only, and two configurations are too few to read a trend in arm count.
+
+\emph{The size depends on the scale.}
+\FM{} has little room: its independent level is $0.057$ below 1 on average, so its level can rise only a little, and the size of $\Delta_C$ is partly set by where \FM{} starts.
+Post hoc, on a log-odds scale (log of success over failure, \FM{} minus \MIP) the four-configuration mean change in advantage is still negative ($\n{-0.2274}$ \ci{-0.3175}{-0.1373}), but its direction differs by configuration: positive at $(2,8)$ ($+0.40$), near zero at $(4,4)$ ($+0.01$), negative at $(2,16)$ and $(4,8)$ ($-0.23$, $-1.09$).
+On the log of the ratio of error rates the mean change has an interval that includes 0 at the main floor on the error rate and lies below 0 at a larger one (Supplementary~E).
+We therefore report the direction of $\Delta_C$ as registered and do not read its size as a property of \FM.
+
+\emph{Do the other arms' observations matter? (additional experiment E1).}
+We retrained \MIP{} at the four paired configurations and replaced the other arms' observations, at each replanning step, by those of another episode (Supplementary~I).
+Trained on same-side demonstrations, \MIP's success falls from $0.916$ to $0.525$; trained on independent ones, from $0.750$ to $0.679$.
+We expected both pre-written rules to return ``consistent with''; they return ``these data cannot tell'', as in both variants (the second holds the other arms still) the independent-demonstration control fell by more than its pre-set gate allows.
+The test cannot say whether what matters is the side those inputs reveal or inputs outside the training range.
+
+\emph{Per configuration and other policies.}
+At $(4,8)$ the two methods end close under same-side demonstrations: per-arm AUC $0.9507$ for \FM{} against $0.9398$ for \MIP{} (at $n=800$ \MIP's failure rate is already the lower, $0.032$ against $0.053$), and on adjacent-pair success \MIP's AUC is not below \FM's, with overlapping intervals (Supplementary~E).
+In one configuration, exploratory with 4 seeds, a diffusion policy (DDPM-v) goes the other way: at $(4,4)$ its per-arm success falls under same-side demonstrations ($0.953$ to $0.793$ at $n=200$; $0.952$ to $0.756$ at $n=800$), while \FM, \MIP{} and HT-Policy rise (Supplementary~G).
+So ``same-side demonstrations make the task easier for every method'' is not supported, and we do not explain the difference.
+
+\subsection{\MIP's success falls with more demonstrations and more steps}
+\label{sec:mipn}
+
+Under independent demonstrations, \MIP's per-arm success at $n=3200$ is lower than at $n=800$ in all 11 configurations, and so is \MIP-L's (Supplementary~F).
+Post hoc and exploratory, the fall from $n=800$ to $n=3200$ is mostly collisions with the bar: in the 7 configurations where \MIP's success falls by at least 0.05, the rise in collisions is at least 80\% of the fall in all 7 (\MIP-L: 9 of 10; \MIP{} retrained with four times the steps at $n=3200$: 4 of 6).
+Four times the steps gives a lower late-training loss in 11 of 11 configurations and a lower success in 8 of 11.
+At $(1,32)$ and $n=200$, 8 of \MIP-L's 12 seeds have success $0.36$--$0.59$ and 4 have $0.74$--$0.83$; the 8 low seeds have the lower late-training loss ($0.0002$ against $0.0008$--$0.0011$), a pattern we noticed only after seeing the values.
+Two candidate explanations, that the output averages the two sides and that the optimization is not tuned, each had a reading rule written down before the diagnostic was run; both rules return ``these data cannot tell''. For the first, the collision share fits the prediction, the seed-level association does not, and the open-loop probe behind it covers one start state only (Supplementary~F).
+We offer no cause.
+
+Two further additional experiments (Supplementary~I) bear on the two candidates.
+Where closed-loop \MIP{} arms touch the bar (E4, 99 retrained models) is not concentrated at its centre: $0.24$ to $0.31$ of the contacts lie in the central half (an even spread gives $0.5$), and the arms that succeed pass outside the bar's end.
+The rule for ``concentrated at the centre'' returns ``inconsistent with'' for \MIP{} at $n=800$ and $3200$ and for \MIP-L; this is what we had predicted for $n=800$, after seeing one of the 99 units, and it does not say whether the output averages the two sides.
+At $(1,32)$, $n=200$ (E3), with learning rates of $3{\times}10^{-4}$ and $10^{-4}$ the 8 low-success seeds of \MIP-L average $0.680$ and $0.764$ (against $0.434$ at $10^{-3}$), and no low group remains.
+We had predicted that it would stay; the rule for ``the low group is gone'' returns ``consistent with'' at $10^{-4}$ alone and ``these data cannot tell'' at $3{\times}10^{-4}$ and overall.
+\MIP{} at the same cell rises from $0.787$ to $0.824$ at $3{\times}10^{-4}$ and falls to $0.555$ at $10^{-4}$; we recompute no published slope.
+
+\subsection{The registered main question is undetermined}
+\label{sec:theta}
+
+The plan registered three predictions for $\theta$ and gave no sign for it: $G$ depends on total dimension only ($\theta=0$); $G$ is lower with more links per arm, as on the earlier single-arm testbed ($\theta>0$); or $G$ is lower with more arms sharing one network and seeing each other's irrelevant inputs ($\theta<0$).
+With independent demonstrations \FM{} beats \MIP{} in all 11 configurations ($G$ from $+0.123$ to $+0.274$), but the slope has no consistent direction: $\theta_8=\n{-0.0261}$ \ci{-0.0452}{-0.0070}, where all three configurations are at the \FM{} ceiling and $G$ cannot show growth; $\theta_{16}=\n{-0.0059}$ \ci{-0.0171}{+0.0054}; $\theta_{32}=\n{+0.0122}$ \ci{+0.0047}{+0.0197}.
+The pooled slope is near zero ($\n{-0.0017}$ \ci{-0.0077}{+0.0043}), but the common-slope model is rejected, so this is not evidence of no change.
+Two blocks have opposite-sign intervals, so the pre-specified rule returns ``undetermined (sign depends on $D$)'' and supports none of the three predictions.
+A follow-up with \MIP-L changes the sign at $D=32$ ($\theta^L_{32}=\n{-0.0445}$ \ci{-0.0663}{-0.0226}), and post hoc, leaving out either end of the $D=32$ block changes the slope again (Supplementary~D); the pre-specified outcome stands.
+
+\section{Checks and Limits}
+
+\emph{The start-scatter level was chosen after we saw a sign.}
+In a pilot at $N=1$ (3 seeds), no candidate level met all pre-set criteria.
+We chose $\rhoz=0.017$, the level at which $G$ stayed positive at $k=2$ and $k=8$, although \FM{} was at $0.989$ at $k=8$, above the pre-set $0.95$.
+The choice therefore involved the sign of the quantity we study; no runs at $N>1$ had been made.
+At $N=1$ the sign depends on the level: at $k=2$, $G$ goes from $+0.121$ at 0.017 to $-0.061$ at 0.025, and at $k=32$ from $+0.030$ to $-0.004$ and $-0.078$ at 0.033; at all four higher levels (0.025--0.050) $G$ is negative at $k=2$ and $k=32$, and at 0.050 at all three $k$ (Supplementary~C).
+``\FM{} leads in all 11 independent-demonstration configurations'' is a statement at the level chosen with the sign in view.
+
+\emph{Tuning was not symmetric.}
+\FM's setting (width 1024, 48{,}000 steps) is the largest level of the tuning grid.
+\MIP's highest-scoring candidate was also the largest (the setting of \MIP-L), but a pre-set one-standard-error rule chose the middle one (width 512, 24{,}000 steps).
+A pre-specified capacity check flagged 21 of 32 comparisons as setting-sensitive, and at $D=32$ the width response of both methods grows with $N$ (Supplementary~C).
+
+\emph{Limits.}
+Every result is limited to one start-scatter level, one tuned setting per method, $N\le8$, $k\in\{2,\dots,32\}$ and $n$ from 50 to 3200; intervals measure variation across seeds only.
+The follow-up analyses reuse the main sweep's seeds and demonstrations and do not rerun \FM; \MIP-L matches width and steps but not compute (two passes per training step against one), and none of learning rate, batch size, schedule, weight decay, averaging decay or \MIP's $t^*$ was tuned for either method (the learning rate was varied at one cell, where \MIP{} and \MIP-L both had a higher mean at $3{\times}10^{-4}$ than at $10^{-3}$; Supplementary~I).
+\MIP{} is itself a two-step iterative regressor, and \FM{} has the grid's largest capacity and 20 network passes per action chunk to \MIP's 2; a one-step regressor, BC-MLP, falls much further with arm count (exploratory, Supplementary~G).
+The same-side rule is a rule, the policy is centralized, and adjacent-pair success checks only adjacent pairs.
+The diagnosis in Sec.~\ref{sec:mipn} is observational: no setting was varied except the step count and, at one cell, the learning rate.
+The additional experiments were designed after we had seen the main results, the post hoc analyses and comments on an earlier draft (Supplementary~I), with predictions and rules committed before the runs.
+They rest on 12 seeds except E1's control (6), E4 (3), D2 (6; control 3) and, in Sec.~\ref{sec:disc}, D1 (6) and D3 (4); only E2 and D2 train \FM, and each has limits of its own (Supplementary~I).
+
+\section{Discussion}
+\label{sec:disc}
+
+Post hoc, in this testbed a two-step regression policy is sensitive to whether the arms' demonstrations agree, although each arm's own demonstrations have the same distribution either way.
+Swapping the other arms' inputs costs same-side \MIP{} far more than the independent control (E1), but those rules return ``these data cannot tell''.
+In another additional experiment (D1), \MIP{} trained per arm, seeing and predicting only that arm, averages $0.72$ over both kinds of demonstrations, against $0.75$ for the centralized policy with independent and $0.92$ with same-side ones; for ``the same-side level needs a network that sees, and jointly outputs, the other arms'', the rule returns ``consistent with''.
+The per-arm model changes input, output, loss, weight sharing and samples per step together, so this test cannot single out seeing the other arms; that it does not rise with same-side demonstrations is fixed by design.
+
+Another (D3) runs each pass of \MIP{} open loop from the start state ($t=0$): post hoc, the first pass of same-side \MIP{} puts all arms on one side in $0.50$, $0.66$ and $0.78$ of evaluation episodes at $N=2,4,8$ (independent: $0.15$, $0.03$, $0.00$), and the second pass adds $0.18$, $0.14$ and $0.10$.
+Its two rules return ``these data cannot tell'' for a clear rise and ``inconsistent with'' for a larger rise at $N=8$; post hoc, with $0.22$ of room at $N=8$ and the observed rise at $N=2$, neither could have returned ``consistent with'', which we did not foresee.
+We cannot say why \MIP{} moves.
+
+\section{Conclusion}
+
+In this testbed, when demonstrations send all arms to the same side, \FM's advantage over a two-step iterative regression policy is lower, and, post hoc, \MIP's per-arm success rises from 0.74 to 0.91 while \FM's, already 0.94, rises to 0.98.
+The size of the change in advantage depends on the scale, and we do not know why \MIP{} moves.
+The registered main question is undetermined: \FM{} leads in all 11 independent-demonstration configurations, but none of the three pre-specified predictions about arm count is supported.
+We suggest that policy comparisons on multi-robot data report how demonstrations are correlated across robots.
+All of this is limited to this testbed (Sec.~V).
+
+{\small\textbf{Acknowledgment.}
+Claude (Anthropic) was used to write the simulation, analysis and plotting code, run the experiments, and draft and edit the text of all sections; the author chose the research question, reviewed every result, and takes responsibility for the paper.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+
+\clearpage
+\linespread{0.97}\selectfont % supplement only: keeps the supplement within 12 pages
+\section*{Supplementary Material}
+
+Process records (commit order, report corrections, the full capacity-check table, the start-scatter pilot, the literature search) are in the supplementary repository, \url{https://github.com/Jadiouo/multi-arm-fm-vs-mip}.
+\MIP-L is \MIP{} with \FM's width and training steps, and $G^L$ the advantage of \FM{} over it; \MIP-E is \MIP{} retrained at $n=3200$ with four times the steps (the number of epochs it has at $n=800$).
+BC-MLP is a behavior-cloning multilayer perceptron, DDPM-v a v-parameterized~\cite{salimans2022} denoising diffusion policy~\cite{ho2020} sampled with DDIM~\cite{song2021}, and HT-Policy our implementation of the Student-$t$ regression policy of Zhou et al.~\cite{zhou2026}.
+
+\emph{Where to look.}
+A and B: labels, testbed and settings (Sec.~\ref{sec:method}; Table~\ref{tab:methods}).
+C: registered rules, tuning and checks (Secs.~\ref{sec:method} and V; Table~\ref{tab:pilot}).
+D: the registered main question (Sec.~\ref{sec:theta}; Tables~\ref{tab:config} and~\ref{tab:slopes}).
+E: same-side demonstrations (Sec.~\ref{sec:dc}; Tables~\ref{tab:coup} and~\ref{tab:scale}).
+F: the fall of \MIP's success (Sec.~\ref{sec:mipn}; Tables~\ref{tab:decline} and~\ref{tab:seeds}).
+G: other policies (Secs.~\ref{sec:dc} and V; Table~\ref{tab:tierb}).
+H: figures.
+I: the seven additional experiments (Secs.~\ref{sec:dc}, \ref{sec:mipn} and~\ref{sec:disc}; Tables~\ref{tab:e2}--\ref{tab:d3}).
+
+\subsection*{A. Labels and background}
+
+What do the labels mean, and what came before this testbed (Secs.~I and~\ref{sec:method})?
+
+\emph{Labels.}
+Every result table and figure caption labels each quantity it shows, and the main text uses the same four labels.
+\textbf{Pre-specified}: the quantity, rule and sentence template were frozen in the analysis plan, under version control in a tagged commit before the main sweep (local git; there is no external registry).
+\textbf{Follow-up}: an analysis planned after the main results and specified before it was run (\MIP-L, \MIP-E); it reuses the main sweep's seeds and demonstrations, does not rerun \FM, and is not an independent replication; \MIP-L matches width and steps but not compute.
+\textbf{Post hoc}: a quantity defined after results had been seen, sometimes after particular numbers had been seen (stated where it applies); it produces no category.
+\textbf{Additional}: an experiment with new training runs (E1--E4 and D1--D3, Supplementary~I) designed after the main results, the post hoc analyses and comments on an earlier draft; its hypothesis, prediction and reading rule were written down and committed before the first run, so it is not a post hoc description, but it is not a pre-specified analysis either, it produces no category, and what had been seen before is listed.
+Post hoc entries marked exploratory (the other policies, the diagnosis of \MIP's decline) are descriptions with no pre-specified category, and where a reading rule was written down before the quantity was computed we say so.
+No label changes a pre-specified outcome: ``undetermined (sign depends on $D$)'' for $\theta$ and a negative $\Delta_C$.
+Each reading rule of an additional experiment returns one of three sentences about its stated hypothesis (``consistent with'', ``inconsistent with'', ``these data cannot tell''), and none speaks about a cause.
+Intervals are 95\% $t$ intervals over 12 seeds unless stated.
+
+\emph{Earlier single-arm testbed.}
+It is an unpublished earlier testbed on the same simulator (a planar $k$-link arm, a thin bar, the same expert controller), with one arm and the action dimension $D=k$ varied.
+At $N=1$ the present environment is bitwise equal to it (a repository test), so the two share one task definition; its numbers appear here only as background (Supplementary~C.7).
+The literature search for work at fixed total action dimension is recorded in the supplementary repository.
+
+\subsection*{B. Environment, demonstrations and training}
+
+How exactly were the task, the demonstrations and the policies set up (Sec.~\ref{sec:method})?
+
+\emph{Arms and control.}
+Each arm is a planar chain of $k$ equal links (total length 1, joint limits $\pm2.8$ rad) simulated in MuJoCo with time step 0.005\,s, ten sub-steps per control step of 0.05\,s, and no gravity; links do not collide with anything.
+Joints are driven by velocity actuators (gain 20, command range $\pm3$ rad/s, armature 0.02); an action is the vector of normalized joint-velocity commands in $[-1,1]^k$.
+An episode has $T=60$ control steps.
+
+\emph{Task.}
+The end effector starts near $(0.7,0)$ in an equal-bend posture; each joint angle is perturbed by independent Gaussian noise clipped at $\pm2\sigma$, with $\sigma$ chosen for each $k$ so that the start position has root-mean-square displacement $\rhoz=0.017$ ($\sigma=0.02062,\,0.01651,\,0.01247,\,0.00910,\,0.00654$ rad for $k=2,4,8,16,32$).
+A thin bar lies at $x=0.80$ and spans $y\in[-0.16,0.16]$ with half-thickness 0.01.
+Each arm's goal is drawn uniformly from $[0.87,0.93]\times[-0.05,0.05]$.
+An arm succeeds if its end effector comes within 0.02 of the goal; it fails if the segment the end effector travels in a control step comes within the half-thickness of the bar (checked at eight interpolated points; the links may overlap the bar, and a collision is tested before arrival).
+An arm's first event fixes its result, but all arms are stepped to $T$, so evaluation sees the same observation distribution as the demonstrations.
+Arms never interact.
+
+\emph{Observations and actions.}
+The observation is, for each arm, its joint angles ($k$), end-effector position (2) and goal (2), concatenated over arms and standardized per dimension: $N(k{+}4)=D+4N$ inputs (36 at $(1,32)$, 64 at $(8,4)$).
+Policies predict 16 steps of all arms' actions and execute the first 8 before replanning from the current observation of all arms.
+
+\emph{Expert and demonstrations.}
+Demonstrations come from a closed-loop damped-least-squares inverse-kinematics controller (damping 0.01) that tracks a quadratic B\'ezier path from the start through the waypoint $(0.80,\pm(0.16+m))$, $m\sim U(0.05,0.07)$, to the goal, with minimum-jerk timing (goal reached at step 50), a null-space pull (gain 5) toward an equal-bend posture, scaling to the velocity limit and a soft joint-limit guard.
+The side ($\pm1$) of each arm is drawn with exactly balanced proportions, independently of the observation; with same-side demonstrations all arms take arm~1's side.
+A demonstration set holds $n$ episodes (all arms together), and each of the 60 steps of an episode gives one (observation, action-chunk) pair, the chunk padded with its last action at the end.
+The expert succeeded in every evaluation episode.
+Success rates are normalized by the expert's success on the same tasks, which is 1 in every set, so normalization and truncation to $[0,1]$ change no value (0 of 1{,}440 main and same-side rows were truncated).
+
+\emph{Networks.}
+Both policies use the same MLP: its input is the concatenation of the action chunk (noisy, or zero for the first pass of \MIP), the observation and a 64-dimensional sinusoidal time embedding passed through a two-layer SiLU MLP; it has four hidden layers of width $W$ with SiLU activations and a linear output of the chunk's size.
+\FM{} is a rectified flow: $x_\tau=(1-\tau)x_0+\tau a$ with $x_0\sim\mathcal N(0,I)$ and $\tau\sim U(0,1)$, trained with $\|v_\theta(x_\tau,o,\tau)-(a-x_0)\|^2$, and sampled by 20 Euler steps $x\leftarrow x+v_\theta(x,o,i/20)/20$ from $\mathcal N(0,I)$.
+\MIP{} uses $t^*=0.9$ and $a_{t^*}=a+(1-t^*)\varepsilon$, $\varepsilon\sim\mathcal N(0,I)$, with the loss
+\[
+\Big\|f_\theta(0,o,0)-a\Big\|^2/t^{*2}+\Big\|f_\theta(a_{t^*},o,t^*)-a\Big\|^2/(1-t^*)^2,
+\]
+averaged over action dimensions; inference is $a_1=f_\theta(0,o,0)$ and $a=f_\theta(a_1,o,t^*)$, with no injected noise. This is the simplified form in the authors' public code, which differs from Eqs.~(4.4)--(4.5) of~\cite{pan2025} in two ways: the second pass is trained on $a+(1-t^*)\varepsilon$ and run on $a_1$ rather than on $t^*a+(1-t^*)\varepsilon$ and $t^*a_1$, and the two loss terms carry the weights $1/t^{*2}$ and $1/(1-t^*)^2$; the code's comment states that scaling the action by $t^*$ in the second-pass input is not needed when $t^*$ is close to 1. Network, learning rate and batch size are ours (Table~\ref{tab:methods}), not the defaults of that code.
+Samples are clipped to the normalized range.
+Table~\ref{tab:methods} lists the settings of every policy.
+
+\begin{table*}[t]
+\caption{Settings of every policy (all: four hidden layers, SiLU, AdamW, learning rate $10^{-3}$, batch 256; samples clipped to $\pm1$ after min-max and $\pm3$ after z-score scaling).}
+\label{tab:methods}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Policy & Action scaling & Width, steps & Notes \\
+\midrule
+\FM & z-score, clip $\pm3$ & 1024, 48{,}000 & rectified flow, 20 Euler steps \\
+\MIP & min-max $[-1,1]$ & 512, 24{,}000 & $t^*=0.9$, two passes \\
+\MIP-L & min-max & 1024, 48{,}000 & \MIP{} with \FM's width and steps \\
+\MIP-E & min-max & 512, 96{,}000 & $n=3200$ only \\
+BC-MLP & min-max & 512, 24{,}000 & MSE regression, zero input chunk \\
+DDPM-v & z-score & 512, 24{,}000 & $T=100$, cosine schedule, $v$-parameterization, 20 DDIM steps \\
+HT-Policy & min-max & 512, 24{,}000 & Student-$t$ regression, own implementation \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Optimization and evaluation.}
+AdamW with learning rate $10^{-3}$, weight decay $10^{-6}$, batch size 256 sampled with replacement, cosine decay to 0 over the steps without warm-up, and an exponential moving average of the weights (decay 0.995) used for evaluation.
+None of learning rate, batch size, schedule, weight decay, averaging decay or $t^*$ was tuned.
+Evaluation uses 300 episodes per policy and seed, each arm with its own goal.
+Arm $i$ uses seeds offset by $10^6 i$; the training seed base is 170000, the evaluation base 170500, and demonstrations use the training seed plus 100000.
+
+\subsection*{C. Registered rules, tuning and checks}
+
+How were the settings chosen, how are $\theta$ and $\Delta_C$ read, and what limits that reading (Secs.~\ref{sec:method} and~V)?
+
+\subsubsection*{C.1 Tuning record}
+
+Each method's setting was chosen on a separate tuning grid at configurations $(2,4),(4,4),(2,16),(8,4)$ with $n\in\{200,1600\}$ and 3 seeds.
+The grid had three capacity levels (width 256 with 24{,}000 steps, width 512 with 24{,}000 steps, and width 1024 with 48{,}000 steps) crossed with two action normalizations, and the choice used a pre-specified one-standard-error rule.
+The highest-scoring \FM{} candidate was the largest capacity level, and it was selected.
+The highest-scoring \MIP{} candidate was also the largest capacity level (min-max normalization, width 1024, 48{,}000 steps; the setting of \MIP-L); the middle level fell within one standard error of it (mean validation success lower by $0.0251$, SE $0.0421$), and the rule's pre-set priority order selected the middle level.
+
+\subsubsection*{C.2 Decision rule}
+
+The category rule for $\theta$ has the categories equivalent, small directional, directional and undetermined, with $\delta_\theta=0.04$, an author default: a fourfold change in $N$ then moves $G$ by 0.055, about four tenths of the plateau level of $G$, 0.13, on the earlier single-arm testbed at $D\le12$.
+With $I$ the 95\% interval of $\theta$: equivalent if $I$ lies inside $(-\delta_\theta,+\delta_\theta)$ and contains 0; small directional if $I$ lies inside and excludes 0; directional if $I$ excludes 0 and does not lie inside; undetermined otherwise.
+The override: if two $D$ blocks each have a slope whose interval excludes 0 with opposite signs, the category is ``undetermined (sign depends on $D$)''.
+The plan says nothing about how a block at the ceiling enters the override; it only requires the ceiling to be reported with every result.
+The lack-of-fit test of the common-slope model gives $F(7,121)=22.109$ ($p<10^{-18}$), and the heterogeneity statistic is $Q=25.431$ (df 2; critical value 5.991).
+$\Delta_C$ is read only \sameside, with the same four categories against $\delta_C=0.10$ (pair) or $0.06$ (per arm).
+The 95\% intervals are uncorrected, and the $\pm0.04$ band is an author default.
+
+\subsubsection*{C.3 Capacity and noise checks}
+
+Two further pre-specified checks bear on $\theta$.
+The capacity check doubles width or steps at four configurations (32 comparisons; its slope test uses $D=32$; the full table is in the supplementary repository).
+At $D=32$ the width-doubling response of both \FM{} ($\n{+0.0326}$, standard error (SE) $0.0065$) and \MIP{} ($\n{+0.0500}$, SE $0.0124$) has a positive slope on $\ln N$ beyond 2.4 SE, so the reading of $\theta$ includes a capacity component whose share this design cannot separate (at design time the minimum detectable capacity slope was about 0.07, an inference; the observed SEs are smaller).
+Of the 32 comparisons, 21 are flagged setting-sensitive; under the null, at least one flag has probability about 0.41 (inference).
+Doubling \FM's width raised its per-arm success by $+0.030$ to $+0.065$ at $(4,8)$ and $(8,4)$; at $(8,4)$, doubling \MIP's width or steps raised it by $+0.0774$ to $+0.1466$.
+The no-op noise check ($r=0.771$, inside the expected range 0.7--1.4) would widen every interval, $\Delta_C$'s included, if it exceeded 1.4.
+
+\subsubsection*{C.4 Power statement for $\Delta_C$}
+
+At design time (episode-level simulation, an inference), the per-seed standard deviation of $\Delta_C$ was assumed to be $0.069$--$0.073$, and equivalence power at $\delta_C=0.10$ was $0.90$--$0.93$ in the two baseline scenarios and $0.51$ when the same-side runs were 1.4 times noisier than the independent runs; the plan asks that this accompany $\Delta_C$ conclusions.
+The noise check of C.3 ($r=0.771$) did not reach the stress scenario.
+
+\subsubsection*{C.5 The start-scatter pilot}
+
+The pilot ran at $N=1$ with 3 seeds and the pre-tuning settings, at $k=2,8,32$ and five levels of $\rhoz$ (Table~\ref{tab:pilot}).
+No level met all four pre-set criteria (MIP at least 0.10 at every $k$; \FM{} below 0.95 at $k=8$ and $k=32$; $G>0$ at $k=2$ and $k=8$ in at least 2 of 3 seeds; expert at least 0.98).
+We chose 0.017, which failed only the second criterion at $k=8$ (\FM{} $0.989$); 0.033, 0.040 and 0.050 each failed only the third.
+At 0.050, $G$ is negative at all three $k$; at 0.025, 0.033 and 0.040, at $k=2$ and $k=32$; only at 0.017 is it positive at all three. No $N>1$ run had been made at that point.
+
+\begin{table}[h]
+\caption{Pre-specified pilot at $N=1$ (3 seeds, mean over $n\in\{200,800\}$): advantage $G$ (\FM{} level at $k=8$ in the last row) by start-scatter level $\rhoz$.}
+\label{tab:pilot}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\rhoz$ & 0.017 & 0.025 & 0.033 & 0.040 & 0.050 \\
+\midrule
+$G$, $k=2$ & $+0.121$ & $-0.061$ & $-0.087$ & $-0.091$ & $-0.128$ \\
+$G$, $k=8$ & $+0.196$ & $+0.201$ & $+0.146$ & $+0.064$ & $-0.093$ \\
+$G$, $k=32$ & $+0.030$ & $-0.004$ & $-0.078$ & $-0.121$ & $-0.189$ \\
+\FM, $k=8$ & $0.989$ & $0.976$ & $0.894$ & $0.842$ & $0.747$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{C.6 Quantities that vary together with $N$ at fixed $D$}
+
+At fixed $D$ the arm count $N$ moves together with links per arm $k$, surface dimension, null-space share, per-arm chunk size, shared-network capacity and irrelevant inputs ($D+4N$ inputs).
+The per-joint start scatter is set separately for each $k$, so that the end-effector scatter is $\rhoz$ at every $k$, and so it varies with $k$ as well.
+The arms' sides combine in $2^N$ ways (256 at $N=8$, more than $n=50$ or 200); the plan does not use this to explain $\theta$.
+Post hoc, at $k=8$ \MIP's AUC is $0.7437$, $0.7352$ and $0.7395$ at $N=1,2,4$ (2, 4 and 16 joint modes), so \MIP's success does not track $2^N$ over this range.
+A clean slope would answer the pre-specified question, whether $G$ depends on $D$ alone, but would not say whether links per arm, shared capacity or irrelevant inputs is responsible.
+
+\subsubsection*{C.7 Earlier single-arm testbed}
+
+On the earlier testbed the pre-specified slope of $G$ on $\ln D$ was $\n{-0.0716}$ \ci{-0.0849}{-0.0576} (9 values of $D$, 8 seeds, 95\% bootstrap interval).
+$D$ there is confounded with endpoint scatter and surface dimension, and the slope depends on the range read: $\n{+0.0211}$ \ci{-0.0042}{+0.0464} for $D\le 12$ (post hoc; the interval contains 0) and $\n{-0.2412}$ \ci{-0.2879}{-0.1994} for $D\ge 16$ (a post hoc split whose value equals a pre-specified descriptive item), both with the same bootstrap.
+
+\subsection*{D. The registered main question: tables and follow-ups}
+
+Does \FM's advantage change with arm count at fixed $D$ (Sec.~\ref{sec:theta})?
+Per-configuration values (Table~\ref{tab:config}), slopes (Table~\ref{tab:slopes}) and their variants.
+At configurations at the \FM{} ceiling (marked $\star$), $G$ is capped at $1-\mathrm{AUC}_{\MIP}$ and is not read as a change in \FM's advantage.
+
+\begin{table*}[t]
+\caption{Per-configuration advantage and AUCs under independent demonstrations ($D=N{\times}k$; means; 95\% $t$ intervals, 12 seeds; the \MIP-L AUC is a mean). $G$, AUC$_{\FM}$, AUC$_{\MIP}$: pre-specified quantities, post hoc description by configuration. $G^L$ and AUC$_{\text{MIP-L}}$: follow-up (\MIP-L); $\Delta$AUC$_{\MIP}=\mathrm{AUC}_{\text{MIP-L}}-\mathrm{AUC}_{\MIP}$, paired by seed. $\star$: \FM{} ceiling ($\ge0.95$ averaged over $n$); there $G^L$ is capped at $1-\mathrm{AUC}_{\text{MIP-L}}$.}
+\label{tab:config}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$(N,k)$ & $G$ & AUC$_{\FM}$ & AUC$_{\MIP}$ & AUC$_{\text{MIP-L}}$ & $G^L$ & $\Delta$AUC$_{\MIP}$ \\
+\midrule
+$(1,8)\,\star$ & $+0.2294$ \ci{+0.2001}{+0.2588} & $0.9731$ \ci{0.9691}{0.9772} & $0.7437$ \ci{0.7140}{0.7735} & $0.7281$ & $+0.2450$ \ci{+0.2150}{+0.2751} & $-0.0156$ \ci{-0.0610}{+0.0298} \\
+$(2,4)\,\star$ & $+0.2740$ \ci{+0.2505}{+0.2975} & $0.9747$ \ci{0.9716}{0.9779} & $0.7008$ \ci{0.6768}{0.7247} & $0.6970$ & $+0.2777$ \ci{+0.2622}{+0.2932} & $-0.0038$ \ci{-0.0334}{+0.0259} \\
+$(4,2)\,\star$ & $+0.1932$ \ci{+0.1835}{+0.2029} & $0.9630$ \ci{0.9600}{0.9661} & $0.7698$ \ci{0.7607}{0.7790} & $0.7181$ & $+0.2449$ \ci{+0.2329}{+0.2570} & $-0.0517$ \ci{-0.0682}{-0.0353} \\
+$(1,16)\,\star$ & $+0.1974$ \ci{+0.1747}{+0.2201} & $0.9680$ \ci{0.9604}{0.9755} & $0.7706$ \ci{0.7500}{0.7911} & $0.7421$ & $+0.2259$ \ci{+0.2059}{+0.2458} & $-0.0285$ \ci{-0.0517}{-0.0052} \\
+$(2,8)\,\star$ & $+0.2322$ \ci{+0.2206}{+0.2437} & $0.9673$ \ci{0.9645}{0.9702} & $0.7352$ \ci{0.7230}{0.7474} & $0.7374$ & $+0.2299$ \ci{+0.2151}{+0.2448} & $+0.0022$ \ci{-0.0187}{+0.0231} \\
+$(4,4)$ & $+0.2050$ \ci{+0.1921}{+0.2179} & $0.9543$ \ci{0.9510}{0.9576} & $0.7493$ \ci{0.7367}{0.7619} & $0.7398$ & $+0.2145$ \ci{+0.2006}{+0.2284} & $-0.0095$ \ci{-0.0281}{+0.0092} \\
+$(8,2)$ & $+0.1929$ \ci{+0.1829}{+0.2029} & $0.8805$ \ci{0.8779}{0.8832} & $0.6876$ \ci{0.6788}{0.6965} & $0.6873$ & $+0.1932$ \ci{+0.1795}{+0.2070} & $-0.0003$ \ci{-0.0156}{+0.0150} \\
+$(1,32)$ & $+0.1231$ \ci{+0.1058}{+0.1404} & $0.9180$ \ci{0.9053}{0.9307} & $0.7949$ \ci{0.7785}{0.8113} & $0.7249$ & $+0.1931$ \ci{+0.1435}{+0.2428} & $-0.0700$ \ci{-0.1159}{-0.0242} \\
+$(2,16)$ & $+0.2190$ \ci{+0.2050}{+0.2330} & $0.9390$ \ci{0.9346}{0.9435} & $0.7200$ \ci{0.7069}{0.7332} & $0.7443$ & $+0.1947$ \ci{+0.1848}{+0.2047} & $+0.0242$ \ci{+0.0157}{+0.0328} \\
+$(4,8)$ & $+0.1715$ \ci{+0.1620}{+0.1810} & $0.9111$ \ci{0.9051}{0.9170} & $0.7395$ \ci{0.7315}{0.7476} & $0.7270$ & $+0.1840$ \ci{+0.1737}{+0.1943} & $-0.0125$ \ci{-0.0239}{-0.0011} \\
+$(8,4)$ & $+0.1671$ \ci{+0.1625}{+0.1717} & $0.8101$ \ci{0.8077}{0.8125} & $0.6430$ \ci{0.6375}{0.6485} & $0.7161$ & $+0.0940$ \ci{+0.0856}{+0.1024} & $+0.0731$ \ci{+0.0643}{+0.0819} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+$G$ is positive in all 11 configurations, from $+0.1231$ at $(1,32)$ to $+0.2740$ at $(2,4)$, and $G^L$ has a 95\% interval above 0 in all 11 ($+0.0940$ at $(8,4)$ to $+0.2777$ at $(2,4)$).
+Counted by cell, 23 of the 44 configuration-by-$n$ cells have \FM{} at 0.95 or above, more than half of the data and not confined to the five ceiling configurations, so the pooled slope may partly reflect the compression (inference).
+\MIP's AUC averaged over the 11 configurations changes by $\n{-0.0084}$ \ci{-0.0173}{+0.0006} with \MIP-L, but single configurations move from $-0.0700$ at $(1,32)$ to $+0.0731$ at $(8,4)$, the two ends of the $D=32$ block.
+
+\begin{table*}[t]
+\caption{Slopes of the advantage on $\ln N$ (means with 95\% $t$ intervals, 12 seeds). (a) Fixed-$D$ slope. $\theta$: pre-specified. $\theta^L$ (\MIP-L): follow-up. Without $n=3200$ (the AUC becomes $(y_{50}+2y_{200}+y_{800})/4$ for \FM, \MIP{} and \MIP-L alike): post hoc. Rule row: the rule applied to these data; only the first entry is an outcome. (b) Post hoc description by $D$ block: slope over the configurations with $N\ge2$ (the $D=8$ slope uses two configurations; pooled: the fixed-$D$ slope over the eight configurations with $N\ge2$) and change from one arm to two (pooled: mean of the three steps). (c) Post hoc: the $D=32$ slope with one configuration left out, and with \MIP-L at one configuration only (the main sweep's \MIP{} at the other three; \FM{} unchanged; one value each); \MIP-L entries are follow-up quantities. With $(1,32)$ left out it is the $D=32$ slope over $N\ge2$ of (b). $\star$: the block includes configurations at the \FM{} ceiling ($D=8$: all 3; $D=16$: 2 of 4; pooled: 5 of 11), where $G$ is capped and the slope is not read as a change in \FM's advantage; in (b) too, values involving ceiling configurations are not read as changes in \FM's advantage.}
+\label{tab:slopes}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\emph{(a)} & \multicolumn{2}{c}{Four $n$} & \multicolumn{2}{c}{Without $n=3200$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Block & $\theta$ (main sweep) & $\theta^L$ (\MIP-L) & $\theta$ (main sweep) & $\theta^L$ (\MIP-L) \\
+\midrule
+pooled\,$\star$ & $-0.0017$ \ci{-0.0077}{+0.0043} & $-0.0254$ \ci{-0.0358}{-0.0149} & $-0.0003$ \ci{-0.0054}{+0.0048} & $-0.0585$ \ci{-0.0719}{-0.0451} \\
+$D=8\,\star$ & $-0.0261$ \ci{-0.0452}{-0.0070} & $-0.0001$ \ci{-0.0208}{+0.0206} & $-0.0274$ \ci{-0.0470}{-0.0079} & $-0.0388$ \ci{-0.0573}{-0.0202} \\
+$D=16\,\star$ & $-0.0059$ \ci{-0.0171}{+0.0054} & $-0.0164$ \ci{-0.0273}{-0.0054} & $-0.0007$ \ci{-0.0107}{+0.0093} & $-0.0420$ \ci{-0.0529}{-0.0311} \\
+$D=32$ & $+0.0122$ \ci{+0.0047}{+0.0197} & $-0.0445$ \ci{-0.0663}{-0.0226} & $+0.0110$ \ci{+0.0018}{+0.0202} & $-0.0829$ \ci{-0.1114}{-0.0544} \\
+Rule & \shortstack{undetermined\\ (sign depends on $D$)} & small directional &  &  \\
+\midrule
+\emph{(b)} & \multicolumn{2}{c}{Slope over $N\ge2$} & \multicolumn{2}{c}{Step from $N=1$ to 2} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Block & $G$ (main sweep) & $G^L$ (\MIP-L) & $G$ (main sweep) & $G^L$ (\MIP-L) \\
+\midrule
+pooled\,$\star$ & $-0.0422$ \ci{-0.0511}{-0.0332} & $-0.0493$ \ci{-0.0572}{-0.0414} & $+0.0584$ \ci{+0.0382}{+0.0785} & $+0.0128$ \ci{-0.0096}{+0.0351} \\
+$D=8\,\star$ & $-0.1166$ \ci{-0.1598}{-0.0733} & $-0.0473$ \ci{-0.0699}{-0.0247} & $+0.0445$ \ci{-0.0025}{+0.0916} & $+0.0327$ \ci{-0.0037}{+0.0691} \\
+$D=16\,\star$ & $-0.0283$ \ci{-0.0383}{-0.0183} & $-0.0265$ \ci{-0.0379}{-0.0150} & $+0.0347$ \ci{+0.0140}{+0.0555} & $+0.0041$ \ci{-0.0102}{+0.0183} \\
+$D=32$ & $-0.0374$ \ci{-0.0479}{-0.0270} & $-0.0727$ \ci{-0.0816}{-0.0637} & $+0.0959$ \ci{+0.0733}{+0.1185} & $+0.0016$ \ci{-0.0510}{+0.0542} \\
+\midrule
+\emph{(c)} $D=32$, four $n$ & Main sweep, $\theta$ & \MIP-L, $\theta^L$ & & \\
+\midrule
+$(2,16)$ left out & $+0.0231$ \ci{+0.0146}{+0.0316} & $-0.0418$ \ci{-0.0679}{-0.0157} &  &  \\
+$(4,8)$ left out & $+0.0128$ \ci{+0.0062}{+0.0193} & $-0.0513$ \ci{-0.0724}{-0.0301} &  &  \\
+$(8,4)$ left out & $+0.0349$ \ci{+0.0195}{+0.0503} & $-0.0066$ \ci{-0.0424}{+0.0293} &  &  \\
+\MIP-L at $(8,4)$ only & \multicolumn{2}{c}{$-0.0194$ \ci{-0.0264}{-0.0125}} &  &  \\
+\MIP-L at $(1,32)$ only & \multicolumn{2}{c}{$-0.0181$ \ci{-0.0387}{+0.0024}} &  &  \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+With the five ceiling configurations left out, the pooled $\theta^L$ is $\n{-0.0432}$ \ci{-0.0634}{-0.0230}; the pre-specified deletion subsets give $\hat\theta=\n{+0.0095}$ \ci{+0.0023}{+0.0167} when all ceiling configurations are dropped (data-selected) and $\n{-0.0174}$ \ci{-0.0255}{-0.0092} when only $(1,32)$ is dropped; neither is used for the category.
+Without $n=3200$ the $D=32$ slope still goes from positive ($\theta_{32}$) to negative ($\theta^L_{32}$), both intervals excluding 0; this is a post hoc description of what remains when one point is removed.
+With \MIP-L the override does not fire: the two blocks whose intervals exclude 0, $D=16$ and $D=32$, are both negative.
+
+Post hoc, $G$ is highest at $N=2$ in all three blocks (Table~\ref{tab:config}), so a straight line is only a summary; with \MIP-L the step from one to two arms is $+0.0327$, $+0.0041$ and $+0.0016$ at $D=8,16,32$ (Table~\ref{tab:slopes}b).
+
+\emph{Leaving one configuration out of the $D=32$ block (post hoc).}
+Table~\ref{tab:slopes}c gives the $D=32$ slope with each configuration left out in turn (with $(1,32)$ left out it is the $N\ge2$ slope of Table~\ref{tab:slopes}b), and with \MIP-L used at one configuration only.
+It was defined after we had seen a provisional calculation with $(8,4)$ left out, the one-end swaps and the per-configuration contributions below, so no predicted direction was written down; the analysis script was committed before it was run.
+Each entry is a separate description; no difference between entries is computed or tested.
+Of the eight leave-one-out slopes only the interval of \MIP-L with $(8,4)$ left out includes 0.
+
+The change $\theta^L_{32}-\theta_{32}=-0.0445-(+0.0122)=-0.0567$ is an identity, not an estimate:
+\[
+\theta^L_{32}-\theta_{32}=-\sum_i x_i\,\Delta\mathrm{AUC}_i\Big/\sum_i x_i^2,
+\]
+with $x_i$ the $\ln N$ of configuration $i$ minus the mean of $\ln N$ over the four ($-1.0397,-0.3466,+0.3466,+1.0397$ at $(1,32),(2,16),(4,8),(8,4)$; weights $x_i/\sum x^2=-0.4328,-0.1443,+0.1443,+0.4328$; $\sum x^2=2.4023$) and $\Delta\mathrm{AUC}_i$ the change in \MIP's AUC ($-0.0700,+0.0242,-0.0125,+0.0731$, Table~\ref{tab:config}).
+The contributions of the four configurations are $-0.0303$, $+0.0035$, $+0.0018$ and $-0.0316$, adding to $-0.0567$ (from unrounded values; no intervals are computed for them).
+It requires that \FM's rows are the same on both sides, that the seeds are paired and that the slope is linear in $G$; all three hold.
+That the two ends carry most of a four-point slope follows from least squares (weights $-0.43,-0.14,+0.14,+0.43$ on $\ln N$); what the data add is which end moved when \MIP's setting changed.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=0.6cm, y descriptions at=edge left},
+  width=0.4\textwidth, height=3.2cm,
+  xmode=log, log basis x=2,
+  xtick={1,2,4,8}, xticklabels={1,2,4,8}, xminorticks=false,
+  enlarge x limits=0.08,
+  xlabel={Number of arms $N$ (log scale)},
+  ymin=0.08, ymax=0.30, ytick={0.10,0.20,0.30}, every axis plot/.append style={mark size=1.3pt},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  ymajorgrids, grid style={gray!30},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+]
+% 95% t intervals (post hoc description); x offsets for visibility: D=8 x0.96, D=32 x1.04
+% left: G (main sweep, Table ph-config); right: G^L (MIP-L, Table h-config); hollow markers: FM ceiling
+\nextgroupplot[ylabel={Advantage},
+  legend style={font=\scriptsize, at={(1.0,1.04)}, anchor=south, legend columns=3, /tikz/every even column/.append style={column sep=6pt}}]
+\node[anchor=north east, font=\footnotesize, fill=white, inner sep=1pt] at (rel axis cs:0.98,0.97) {(a) $G$};
+\addplot[color=blue!75!black, mark=none, forget plot] coordinates {(0.96,0.2001) (0.96,0.2588)};
+\addplot[color=blue!75!black, mark=none, forget plot] coordinates {(1.92,0.2505) (1.92,0.2975)};
+\addplot[color=blue!75!black, mark=none, forget plot] coordinates {(3.84,0.1835) (3.84,0.2029)};
+\addplot[color=orange!85!black, mark=none, forget plot] coordinates {(1,0.1747) (1,0.2201)};
+\addplot[color=orange!85!black, mark=none, forget plot] coordinates {(2,0.2206) (2,0.2437)};
+\addplot[color=orange!85!black, mark=none, forget plot] coordinates {(4,0.1921) (4,0.2179)};
+\addplot[color=orange!85!black, mark=none, forget plot] coordinates {(8,0.1829) (8,0.2029)};
+\addplot[color=green!45!black, mark=none, forget plot] coordinates {(1.04,0.1058) (1.04,0.1404)};
+\addplot[color=green!45!black, mark=none, forget plot] coordinates {(2.08,0.2050) (2.08,0.2330)};
+\addplot[color=green!45!black, mark=none, forget plot] coordinates {(4.16,0.1620) (4.16,0.1810)};
+\addplot[color=green!45!black, mark=none, forget plot] coordinates {(8.32,0.1625) (8.32,0.1717)};
+\addplot[color=blue!75!black, mark=*, thick] coordinates {(0.96,0.2294) (1.92,0.2740) (3.84,0.1932)};
+\addlegendentry{$D=8$}
+\addplot[color=orange!85!black, mark=square*, thick] coordinates {(1,0.1974) (2,0.2322) (4,0.2050) (8,0.1929)};
+\addlegendentry{$D=16$}
+\addplot[color=green!45!black, mark=triangle*, thick] coordinates {(1.04,0.1231) (2.08,0.2190) (4.16,0.1715) (8.32,0.1671)};
+\addlegendentry{$D=32$}
+\addplot[only marks, color=blue!75!black, mark=*, mark options={fill=white}, forget plot] coordinates {(0.96,0.2294) (1.92,0.2740) (3.84,0.1932)};
+\addplot[only marks, color=orange!85!black, mark=square*, mark options={fill=white}, forget plot] coordinates {(1,0.1974) (2,0.2322)};
+\nextgroupplot
+\node[anchor=north east, font=\footnotesize, fill=white, inner sep=1pt] at (rel axis cs:0.98,0.97) {(b) $G^L$};
+\addplot[color=blue!75!black, mark=none, forget plot] coordinates {(0.96,0.2150) (0.96,0.2751)};
+\addplot[color=blue!75!black, mark=none, forget plot] coordinates {(1.92,0.2622) (1.92,0.2932)};
+\addplot[color=blue!75!black, mark=none, forget plot] coordinates {(3.84,0.2329) (3.84,0.2570)};
+\addplot[color=orange!85!black, mark=none, forget plot] coordinates {(1,0.2059) (1,0.2458)};
+\addplot[color=orange!85!black, mark=none, forget plot] coordinates {(2,0.2151) (2,0.2448)};
+\addplot[color=orange!85!black, mark=none, forget plot] coordinates {(4,0.2006) (4,0.2284)};
+\addplot[color=orange!85!black, mark=none, forget plot] coordinates {(8,0.1795) (8,0.2070)};
+\addplot[color=green!45!black, mark=none, forget plot] coordinates {(1.04,0.1435) (1.04,0.2428)};
+\addplot[color=green!45!black, mark=none, forget plot] coordinates {(2.08,0.1848) (2.08,0.2047)};
+\addplot[color=green!45!black, mark=none, forget plot] coordinates {(4.16,0.1737) (4.16,0.1943)};
+\addplot[color=green!45!black, mark=none, forget plot] coordinates {(8.32,0.0856) (8.32,0.1024)};
+\addplot[color=blue!75!black, mark=*, thick, forget plot] coordinates {(0.96,0.2450) (1.92,0.2777) (3.84,0.2449)};
+\addplot[color=orange!85!black, mark=square*, thick, forget plot] coordinates {(1,0.2259) (2,0.2299) (4,0.2145) (8,0.1932)};
+\addplot[color=green!45!black, mark=triangle*, thick, forget plot] coordinates {(1.04,0.1931) (2.08,0.1947) (4.16,0.1840) (8.32,0.0940)};
+\addplot[only marks, color=blue!75!black, mark=*, mark options={fill=white}, forget plot] coordinates {(0.96,0.2450) (1.92,0.2777) (3.84,0.2449)};
+\addplot[only marks, color=orange!85!black, mark=square*, mark options={fill=white}, forget plot] coordinates {(1,0.2259) (2,0.2299)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{\FM's advantage over \MIP{} in the 11 independent-demonstration configurations: 12-seed means with 95\% $t$ intervals. (a) $G$ (pre-specified \MIP; post hoc description by configuration); (b) $G^L$ (\MIP-L; follow-up). Points are offset horizontally; lines join configurations with the same $D$ (not fitted slopes); the vertical axis does not start at zero. Hollow markers: \FM{} ceiling.}
+\label{fig:g}
+\end{figure*}
+
+\subsection*{E. Same-side demonstrations: tables}
+
+How does each method's success change from independent to same-side demonstrations, and how does the size of the change depend on the scale (Sec.~\ref{sec:dc})?
+Table~\ref{tab:coup} gives each method's AUC under independent and same-side demonstrations, pooled over the four paired configurations and for each configuration.
+Adjacent-pair success has an extra same-side condition under same-side demonstrations, so its levels are not on the same scale across the two kinds of demonstrations; per-arm success has no side condition.
+In adjacent-pair success at $(4,8)$, \MIP's AUC ($0.9092$ \ci{0.8983}{0.9201}) is not below \FM's ($0.9046$ \ci{0.8959}{0.9132}).
+\FM's AUC with same-side demonstrations, averaged over the four paired configurations, is $0.9539$ on adjacent-pair success and $0.9756$ per arm, both above $0.95$.
+With \MIP-L, $\Delta_C^L$ is $\n{-0.2702}$ \ci{-0.2808}{-0.2596} on adjacent-pair success (pre-specified $\n{-0.2843}$) and $\n{-0.1365}$ \ci{-0.1436}{-0.1293} per arm (pre-specified $\n{-0.1384}$), and the rule applied to these data returns ``directional'' for both (follow-up).
+
+\begin{table*}[t]
+\caption{Each method's AUC under independent and same-side demonstrations, pooled over the four paired configurations and by configuration (12 seeds, 95\% $t$ intervals). Post hoc description of the pre-specified quantities. Share of room (per-arm rows by configuration; post hoc, exploratory): the rise in AUC divided by the room below 1, one minus that method's AUC under independent demonstrations, computed from unrounded values. \MIP-L (follow-up): rise and share only.}
+\label{tab:coup}
+\centering
+\footnotesize
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+Success & $(N,k)$ & Method & AUC, independent & AUC, same-side & Difference & Share of room \\
+\midrule
+per-arm & pooled (4) & \FM & $0.9429$ \ci{0.9405}{0.9454} & $0.9756$ \ci{0.9740}{0.9772} & $+0.0327$ \ci{+0.0307}{+0.0347} & -- \\
+per-arm & pooled (4) & \MIP & $0.7360$ \ci{0.7306}{0.7414} & $0.9071$ \ci{0.9026}{0.9116} & $+0.1711$ \ci{+0.1639}{+0.1783} & -- \\
+per-arm & $(2,8)$ & \FM & $0.9673$ \ci{0.9645}{0.9702} & $0.9909$ \ci{0.9885}{0.9932} & $+0.0235$ \ci{+0.0198}{+0.0273} & 0.721 \\
+per-arm & $(2,8)$ & \MIP & $0.7352$ \ci{0.7230}{0.7474} & $0.8767$ \ci{0.8584}{0.8950} & $+0.1415$ \ci{+0.1216}{+0.1614} & 0.534 \\
+per-arm & $(2,8)$ & \MIP-L & -- & -- & $+0.1276$ & 0.486 \\
+per-arm & $(4,4)$ & \FM & $0.9543$ \ci{0.9510}{0.9576} & $0.9902$ \ci{0.9883}{0.9922} & $+0.0359$ \ci{+0.0320}{+0.0399} & 0.786 \\
+per-arm & $(4,4)$ & \MIP & $0.7493$ \ci{0.7367}{0.7619} & $0.9370$ \ci{0.9316}{0.9424} & $+0.1877$ \ci{+0.1755}{+0.1999} & 0.749 \\
+per-arm & $(4,4)$ & \MIP-L & -- & -- & $+0.1903$ & 0.732 \\
+per-arm & $(2,16)$ & \FM & $0.9390$ \ci{0.9346}{0.9435} & $0.9706$ \ci{0.9668}{0.9744} & $+0.0316$ \ci{+0.0265}{+0.0366} & 0.518 \\
+per-arm & $(2,16)$ & \MIP & $0.7200$ \ci{0.7069}{0.7332} & $0.8750$ \ci{0.8647}{0.8853} & $+0.1550$ \ci{+0.1418}{+0.1681} & 0.554 \\
+per-arm & $(2,16)$ & \MIP-L & -- & -- & $+0.1404$ & 0.549 \\
+per-arm & $(4,8)$ & \FM & $0.9111$ \ci{0.9051}{0.9170} & $0.9507$ \ci{0.9464}{0.9551} & $+0.0397$ \ci{+0.0333}{+0.0460} & 0.446 \\
+per-arm & $(4,8)$ & \MIP & $0.7395$ \ci{0.7315}{0.7476} & $0.9398$ \ci{0.9312}{0.9484} & $+0.2002$ \ci{+0.1883}{+0.2121} & 0.769 \\
+per-arm & $(4,8)$ & \MIP-L & -- & -- & $+0.2182$ & 0.799 \\
+\midrule
+adjacent-pair & pooled (4) & \FM & $0.8913$ \ci{0.8869}{0.8958} & $0.9539$ \ci{0.9509}{0.9570} & $+0.0626$ \ci{+0.0587}{+0.0665} & -- \\
+adjacent-pair & pooled (4) & \MIP & $0.5230$ \ci{0.5154}{0.5305} & $0.8698$ \ci{0.8652}{0.8745} & $+0.3469$ \ci{+0.3378}{+0.3559} & -- \\
+adjacent-pair & $(2,8)$ & \FM & $0.9367$ \ci{0.9309}{0.9424} & $0.9838$ \ci{0.9797}{0.9880} & $+0.0472$ \ci{+0.0401}{+0.0542} & -- \\
+adjacent-pair & $(2,8)$ & \MIP & $0.5197$ \ci{0.5042}{0.5352} & $0.8331$ \ci{0.8127}{0.8535} & $+0.3134$ \ci{+0.2905}{+0.3363} & -- \\
+adjacent-pair & $(4,4)$ & \FM & $0.9131$ \ci{0.9065}{0.9198} & $0.9812$ \ci{0.9776}{0.9848} & $+0.0681$ \ci{+0.0605}{+0.0756} & -- \\
+adjacent-pair & $(4,4)$ & \MIP & $0.5478$ \ci{0.5305}{0.5651} & $0.8930$ \ci{0.8846}{0.9015} & $+0.3453$ \ci{+0.3288}{+0.3617} & -- \\
+adjacent-pair & $(2,16)$ & \FM & $0.8828$ \ci{0.8746}{0.8911} & $0.9461$ \ci{0.9389}{0.9533} & $+0.0632$ \ci{+0.0540}{+0.0725} & -- \\
+adjacent-pair & $(2,16)$ & \MIP & $0.4966$ \ci{0.4769}{0.5162} & $0.8439$ \ci{0.8310}{0.8568} & $+0.3474$ \ci{+0.3295}{+0.3652} & -- \\
+adjacent-pair & $(4,8)$ & \FM & $0.8327$ \ci{0.8208}{0.8446} & $0.9046$ \ci{0.8959}{0.9132} & $+0.0719$ \ci{+0.0578}{+0.0859} & -- \\
+adjacent-pair & $(4,8)$ & \MIP & $0.5278$ \ci{0.5144}{0.5412} & $0.9092$ \ci{0.8983}{0.9201} & $+0.3814$ \ci{+0.3652}{+0.3977} & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Three scales (post hoc, exploratory).}
+Table~\ref{tab:scale} puts the change from independent to same-side demonstrations in \FM's advantage on three scales, computed per seed and then averaged over the four configurations: the difference of AUCs (the pre-specified $\Delta_C$ per arm), the logarithm of the ratio of error rates $\ln[(1-\mathrm{AUC}_X)/(1-\mathrm{AUC}_{\FM})]$, and the log-odds difference $\mathrm{logit}(\mathrm{AUC}_{\FM})-\mathrm{logit}(\mathrm{AUC}_X)$, with $X$ one of \MIP{} or \MIP-L.
+The error rate has a floor $\varepsilon$ (and the AUC is clipped to $[\varepsilon,1-\varepsilon]$) with $\varepsilon=0.002$ as the main value, about two to three times the resolution of one failure in 300 episodes at the AUC's weights, and $0.01$ as a sensitivity value; the floor binds in no (seed, method, condition) at $\varepsilon=0.002$ and in some at $0.01$ for $(2,8)$ and $(4,4)$.
+The AUC is a weighted mean of success rates, not the probability of one event, and the log-odds is only a monotone transform; we do not decide which scale is the right one, and Table~\ref{tab:scale} shows all three.
+The reading rule here is only whether the interval contains 0 and its sign.
+The two 8-arm configurations, with same-side demonstrations, are in Supplementary~I.
+
+\begin{table*}[t]
+\caption{Change in \FM's advantage from independent to same-side demonstrations on three scales, for $X=$ \MIP{} and \MIP-L, with the main floor $\varepsilon=0.002$ per configuration and with $\varepsilon=0.002$ and $0.01$ for the mean of four (means with 95\% $t$ intervals, 12 seeds). Post hoc (exploratory).}
+\label{tab:scale}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$X$ & $\varepsilon$ & $(N,k)$ & Success difference & $\ln$ error ratio & Log-odds \\
+\midrule
+\MIP & 0.002 & $(2,8)$ & $-0.1179$ \ci{-0.1374}{-0.0985} & $+0.5566$ \ci{+0.2740}{+0.8392} & $+0.4048$ \ci{+0.1145}{+0.6951} \\
+\MIP & 0.002 & $(4,4)$ & $-0.1517$ \ci{-0.1650}{-0.1385} & $+0.1939$ \ci{-0.0114}{+0.3992} & $+0.0070$ \ci{-0.2097}{+0.2238} \\
+\MIP & 0.002 & $(2,16)$ & $-0.1234$ \ci{-0.1379}{-0.1089} & $-0.0692$ \ci{-0.2263}{+0.0878} & $-0.2313$ \ci{-0.4030}{-0.0596} \\
+\MIP & 0.002 & $(4,8)$ & $-0.1606$ \ci{-0.1702}{-0.1509} & $-0.8931$ \ci{-1.0130}{-0.7732} & $-1.0901$ \ci{-1.2169}{-0.9633} \\
+\MIP & 0.002 & mean of four & $-0.1384$ \ci{-0.1453}{-0.1316} & $-0.0530$ \ci{-0.1396}{+0.0337} & $-0.2274$ \ci{-0.3175}{-0.1373} \\
+\MIP & 0.01 & mean of four & $-0.1384$ \ci{-0.1453}{-0.1316} & $-0.1569$ \ci{-0.2207}{-0.0932} & $-0.3322$ \ci{-0.4014}{-0.2629} \\
+\midrule
+MIP-L & 0.002 & $(2,8)$ & $-0.1041$ \ci{-0.1214}{-0.0867} & $+0.6717$ \ci{+0.4017}{+0.9418} & $+0.5361$ \ci{+0.2544}{+0.8179} \\
+MIP-L & 0.002 & $(4,4)$ & $-0.1544$ \ci{-0.1695}{-0.1393} & $+0.2526$ \ci{+0.0467}{+0.4584} & $+0.0603$ \ci{-0.1529}{+0.2736} \\
+MIP-L & 0.002 & $(2,16)$ & $-0.1088$ \ci{-0.1314}{-0.0862} & $-0.0855$ \ci{-0.3009}{+0.1299} & $-0.2248$ \ci{-0.4639}{+0.0143} \\
+MIP-L & 0.002 & $(4,8)$ & $-0.1785$ \ci{-0.1882}{-0.1689} & $-1.0206$ \ci{-1.1015}{-0.9397} & $-1.2405$ \ci{-1.3306}{-1.1504} \\
+MIP-L & 0.002 & mean of four & $-0.1365$ \ci{-0.1436}{-0.1293} & $-0.0454$ \ci{-0.1421}{+0.0512} & $-0.2172$ \ci{-0.3188}{-0.1157} \\
+MIP-L & 0.01 & mean of four & $-0.1365$ \ci{-0.1436}{-0.1293} & $-0.1494$ \ci{-0.2477}{-0.0511} & $-0.3220$ \ci{-0.4274}{-0.2165} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The rise and the room (Table~\ref{tab:coup}, last column): the room below 1 under independent demonstrations is $0.25$--$0.28$ for \MIP{} and $0.03$--$0.09$ for \FM, and the share of the room that the rise uses is $0.45$--$0.79$ for \FM{} and $0.53$--$0.77$ for \MIP.
+\FM's room is $0.0327$, $0.0457$, $0.0610$ and $0.0889$ at $(2,8),(4,4),(2,16),(4,8)$.
+
+\subsection*{F. \MIP's decline with demonstrations and steps}
+
+What does the fall of \MIP's success look like, and what do the reading rules return for two candidate accounts of it (Sec.~\ref{sec:mipn})?
+Everything in this subsection is post hoc and exploratory, under independent demonstrations, and observational: no setting was varied except the step count of \MIP-E.
+Its two candidate explanations came from comments on an earlier draft: that the output of the regression averages the two sides and so crosses the bar (H-mean), and that the low-success seeds at $(1,32)$, $n=200$ reflect an optimization that was not tuned (H-opt).
+The reading rules, thresholds and quantities were committed together with the script before it was run, and each returns one of ``consistent with'', ``inconsistent with'' or ``these data cannot tell''; consistent does not mean shown.
+Before then we had seen the published tables, the first row of each of three result files, and the field names of the rows.
+We had not seen any value of the quantities below, with two exceptions: the direction of the same-side scales of Supplementary~E had been seen in the published AUC means, and the low late-training loss of the 8 low seeds at $(1,32)$ was noticed in the table below after it was computed.
+
+\emph{Failures.}
+Success, collision and timeout are fractions of arm episodes and add to 1; a timeout is an arm that neither reached the goal nor touched the bar.
+For the three comparisons of Table~\ref{tab:decline} (A: \MIP, $n=800\to3200$; B: \MIP-L, $n=800\to3200$; C: \MIP{} to \MIP-E at $n=3200$), a configuration enters the denominator when its mean success falls by at least 0.05, and meets the threshold when the rise in collisions is at least 0.80 of the fall.
+The counts are 7 entering and 7 meeting for A, 10 and 9 for B, and 6 and 4 for C; the rule returns ``consistent with'' for A and B and ``these data cannot tell'' for C.
+This rule has low specificity: any cause of collisions meets it.
+
+\begin{table*}[t]
+\caption{Change in success, collision and the collision share of the fall, with the change in late-training loss. A: \MIP, $n=800\to3200$ (24{,}000 steps). B: \MIP-L, $n=800\to3200$ (48{,}000 steps). C: \MIP-E minus \MIP{} at $n=3200$ (96{,}000 against 24{,}000 steps); the last column is the change in the mean loss over the last 10\% of recorded steps (a single minibatch each), paired by seed. Means over 12 seeds; the share is shown only where success falls by at least 0.05 and can exceed 1 when timeouts fall. $\star$: \FM{} ceiling. Post hoc (exploratory); the follow-up \MIP-L and \MIP-E limits apply.}
+\label{tab:decline}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{A: \MIP} & \multicolumn{3}{c}{B: \MIP-L} & \multicolumn{3}{c}{C: \MIP-E $-$ \MIP} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+$(N,k)$ & $\Delta$success & $\Delta$collision & share & $\Delta$success & $\Delta$collision & share & $\Delta$success & $\Delta$collision & share & $\Delta$loss \\
+\midrule
+$(1,8)$\,$\star$ & -0.0083 & +0.0083 & -- & -0.2858 & +0.2872 & 1.005 & -0.1989 & +0.1753 & 0.881 & -0.0011 \\
+$(2,4)$\,$\star$ & -0.0237 & +0.0188 & -- & -0.2650 & +0.2610 & 0.985 & -0.3324 & +0.3099 & 0.932 & -0.0015 \\
+$(4,2)$\,$\star$ & -0.0538 & +0.0533 & 0.992 & -0.5634 & +0.4754 & 0.844 & -0.4597 & +0.2692 & 0.586 & -0.0030 \\
+$(1,16)$\,$\star$ & -0.1083 & +0.1083 & 1.000 & -0.2075 & +0.1994 & 0.961 & +0.0481 & -0.0586 & -- & -0.0013 \\
+$(2,8)$\,$\star$ & -0.0165 & +0.0175 & -- & -0.2157 & +0.2156 & 0.999 & -0.0429 & +0.0432 & -- & -0.0018 \\
+$(4,4)$ & -0.0470 & +0.0476 & -- & -0.3358 & +0.3358 & 1.000 & -0.1451 & +0.1445 & 0.996 & -0.0023 \\
+$(8,2)$ & -0.0644 & +0.0645 & 1.001 & -0.3972 & +0.2235 & 0.563 & -0.2790 & +0.0943 & 0.338 & -0.0056 \\
+$(1,32)$ & -0.1406 & +0.1406 & 1.000 & -0.0019 & +0.0011 & -- & +0.0592 & -0.0606 & -- & -0.0016 \\
+$(2,16)$ & -0.0657 & +0.0657 & 1.000 & -0.0972 & +0.0972 & 1.000 & +0.0792 & -0.0793 & -- & -0.0019 \\
+$(4,8)$ & -0.0515 & +0.0515 & 1.000 & -0.2180 & +0.2180 & 1.000 & -0.0162 & +0.0163 & -- & -0.0026 \\
+$(8,4)$ & -0.0524 & +0.0521 & 0.995 & -0.1806 & +0.1758 & 0.974 & -0.2618 & +0.2531 & 0.967 & -0.0043 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Probe, loss and seeds.}
+The open-loop probe applies the first action chunk at one nominal start state with the goal at $(0.9,0)$ and records where the end effector crosses the bar's plane; it is deterministic for \MIP{}, so each arm's value is 0 or 1 for the middle band $|y|<0.16$, and for \MIP{} it equals 1 at $n=3200$ in all 11 configurations.
+In the share of independent-demonstration rows in which every arm is in the middle band, \MIP{} has $0.619$ and \MIP-L $0.521$ (below the saturation switch of 0.90), against $0.000$ for \FM.
+The rule for the success-and-probe association (P2) returns ``these data cannot tell'' for \MIP{} and \MIP-L (the probe at $n=3200$ is above that at $n=800$ in 3 and 9 of 11 configurations, with a rank correlation across the 44 cells of $-0.448$ and $-0.491$), and the rule for the seed-level association (P3) returns ``inconsistent with'' for both (median rank correlation $-0.017$ and $+0.094$ over the 23 and 32 of 44 cells where it is defined); the combined H-mean rule returns ``these data cannot tell'' for both.
+The seed-level rank correlation per cell has median $+0.005$ for \MIP{} (30 of 60 cells defined, 0.500 negative), $+0.026$ for \MIP-L (44 of 60, 0.455) and $-0.042$ for \MIP-E (10 of 11, 0.600).
+The probe is measured at one start state and cannot show a dependence on other arms' observations; a direct test needs the closed-loop crossing position, which the main sweep did not record; Supplementary~I reports it from retrained models.
+
+Four times the steps (\MIP{} to \MIP-E at $n=3200$) lowers the late-training loss in 11 of 11 configurations (Table~\ref{tab:decline}, last column) and lowers success in 8 of 11; losses of different widths and step counts are not comparable, and \FM's loss is not comparable with \MIP's.
+At $(1,32)$, $n=200$ (Table~\ref{tab:seeds}) the 12 seeds of \MIP-L split at the largest gap, 0.143, into 8 low-success seeds ($0.3633$--$0.5933$) and 4 higher ones ($0.7367$--$0.8267$); the grouping is by this gap rule, fixed in advance; the success values had been seen in the published table before the rule was applied, so a split was expected here.
+The late-training loss of the 8 low seeds is $0.0002$ for each, and that of the 4 others is $0.0009$, $0.0011$, $0.0008$ and $0.0008$, so the rank statistic of the rule is $0.000$ for the loss mean (and $0.438$ and $0.000$ for its coefficient of variation and spike ratio); the rank correlation of success with the loss mean is $0.601$, and the same grouping applied to the main sweep's \MIP{} gives $0.469$.
+The H-opt rule returns ``these data cannot tell'', and no learning rate was varied in the main sweep, so it cannot test whether the rate was tuned; Supplementary~I varies it at this cell.
+At $(8,4)$, $n=200$, the largest gap is $0.016$ and the rule finds no grouping; the sweep over all \MIP-family cells finds a grouping in three: \MIP{} at $(2,4)$, $n=3200$ (gap 0.102), \MIP-L at $(1,32)$, $n=200$ (0.143) and \MIP-L with same-side demonstrations at $(2,8)$, $n=3200$ (0.100).
+
+\begin{table*}[t]
+\caption{Per-arm success of \MIP{} (main sweep) and \MIP-L at $n=200$ by seed index (0--11; the same index is the same seed and demonstrations), with the collision fraction and the mean late-training loss (last 10\% of recorded steps) of the same runs; the two ends of the $D=32$ block. Post hoc (exploratory); the \MIP-L limits apply. At $(1,32)$, 8 of \MIP-L's 12 values are below $0.7200$, the lowest \MIP{} value in the row above it.}
+\label{tab:seeds}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lll cccccccccccc@{}}
+\toprule
+$(N,k)$ & Policy & Quantity & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
+\midrule
+$(1,32)$ & \MIP & success & 0.8233 & 0.7567 & 0.7333 & 0.8200 & 0.8167 & 0.7200 & 0.8567 & 0.8200 & 0.8000 & 0.7967 & 0.7800 & 0.7200 \\
+ & MIP-L & success & 0.3733 & 0.4233 & 0.3833 & 0.4533 & 0.5933 & 0.7367 & 0.7600 & 0.3633 & 0.8267 & 0.7533 & 0.4633 & 0.4200 \\
+ & MIP-L & collision & 0.6267 & 0.5767 & 0.6167 & 0.5467 & 0.4067 & 0.2633 & 0.2400 & 0.6367 & 0.1533 & 0.2467 & 0.5367 & 0.5800 \\
+ & \MIP & tail loss & 0.0008 & 0.0008 & 0.0009 & 0.0009 & 0.0008 & 0.0008 & 0.0008 & 0.0008 & 0.0008 & 0.0009 & 0.0009 & 0.0008 \\
+ & MIP-L & tail loss & 0.0002 & 0.0002 & 0.0002 & 0.0002 & 0.0002 & 0.0009 & 0.0011 & 0.0002 & 0.0008 & 0.0008 & 0.0002 & 0.0002 \\
+\midrule
+$(8,4)$ & \MIP & success & 0.6829 & 0.6758 & 0.6483 & 0.6750 & 0.6754 & 0.6579 & 0.6800 & 0.6617 & 0.6754 & 0.7000 & 0.6858 & 0.6783 \\
+ & MIP-L & success & 0.7792 & 0.7963 & 0.7996 & 0.7721 & 0.7750 & 0.7554 & 0.7500 & 0.7933 & 0.7950 & 0.8013 & 0.8071 & 0.7717 \\
+ & MIP-L & tail loss & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The AUC change \MIP-L minus \MIP{} is an identity, $\sum_n w_n(\bar y^{L}_n-\bar y^{M}_n)$ with $w=(1,2,2,1)/6$ on $n=50,200,800,3200$.
+At $(1,32)$ the four cells contribute $-0.0096$, $-0.0804$, $-0.0021$ and $+0.0220$ to the change of $-0.0700$; at $(8,4)$ they contribute $-0.0004$, $+0.0361$, $+0.0392$ and $-0.0018$ to $+0.0731$ (no intervals).
+At $(1,32)$, $n=200$, \MIP-L's mean is $0.546$ \ci{0.434}{0.658} against \MIP's $0.787$ \ci{0.758}{0.816}; at $(2,4)$ \MIP's mean falls at every step, from $0.823$ at $n=50$ to $0.637$ at $n=3200$.
+
+\emph{\MIP-E and \MIP-L at $n=3200$.}
+\MIP-E's success at $n=3200$ is below its success at $n=800$ in 10 of 11 configurations (the exception, $(2,16)$, is $+0.0135$ \ci{-0.0111}{+0.0380}); the main sweep's \MIP{} and \MIP-L are below in 11 of 11.
+Against \MIP{} at $n=3200$, \MIP-E is lower in 8 of 11 configurations, from $-0.4597$ at $(4,2)$ to $-0.0162$ at $(4,8)$, and higher at $(1,32)$ ($+0.0592$ \ci{+0.0219}{+0.0964}) and $(2,16)$ ($+0.0792$ \ci{+0.0433}{+0.1151}); at $(1,16)$ the interval includes 0 ($+0.0481$ \ci{-0.0075}{+0.1036}).
+\MIP-L's success at $n=3200$ is below the main sweep's \MIP{} in 9 of 11 configurations, most at $(4,2)$ ($0.2234$ against $0.7088$), and above it at $(1,32)$ and $(2,16)$; at $n=800$ it is above in 10 of 11.
+\FM's advantage over \MIP-E, $G^E$, has an interval above 0 in all 11 configurations ($+0.1132$ at $(1,32)$ to $+0.3294$ at $(2,4)$; main-sweep $G$: $+0.1231$ to $+0.2740$); its fixed-$D$ slope, $\theta^E_{32}=\n{+0.0376}$ \ci{+0.0309}{+0.0444}, is not used as evidence.
+\MIP-E changes \MIP{} at $n=3200$ only (four times the steps, a stretched learning-rate schedule, batch size and averaging decay not rescaled), was decided after the main and \MIP-L results, and covers independent demonstrations only; we state these numbers and offer no mechanism for them.
+
+\subsection*{G. Other policies (exploratory, 4 seeds, $\rhoz=0.017$)}
+
+How do other policies fare on some of the same configurations (Secs.~\ref{sec:dc} and~V)?
+Everything in this subsection is a post hoc exploratory description with no test and no pre-specified category.
+Entries are per-arm success; $\pm$ is the sample sd over 4 seeds.
+BC-MLP, DDPM-v and HT-Policy are not tuned (settings in Table~\ref{tab:methods}); HT-Policy's scale-head architecture is our own choice.
+\FM{} and \MIP{} columns are from the main sweep, seeds 0--3, and are unpaired with the other methods; DDPM-v and HT-Policy share seeds, demonstrations and evaluation tasks.
+
+\begin{table*}[t]
+\caption{Other policies, per-arm success (post hoc, exploratory; 4 seeds; $\pm$ sample sd). (a) AUC of BC-MLP beside \FM{} and \MIP{} (unpaired; $D=16$ for the first four configurations, 32 for the last four); BC-MLP is not read as the representative of regression. (b) Success at $n$ demonstrations in the independent-demonstration configurations and the same-side $(4,4)$ configuration; the same-side rows are not compared with the independent rows except in the text.}
+\label{tab:tierb}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}[t]{@{}lccc@{}}
+\multicolumn{4}{@{}l}{\emph{(a) AUC over the four $n$}} \\
+\toprule
+$(N,k)$ & BC-MLP & \FM & \MIP \\
+\midrule
+$(1,16)$ & $0.751\pm0.031$ & $0.963\pm0.013$ & $0.783\pm0.008$ \\
+$(2,8)$ & $0.530\pm0.018$ & $0.968\pm0.004$ & $0.745\pm0.010$ \\
+$(4,4)$ & $0.402\pm0.018$ & $0.955\pm0.003$ & $0.740\pm0.004$ \\
+$(8,2)$ & $0.242\pm0.018$ & $0.879\pm0.003$ & $0.688\pm0.017$ \\
+$(1,32)$ & $0.660\pm0.022$ & $0.934\pm0.013$ & $0.800\pm0.023$ \\
+$(2,16)$ & $0.624\pm0.011$ & $0.938\pm0.005$ & $0.737\pm0.011$ \\
+$(4,8)$ & $0.504\pm0.011$ & $0.914\pm0.003$ & $0.741\pm0.014$ \\
+$(8,4)$ & $0.349\pm0.009$ & $0.810\pm0.004$ & $0.642\pm0.012$ \\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}llcccc@{}}
+\multicolumn{6}{@{}l}{\emph{(b) success at $n$}} \\
+\toprule
+Configuration & $n$ & DDPM-v & HT-Policy & \FM & \MIP \\
+\midrule
+$(2,4)$ indep. & 200 & $0.969\pm0.010$ & $0.655\pm0.012$ & $0.984\pm0.008$ & $0.706\pm0.057$ \\
+$(2,4)$ indep. & 800 & $0.968\pm0.010$ & $0.667\pm0.040$ & $0.982\pm0.008$ & $0.674\pm0.071$ \\
+$(4,4)$ indep. & 200 & $0.953\pm0.003$ & $0.607\pm0.018$ & $0.977\pm0.004$ & $0.807\pm0.015$ \\
+$(4,4)$ indep. & 800 & $0.952\pm0.004$ & $0.621\pm0.040$ & $0.980\pm0.006$ & $0.714\pm0.015$ \\
+$(8,2)$ indep. & 200 & $0.917\pm0.010$ & $0.411\pm0.046$ & $0.913\pm0.009$ & $0.710\pm0.018$ \\
+$(8,2)$ indep. & 800 & $0.969\pm0.008$ & $0.576\pm0.029$ & $0.985\pm0.001$ & $0.793\pm0.032$ \\
+$(4,8)$ indep. & 200 & $0.930\pm0.011$ & $0.528\pm0.022$ & $0.926\pm0.008$ & $0.788\pm0.014$ \\
+$(4,8)$ indep. & 800 & $0.939\pm0.010$ & $0.491\pm0.047$ & $0.948\pm0.010$ & $0.746\pm0.022$ \\
+\midrule
+$(4,4)$ same-side & 200 & $0.793\pm0.018$ & $0.812\pm0.036$ & $0.994\pm0.003$ & $0.974\pm0.011$ \\
+$(4,4)$ same-side & 800 & $0.756\pm0.008$ & $0.686\pm0.023$ & $0.991\pm0.002$ & $0.939\pm0.013$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+In the four independent-demonstration configurations DDPM-v is close to \FM.
+The fraction of initial action chunks whose 16-step end-effector $|y|$ falls in the middle band $|y|<0.065$ (probe16\_mid, HT-Policy only) is $1.0000$ in every row of Table~\ref{tab:tierb}b except independent $(8,2)$ at $n=200$ ($0.9688$).
+HT-Policy lies below \MIP{} in all eight independent cells with high probe16\_mid, which is consistent with single-mode output; we draw no conclusion about iterative computation or heavy-tailed residuals, and the experiment was not designed to separate heavy-tailed residuals from multimodality.
+At the same-side $(4,4)$ configuration DDPM-v's per-arm success is lower than at independent $(4,4)$ ($0.793$ against $0.953$ at $n=200$; $0.756$ against $0.952$ at $n=800$), whereas \FM, \MIP{} and HT-Policy are higher; we have no explanation and did not test it.
+Adjacent-pair success was not used for any comparison here.
+
+\subsection*{H. Figures}
+
+What do the learning curves (Sec.~\ref{sec:mipn}) and the closed-loop paths (Sec.~\ref{sec:method}) look like?
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/narm_learning_curves.pdf}
+\caption{Post hoc: mean per-arm success (12 seeds, 95\% $t$ intervals) of \FM, \MIP{} and \MIP-L (follow-up) against $n$ at three configurations; dotted line at 0.95. At $(2,4)$ \FM's mean is above 0.95 at $n=200,800,3200$ (not at 50); that configuration is at the \FM{} ceiling. \MIP's mean at $n=3200$ is below its mean at $n=800$ in all three configurations, and so is \MIP-L's. The \MIP-L limits apply.}
+\label{fig:lc}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/narm_trajectories.pdf}
+\caption{Post hoc illustration (one seed, seed index 0; $n=800$; $N=4$, $k=4$; the first 4 episodes of the evaluation set, not selected; no statistics): each panel shows the end-effector paths of the 4 arms for \FM{} (top) and \MIP{} (bottom), with the bar, starts and goals; ``timed out'' marks an arm that neither reaches the goal nor touches the bar within the 60-step episode. The main sweep did not save its trained models, so both policies were retrained for this figure with the main sweep's settings for this cell; their success rates match the main sweep's for this seed exactly (300 evaluation episodes: \FM{} 0.9892, \MIP{} 0.6925).}
+\label{fig:traj}
+\end{figure*}
+
+Fig.~\ref{fig:traj} shows the task in practice; it is one seed and four episodes, so it says nothing about how often a method fails.
+
+\subsection*{I. Additional experiments (E1--E4, D1--D3)}
+
+What did the seven later experiments ask, and what did their rules return (Secs.~\ref{sec:dc}, \ref{sec:mipn} and~\ref{sec:disc})?
+These seven experiments were designed after we had seen the main results, the post hoc analyses of Supplementary~E and F and comments on an earlier draft.
+D1--D3 came after E1--E4: we had also seen their results and comments on an earlier draft that reported them.
+For each we wrote the hypothesis, a prediction and a reading rule before the first run and committed them, with the scripts and their tests, before any of the new runs (a commit of the supplementary repository); the rule applied to the data returns ``consistent with'', ``inconsistent with'' or ``these data cannot tell'' about its hypothesis, never about a cause, and ``consistent with'' is not a demonstration.
+All runs use the frozen code of the main sweep (the tagged commit of the main runs), its task, training and evaluation settings and its seed map (training seed base 170000, evaluation base 170500, demonstrations the training seed plus 100000); the new same-side runs at 8 arms share evaluation tasks and training seeds with the published independent runs, and their demonstrations differ.
+E1 and E4 retrain main-sweep models in one process and first check that each reproduces its published row (144 of 144 and 99 of 99 do).
+D2 and D3 retrain in the same way (18 of 18 and 96 of 96 rows reproduce), and D1 checks that its demonstrations and evaluation tasks are those of the published centralized rows.
+Intervals are 95\% $t$ intervals over seeds.
+Before the rules of E1--E4 were written we had seen: the results of Supplementary~F; the published independent and same-side levels of Supplementary~E, including the E1 and E2 baselines computed from them (same-side $0.916$ against independent $0.746$ for E1; rises of $0.1456$ and $0.1945$ at 2 and 4 arms for E2); the seed split at $(1,32)$, $n=200$ (Table~\ref{tab:seeds}); and one run of the E4 measurement (\MIP, $(4,4)$, $n=800$, seed 0), which partly shaped the E4 prediction.
+The new quantities had not been seen: the shuffled and frozen conditions, the 8-arm same-side runs, the lower learning rates, and the contact positions beyond that one run.
+What had been seen before D1--D3 is listed with each.
+Counted by hypothesis (E1--E4, D1, D2, and H3a and H3b of D3), five held (E2, E4, D1, D2, H3b); for E1, E3 and H3a the rules returned ``these data cannot tell'', and E3 at $10^{-4}$ alone returned the opposite of the prediction.
+
+\subsubsection*{I.1 E1: do the other arms' observations carry the rise?}
+
+Main text: Secs.~\ref{sec:dc} and~\ref{sec:disc}.
+
+\emph{Hypothesis and design.}
+The trained same-side \MIP{} uses the other arms' observations at inference, and most of its rise disappears when they are removed.
+At $(2,8),(4,4),(2,16),(4,8)$ with $n\in\{200,800\}$, 12 seeds of same-side \MIP, and 6 seeds of independent-demonstration \MIP{} as a control for the procedure itself (144 retrained models).
+Each model is evaluated three ways, the target arm always receiving its own current observation: normal; shuffle, the other arms' observations replaced at the same replanning step by those of another episode (a fixed cyclic permutation without fixed points); frozen, the other arms' observations held at their first values of the episode.
+\emph{Prediction (before the run).}
+Shuffle and frozen each remove at least half of the rise ($0.17$, the same-side minus independent difference of \MIP's success over the four configurations); we expected both rules to return ``consistent with''.
+\emph{Rule.}
+Read only if the same-side minus independent gap is at least $0.05$.
+Shuffle share: the fall in success, same-side model, on the arm-episodes whose donor episode was assigned the opposite side (meant as the ones side information would affect; the fall on all episodes and on same-side donors is reported only), divided by the gap; its interval bound at least $0.50$: ``consistent with'', at most $0.20$: ``inconsistent with''; gate: the control's fall must have an interval inside $\pm0.03$.
+Frozen share: the same-side fall minus the control's fall (Welch interval) divided by the gap; gate: the upper bound of the control's fall at most the gap.
+Combined: the two must agree.
+\emph{Result.}
+The gap is $0.1700$ \ci{0.1617}{0.1784}.
+Per-arm success (mean over the four configurations, $n\in\{200,800\}$ and seeds) under normal, shuffle and frozen inputs is $0.916$, $0.525$ and $0.001$ for \MIP{} trained on same-side demonstrations (12 seeds), and $0.750$, $0.679$ and $0.014$ for the independent-demonstration control (6 seeds).
+The shuffle fall is $\n{0.3927}$ \ci{0.3861}{0.3994} on opposite-side donors, $\n{0.3893}$ \ci{0.3827}{0.3960} on same-side donors and $\n{0.3911}$ \ci{0.3862}{0.3960} on all; in the control it is $\n{0.0704}$ \ci{0.0636}{0.0772}, outside $\pm0.03$, so the shuffle gate fails.
+Frozen takes the same-side model to $0.001$ and the control to $0.014$ (a fall of $\n{0.7356}$ \ci{0.7213}{0.7500} against a gap of $0.1700$), so the frozen gate fails.
+All three rules return ``these data cannot tell'', and the prediction was not borne out.
+For reference, the published single-arm \MIP{} (no other arms, same $n$) is at $0.741$ ($k=8$) and $0.796$ ($k=16$).
+Correction, found after the runs (post hoc): this split compares the sides assigned for generating demonstrations (the donor's and the target arm's), which the policy never observes; the target arm's assigned side agrees with the side it actually takes in $0.4994$ of $48{,}580$ arm-episodes with a recorded crossing of the bar line, of $86{,}400$ (shuffle variant, $0.481$--$0.508$ by cell), so the split into same-side and opposite-side donors ($43{,}392$ and $43{,}008$ arm-episodes; pooled success $0.932\to0.553$ and $0.928\to0.544$) is effectively random and cannot test whether the other arms tell an arm which side to take. The rule outcomes do not change, as the gates already fail; we do not say what the sensitivity reflects.
+\emph{Limits.}
+(1) Shuffle and frozen change every field of the other arms (joint angles, end-effector positions, goals), and they change $a_1$, the first pass of \MIP{} computed from the whole observation, so ``the other arms' observations'' and ``their part of $a_1$'' are not separated.
+(2) The donor episode comes from the same model's evaluation and has the training distribution of coordinates and goals; frozen inputs (the other arms standing still) hardly occur in training, so its fall may be out of distribution, and the control subtracts only an additive part.
+(3) The split of donors by assigned side cannot serve as a test (see the correction above).
+(4) It is an inference-time intervention on a retrained model, not a training-time ablation.
+(5) Twelve seeds, one method, four configurations.
+(6) A low share would leave training-side explanations of the rise open; a high share would show only that this trained model uses these inputs at inference, not that the rise originates there.
+
+\subsubsection*{I.2 E2: is \MIP's rise still there at 8 arms?}
+
+Main text: Sec.~\ref{sec:dc}.
+
+\emph{Hypothesis and design.}
+The rise of \MIP{} under same-side demonstrations persists at 8 arms.
+Same-side demonstrations at $(8,2)$ and $(8,4)$, \FM{} and \MIP{} in the main-sweep settings, $n\in\{50,200,800,3200\}$, 12 seeds (192 runs).
+The main quantity is the rise of \MIP: its per-arm success with same-side demonstrations minus that of the published independent runs of the same configuration, $n$ and seed, averaged over the two configurations and $n\in\{200,800\}$ (one value per seed).
+\emph{Prediction (before the run).}
+About $0.22$ (range $0.17$--$0.27$): the rises at 2 and 4 arms, $0.1456$ and $0.1945$, grow with arm count, and the independent \MIP{} level at 8 arms, $0.727$, leaves at most about $0.27$ of room.
+\emph{Rule.}
+Lower bound of the interval above $0.10$: ``consistent with''; upper bound below $0.05$: ``inconsistent with''; otherwise ``these data cannot tell'' (0.10 lies below the lower bound at 2 arms, $0.130$; 0.05 is about a third of the rise at 2 arms).
+\emph{Result.}
+$\n{0.2135}$ \ci{0.2081}{0.2188}; by configuration $\n{0.1960}$ \ci{0.1873}{0.2047} at $(8,2)$ and $\n{0.2309}$ \ci{0.2251}{0.2368} at $(8,4)$; the rule returns ``consistent with''.
+On the AUC over the four $n$ the rise is $0.2267$ \ci{0.2182}{0.2351} and $0.2660$ \ci{0.2598}{0.2721}.
+The prediction held, although it used the 2- and 4-arm rises we had seen.
+
+\begin{table}[t]
+\caption{Failure rate (1 minus per-arm success, unlike the other tables; mean over 12 seeds) at 8 arms with independent demonstrations (published runs) and same-side demonstrations (additional experiment). Additional experiment for the same-side columns; the independent columns are published.}
+\label{tab:e2}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\FM} & \multicolumn{2}{c}{\MIP} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$(N,k)$ & $n$ & indep. & same-side & indep. & same-side \\
+\midrule
+$(8,2)$ & 50 & 0.499 & 0.100 & 0.593 & 0.246 \\
+ & 200 & 0.085 & 0.005 & 0.285 & 0.087 \\
+ & 800 & 0.015 & 0.006 & 0.215 & 0.022 \\
+ & 3200 & 0.018 & 0.008 & 0.280 & 0.050 \\
+\midrule
+$(8,4)$ & 50 & 0.570 & 0.154 & 0.637 & 0.270 \\
+ & 200 & 0.154 & 0.082 & 0.325 & 0.115 \\
+ & 800 & 0.085 & 0.121 & 0.267 & 0.015 \\
+ & 3200 & 0.091 & 0.135 & 0.320 & 0.014 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{What we did not predict.}
+At $(8,4)$ with same-side demonstrations, \MIP{} has the lower failure rate at $n=800$ and $n=3200$ (Table~\ref{tab:e2}); the difference in success, \FM{} minus \MIP, is $\n{-0.1055}$ \ci{-0.1131}{-0.0978} and $\n{-0.1211}$ \ci{-0.1307}{-0.1115}, and \MIP{} is higher in 12 of 12 seeds at each $n$ (and on the AUC over the four $n$, $0.9090$ \ci{0.9063}{0.9116} against \FM's $0.8843$ \ci{0.8795}{0.8891}).
+At $(8,4)$, \FM's failure rate with same-side demonstrations is above its independent-demonstration rate at $n=800$ and $3200$, and below it at $n=50$ and $200$.
+At $(8,2)$ \FM{} stays ahead at every $n$ (AUC $0.9784$ \ci{0.9761}{0.9807} against $0.9143$ \ci{0.9112}{0.9174}).
+We offer no explanation, and the independent-demonstration statement ``\FM{} leads in all 11 configurations'' does not carry over to same-side demonstrations.
+\emph{Secondary rule (shape check, not used as support).}
+The excess failure rate of \MIP{} over \FM{} ($n\in\{200,800\}$) is $0.1101$ at 2 arms, $0.0141$ at 4 and $0.0065$ at 8 arms; the pre-written rule for ``about half of the 4-arm value'' returns ``consistent with''.
+We do not read this as support for any scaling: the 8-arm mean is a positive value at $(8,2)$ ($0.0488$) and a negative one at $(8,4)$ ($-0.0359$) that cancel, \FM{} is near its ceiling, the step from 2 to 4 arms is already steeper than $1/N$, and two points give a shape check, not a model.
+\emph{Limits.}
+Two 8-arm configurations ($k=2,4$, whereas the 4-arm pairs have $k=4,8$); the rise compares \MIP{} with itself and does not separate single-arm skill from coordination; the 8-arm independent and same-side demonstrations differ, so the difference comes from the joint distribution; the room for a rise is limited by the independent level, $0.727$.
+
+\subsubsection*{I.3 E3: does a lower learning rate remove the low-success group at $(1,32)$?}
+
+Main text: Sec.~\ref{sec:mipn}.
+
+\emph{Hypothesis and design.}
+The low-success group of \MIP-L at $(1,32)$, $n=200$ (8 of 12 seeds, Table~\ref{tab:seeds}) is specific to the learning rate of $10^{-3}$, and a lower rate removes it.
+Independent demonstrations, the same 12 seeds, demonstrations and evaluation tasks as the published rows; \MIP-L (width 1024, 48{,}000 steps) and \MIP{} (width 512, 24{,}000 steps) each at $3{\times}10^{-4}$ and $10^{-4}$ (48 runs).
+The two groups are the published ones: low seeds $0,1,2,3,4,7,10,11$ (mean $0.434$), high seeds $5,6,8,9$ ($0.769$).
+\emph{Prediction (before the run).}
+The low group would \emph{not} disappear: its late-training loss is lower than the high group's, so these seeds look better fitted rather than worse, and a lower rate would not worsen the fit (a guess).
+\emph{Rule} (per rate; $L$ and $H$ the means of the low and high groups).
+Low group gone (``consistent with''): $L\ge0.70$ and at least 6 of the 8 low seeds at or above $0.65$.
+Low group stays (``inconsistent with''): $L\le0.55$, at least 6 low seeds below $0.65$ and $H\ge0.65$.
+All lower ($L\le0.55$ and $H<0.65$) and anything else: ``these data cannot tell''.
+The two rates together return a sentence only if their labels agree.
+\emph{Result} (Table~\ref{tab:e3}).
+At $10^{-4}$ the rule returns ``consistent with''; at $3{\times}10^{-4}$ $L$ is $0.680$, just under the threshold, and the rule returns ``these data cannot tell''; together, ``these data cannot tell''.
+The grouping rule of Supplementary~F finds no low group at either rate.
+The prediction was not borne out: overall the rule cannot tell, and at $10^{-4}$ alone it returns the opposite of the prediction.
+The late-training loss of the low and high seeds is $0.00058$ and $0.00058$ at $3{\times}10^{-4}$ and $0.00314$ and $0.00302$ at $10^{-4}$ (rank correlation of success with loss $-0.049$ and $-0.792$; reported only).
+\MIP{} at the same cell is $0.824$ at $3{\times}10^{-4}$ and $0.555$ at $10^{-4}$, against $0.787$ at $10^{-3}$ (\MIP-L, all 12 seeds: $0.690$ and $0.776$, against $0.546$): the pre-written check for a rate that is poor for every model (a fall of more than $0.10$ in \MIP's mean) flags $10^{-4}$, the rate at which the rule returns ``consistent with'', and at $3{\times}10^{-4}$ both settings have a higher mean than at $10^{-3}$.
+\emph{Limits.}
+Two rates; one cell; the grouping comes from the same seeds (same seeds share initialization and batch order, so it is not pure regression to the mean, but other seed-dependent factors are not excluded); the loss curve is one minibatch every 200 steps, so the late-training loss has two significant digits.
+The cell is one of four in the $D=32$ slope of \MIP-L, to which $(1,32)$ contributes $-0.0303$ of the change $-0.0567$ (Supplementary~D); we recompute no slope.
+
+\begin{table}[t]
+\caption{Additional experiment E3: per-arm success at $(1,32)$, $n=200$, independent demonstrations, 12 seeds. \MIP-L: mean of the published low-group seeds, of the high-group seeds, of all 12, and its range; \MIP: mean of all 12. Rule: sentence returned for ``the low group is gone'' (the published row is the reference).}
+\label{tab:e3}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Learning rate & low (8) & high (4) & all 12 [range] & \MIP & rule \\
+\midrule
+$10^{-3}$ (published) & 0.434 & 0.769 & 0.546 [0.363, 0.827] & 0.787 & -- \\
+$3{\times}10^{-4}$ & 0.680 & 0.709 & 0.690 [0.623, 0.793] & 0.824 & cannot tell \\
+$10^{-4}$ & 0.764 & 0.802 & 0.776 [0.713, 0.853] & 0.555 & consistent with \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{I.4 E4: where does \MIP{} touch the bar in closed loop?}
+
+Main text: Sec.~\ref{sec:mipn}.
+
+\emph{Hypothesis and design.}
+If \MIP{} took a conditional average of the two sides, its arms would touch the bar mostly near its middle.
+Independent demonstrations, the 11 configurations, seeds 0--2; \MIP{} at $n=800$ and $n=3200$ and \MIP-L at $n=3200$ (99 retrained models, normal evaluation only).
+The runner's own crossing position is missing for almost every colliding arm (finite for 101, 151 and 292 of the 8464, 10408 and 14433 contacts; an arm that touches the bar is latched on that step), so the contact point is rebuilt from the recorded end-effector path: the first of the runner's eight interpolated points on the step with a collision that lies within the bar.
+With $u=|y|/0.16$ at the contact, a unit is a (configuration, seed) pair with at least 20 contacts, and $q$ is the share of its contacts with $u<0.5$ ($q=0.5$ for an even spread).
+\emph{Prediction (before the run).}
+Not concentrated at the centre: the one unit seen before ($q=0.296$, median $u=0.692$, 361 contacts) was not, and we expected ``inconsistent with'' for \MIP{} at $n=800$; there was no prediction for $n=3200$ and \MIP-L.
+\emph{Rule} (per set of 33 units).
+Median $q\ge0.65$ and at least $75\%$ of units with $q\ge0.5$: ``consistent with'' concentrated at the centre; median $q\le0.35$ and at least $75\%$ of units with $q\le0.5$: ``inconsistent with''; otherwise ``these data cannot tell''.
+The three sets must agree, and the rule is repeated without the unit seen before (if the two results differ, ``these data cannot tell'').
+\emph{Result} (Table~\ref{tab:e4}).
+All three sets return ``inconsistent with'', and so does the rule without the unit seen before.
+In every set all units have $q\le0.5$.
+The contacts lie mostly in the outer half of the bar (the band $0.75\le u<1$ holds the most contacts, $3051$ of $8464$ for \MIP{} at $n=800$), and the arms that succeed all cross the bar's plane at $u\ge1.0625$, outside its end.
+From $n=800$ to $n=3200$ the per-unit change in $q$ is $-0.0101$ \ci{-0.0280}{+0.0078}.
+\emph{Limits.}
+(1) A contact in the middle could be an almost straight crossing or a slide at an unstable point, not an average of two modes, and a contact near the bar's end is often a near miss, so neither pattern settles whether the output is an average.
+(2) The closed-loop states are not the training states, and the network output was not compared with an empirical conditional average.
+(3) No \FM{} comparison, and a collision is one kind of failure (timeouts are separate).
+(4) Independent demonstrations only.
+
+\begin{table}[t]
+\caption{Additional experiment E4: contacts of closed-loop \MIP{} with the bar, independent demonstrations, 11 configurations $\times$ 3 seeds (33 units per set). Median over units of the share of contacts with $u<0.5$; contacts pooled over units: number, share of the 33{,}300 arm-episodes, share with $u<0.5$ and median $u$.}
+\label{tab:e4}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Set & median $q$ & contacts & of arm-episodes & $u<0.5$ & median $u$ \\
+\midrule
+\MIP, $n=800$ & 0.265 & 8464 & 0.254 & 0.312 & 0.721 \\
+\MIP, $n=3200$ & 0.254 & 10408 & 0.313 & 0.308 & 0.727 \\
+\MIP-L, $n=3200$ & 0.194 & 14433 & 0.433 & 0.240 & 0.793 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{I.5 D1: does the same-side level need a network that sees the other arms?}
+
+Main text: Sec.~\ref{sec:disc}.
+
+\emph{Hypothesis and design.}
+H1: the same-side level of \MIP{} is reached only by a network that sees, and jointly outputs, the other arms; \MIP{} that sees one arm's observation and outputs only that arm's action chunk does not reach it, and stays near the centralized independent level or below.
+The competing reading: the same-side level is simply what per-arm learning reaches, the centralized network falls short of it with independent demonstrations, which add irrelevant arms, and same-side demonstrations only make up the shortfall; it expects per-arm \MIP{} to reach the centralized same-side level.
+One network shared by the arms takes one arm's observation ($k+4$ inputs) and outputs that arm's chunk, and is trained on the pooled per-arm samples of the $N$-arm demonstrations with the settings of the main sweep's single-arm \MIP.
+At $(2,8),(4,4),(2,16),(4,8)$ with $n\in\{200,800\}$ and seeds 0--5 it is trained once on independent and once on same-side demonstrations (96 models); the centralized comparison is the published runs of the same seeds.
+\emph{Fixed by design, not findings.}
+The per-arm network cannot use the other arms, and each arm's demonstrations follow the same distribution under both kinds; its same-side minus independent difference contains only demonstration sampling and training noise.
+The unknown is its level.
+\emph{Seen before.}
+The centralized levels (Supplementary~E and E1), the published single-arm \MIP{} ($0.741$ at $k=8$, $0.796$ at $k=16$) and \MIP's lower success at $n=3200$ than at $n=800$ with independent demonstrations; no per-arm \MIP{} had been seen.
+\emph{Prediction (before the run).}
+The per-arm level, averaged over the two kinds, is $0.71$--$0.79$, and the rule returns ``consistent with''; this rested mainly on the single-arm values already seen, so it was not a clean prediction.
+\emph{Rule.}
+Per seed, over the four configurations and two $n$: $\gamma$ is the centralized same-side minus independent success, $\ell$ the per-arm level (mean of the two trainings) and $\rho=(\ell-\text{centralized independent})/\gamma$.
+Gates: mean $\gamma\ge0.05$, and the interval of the per-arm same-side minus independent difference inside $\pm0.05$.
+Upper bound of $\rho$ at most $0.25$: ``consistent with'' H1; lower bound at least $0.75$: ``inconsistent with''; otherwise ``these data cannot tell''.
+\emph{Result.}
+The per-arm level is $0.7202$ on independent and $0.7125$ on same-side demonstrations, $\ell=0.7163$; the centralized levels are $0.7496$ and $0.9174$, and $\gamma=0.1678$ \ci{0.1515}{0.1840}.
+Both gates pass (the per-arm difference is $\n{-0.0077}$ \ci{-0.0260}{0.0106}).
+Per-arm minus centralized independent is $\n{-0.0333}$ \ci{-0.0561}{-0.0105}, centralized same-side minus per-arm is $\n{0.2010}$ \ci{0.1691}{0.2330}, and $\rho=\n{-0.1984}$ \ci{-0.3341}{-0.0627}.
+The rule returns ``consistent with''.
+\emph{Limits.}
+(1) The per-arm and centralized models differ in several things at once: the input omits the other arms, the output and loss cover only the arm's own chunk, the weights are shared across arms, a network with a smaller input sees $N{\cdot}n$ arm sequences, and a batch holds 256 arm samples rather than 256 joint samples; the experiment cannot separate them.
+(2) Only per-arm success is compared; joint success and same-side rates of the per-arm model are not comparable with the centralized ones.
+(3) Four configurations, $n\le800$, six seeds.
+
+\subsubsection*{I.6 D2: do failed same-side \FM{} episodes at $(8,4)$ have arms on both sides?}
+
+Main text: Sec.~\ref{sec:dc}; it follows up the $(8,4)$ result.
+
+\emph{Hypothesis and design.}
+H2: most failed episodes of same-side \FM{} at $(8,4)$ have arms on both sides of the bar when the policy replans.
+The competing reading: the arms of failed episodes keep to one side, or none, and each stalls or collides on its own.
+\FM{} at $(8,4)$, $n\in\{800,3200\}$, is retrained with the closed-loop paths recorded: seeds 0--5 on same-side demonstrations and, for description only, seeds 0--2 on independent ones.
+An arm has a side when $|y|\ge0.065$ (the middle half-width of the open-loop probe; the expert's smallest value at step 16 is $0.124$).
+An episode is split if at replanning step 16 or 24, before the expert reaches the bar (about step 25), one arm has $y\ge0.065$ and another $y\le-0.065$, and failed if any arm does not succeed.
+\emph{Seen before.}
+The published failure rates, a joint success close to the product of the per-arm rates, all arms on one side in the $t=0$ probe in $0.986$ of episodes, and no mixed sides among the episodes in which every arm passed the bar without contact; the sides in failed episodes had not been seen.
+\emph{Prediction (before the run).}
+At most $0.10$ of failed episodes are split (``inconsistent with''), with low confidence.
+\emph{Rule.}
+Gates: at least 20 failed episodes per seed, and no expert episode split on the same tasks; $f-g$ is computed only if every seed also has at least 20 successes.
+With $f$ and $g$ the per-seed shares of split episodes among failed and successful same-side episodes (both $n$ pooled): lower bounds of $f$ at least $0.50$ and of $f-g$ above 0: ``consistent with''; upper bound of $f$ at most $0.10$: ``inconsistent with''; otherwise ``these data cannot tell''.
+\emph{Result.}
+Both gates pass.
+Of 2{,}434 failed episodes none is split at step 16 or 24 ($f=0.0000$ \ci{0.0000}{0.0000}), and no successful episode is either; the rule returns ``inconsistent with''.
+\emph{Descriptive (no rule).}
+Of the 28{,}800 same-side arms, 3{,}766 failed: 1{,}872 collided and 1{,}894 timed out.
+All 1{,}894 timed-out arms have a side, none the minority side of its episode; post hoc, all end past the bar (final $x$ $0.8474$--$0.9412$, bar at $0.80$), and none is motionless over the last 8 steps. Post hoc, their closest distance to the goal has median $0.0275$ (range $0.0200$--$0.0782$; tolerance $0.02$); in the 12-seed runs (E2 and published) at $n=800$ and $3200$, same-side \FM's collision rate ($0.0636$, $0.0675$) is below its independent one ($0.0848$, $0.0888$) and its timeout rate is $0.0572$ and $0.0678$ against $0.0006$ and $0.0023$.
+Counting every replanning step, 277 failed and 73 successful episodes are split at some point, the first time at step 40 or later.
+With independent demonstrations (seeds 0--2), $862$ of $867$ failed and $923$ of $933$ successful episodes are split at step 16 or 24.
+\emph{Limits.}
+(1) Observational: a split could follow a failure in progress rather than precede it.
+(2) An arm within $0.065$ of the centre line has no side.
+(3) Only \FM, one configuration and two $n$.
+
+\subsubsection*{I.7 D3: does the second pass of \MIP{} move all arms to one side at $t=0$?}
+
+Main text: Sec.~\ref{sec:disc}; it follows up \MIP's rise of Sec.~\ref{sec:dc}.
+
+\emph{Hypothesis and design.}
+H3a: with same-side demonstrations, the share of episodes with all arms on one side rises clearly from the first pass $a_1$ to the second $a$.
+H3b: the rise is larger at $N=8$ than at $N=2$.
+Other readings: $a_1$ already puts the arms on a common side and the second pass adds little, or neither pass does at $t=0$.
+Centralized \MIP{} is retrained at $(2,8),(2,16),(4,4),(4,8),(8,2),(8,4)$, $n\in\{200,800\}$, seeds 0--3, on both kinds of demonstrations (96 models).
+At the 300 evaluation start states, each pass's chunk is run open loop for 16 steps from each arm's own start, and an arm has a side when $|y|\ge0.065$.
+\emph{Seen before.}
+The one-start open-loop probe of the final output (same-side runs mostly in the middle band at $n\ge800$, mostly on a common side at $n=200$); no first-pass output had been seen.
+\emph{Prediction (before the run).}
+Both rules return ``inconsistent with'', with low confidence.
+\emph{Rule.}
+$\Delta_N$ is the per-seed rise in the share, second pass minus first, averaged over the two configurations at $N$ and both $n$.
+H3a, at each $N\in\{2,4,8\}$: lower bound of $\Delta_N$ at least $0.25$: ``consistent with''; upper bound at most $0.10$: ``inconsistent with''; otherwise ``these data cannot tell''; a sentence is returned overall only if the three agree.
+H3b: lower bound of $\Delta_8-\Delta_2$ above $0.10$: ``consistent with''; upper bound below $0.05$: ``inconsistent with''; otherwise ``these data cannot tell''.
+\emph{Result} (Table~\ref{tab:d3}).
+H3a returns ``these data cannot tell'' at each $N$ and overall; the prediction (``inconsistent with'') was not borne out.
+Post hoc: at $N=8$ the room left by the first pass (one minus its share) is $0.2160$ on average and $0.2050$--$0.2250$ by seed, below the $0.25$ that ``consistent with'' requires of the lower bound of $\Delta_8$, so ``consistent with'' could not be returned at $N=8$ or overall; we did not check this when writing the rule.
+$\Delta_8-\Delta_2$ is $\n{-0.0798}$ \ci{-0.1000}{-0.0596}, and the rule for H3b returns ``inconsistent with''.
+\emph{Descriptive (no rule).}
+Across same-side cells the share is already $0.38$--$0.87$ at the first pass and is $0.58$--$0.94$ at the second; with independent demonstrations at $N=8$ the first-pass share is $0.000$.
+The share of arms with a side is $0.42$--$0.90$ at the first pass and $0.61$--$0.95$ at the second (same-side cells); the first-pass all-same-side share is $0.69$--$0.87$ at $N=8$ against $0.38$--$0.63$ at $N=2$.
+Post hoc, the rise divided by the room (ratio of means) is $0.362$, $0.403$ and $0.464$ at $N=2,4,8$; we chose this scale after seeing the results, and it is not a test of H3b. Post hoc, given each seed's $\Delta_2$, the largest possible $\Delta_8-\Delta_2$ is $0.0200$--$0.0567$, below the $0.10$ that ``consistent with'' for H3b requires, so that sentence could not be returned either.
+\emph{Limits.}
+(1) Only $t=0$; the two passes after replanning are not measured.
+(2) The share depends on both whether arms have a side and whether they agree, and with independent sides it falls with $N$ anyway.
+(3) $N$ and $k$ vary together, a rise at one $n$ only would be diluted by the average, and there are four seeds.
+
+\begin{table}[t]
+\caption{Additional experiment D3: share of evaluation episodes with all arms on one side at the first and second pass of \MIP{} at $t=0$, and its rise $\Delta_N$ from first to second (two configurations per $N$, $n\in\{200,800\}$; 95\% $t$ intervals, 4 seeds). Pass shares: post hoc description, no rule. The rule for H3a (same-side only) returns ``these data cannot tell'' at every $N$; the independent rows are reported only.}
+\label{tab:d3}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Demonstrations & $N$ & first pass & second pass & rise $\Delta_N$ \\
+\midrule
+same-side & 2 & 0.5023 & 0.6823 & $0.1800$ \ci{0.1628}{0.1972} \\
+ & 4 & 0.6554 & 0.7942 & $0.1387$ \ci{0.1048}{0.1727} \\
+ & 8 & 0.7840 & 0.8842 & $0.1002$ \ci{0.0919}{0.1085} \\
+\midrule
+independent & 2 & 0.1544 & 0.2617 & $0.1073$ \ci{0.0843}{0.1303} \\
+ & 4 & 0.0333 & 0.0638 & $0.0304$ \ci{0.0080}{0.0528} \\
+ & 8 & 0.0000 & 0.0019 & $0.0019$ \ci{-0.0009}{0.0046} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

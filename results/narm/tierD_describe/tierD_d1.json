@@ -1,0 +1,406 @@
+{
+ "failures": [],
+ "inputs": [
+  {
+   "path": "tierD/d1.jsonl",
+   "sha256": "0cb560f2d4a5d3a223965edd1981e5c8d0b869100777de89848bc4bfab9adcb4"
+  },
+  {
+   "path": "c1/c1_D16.jsonl",
+   "sha256": "23da37a5666e342f388c98a84cfc1113f864da42f1bf905b5b513bddb570708d"
+  },
+  {
+   "path": "c1/c1_D32.jsonl",
+   "sha256": "004f447c856430ddd0dc57fe52fa1a87166ba622b8b7f59d699a78561a528498"
+  },
+  {
+   "path": "main/m0_N1.jsonl",
+   "sha256": "9771432cbb19e0e38d0a2151270b25fde6e0b1848f4cfcfe53155f70d138915a"
+  },
+  {
+   "path": "main/m0_N2.jsonl",
+   "sha256": "981695196564d4f4ccc10a557d6b574901ecbef2e867639bd334b5f7dc545916"
+  },
+  {
+   "path": "main/m0_N4_s0.jsonl",
+   "sha256": "882d4724b3efa2a2092244474fc93e698ab73130b29f4e630d963bd6649a36aa"
+  },
+  {
+   "path": "main/m0_N4_s6.jsonl",
+   "sha256": "d9a8eb1fe0363e2a25888af74057a0f0d2f641c68a0a6f714781d93aaf6aa193"
+  },
+  {
+   "path": "main/m0_N8_s0.jsonl",
+   "sha256": "ad7c0c4d680cb209c9ca12e1de3727f3eab9f76b29cf814b45bbd91557dc0d10"
+  },
+  {
+   "path": "main/m0_N8_s6.jsonl",
+   "sha256": "da89a13ffbbaf58dd3075b144f97a2060fc8bbc4a984ff5718a83fcf4bc76ef6"
+  }
+ ],
+ "rule": {
+  "gap": {
+   "mean": 0.16776041666666663,
+   "lo": 0.15154903980900064,
+   "hi": 0.18397179352433263,
+   "se": 0.0063065009769094045,
+   "df": 5,
+   "half": 0.01621137685766599
+  },
+  "design": {
+   "mean": -0.0077083333333333726,
+   "lo": -0.026049365635531736,
+   "hi": 0.010632698968864991,
+   "se": 0.007134973120845334,
+   "df": 5,
+   "half": 0.018341032302198364
+  },
+  "gate_gap": true,
+  "gate_design": true,
+  "per_arm_minus_c0": {
+   "mean": -0.03328125000000004,
+   "lo": -0.05605216080406987,
+   "hi": -0.010510339195930207,
+   "se": 0.00885827110749547,
+   "df": 5,
+   "half": 0.022770910804069833
+  },
+  "c1_minus_per_arm": {
+   "mean": 0.20104166666666665,
+   "lo": 0.1690610970702098,
+   "hi": 0.2330222362631235,
+   "se": 0.012440984820286985,
+   "df": 5,
+   "half": 0.03198056959645684
+  },
+  "rho": {
+   "mean": -0.19838559453585872,
+   "lo": -0.33412030035335044,
+   "hi": -0.06265088871836696
+  },
+  "levels": {
+   "per_arm": 0.7163194444444444,
+   "per_arm_c0": 0.7201736111111111,
+   "per_arm_c1": 0.7124652777777777,
+   "cen_c0": 0.7496006944444445,
+   "cen_c1": 0.9173611111111111
+  },
+  "phrase": "consistent with"
+ },
+ "table": [
+  {
+   "coupling": "C0",
+   "config": [
+    2,
+    8
+   ],
+   "n": 200,
+   "per_arm": 0.7427777777777779,
+   "centralized": 0.7663888888888889,
+   "per_arm_collision": 0.24555555555555553,
+   "per_arm_timeout": 0.011666666666666665,
+   "centralized_collision": 0.23361111111111113,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.08333333333333333,
+   "all_same_2": 0.18611111111111112,
+   "committed_1": 0.44166666666666665,
+   "committed_2": 0.6336111111111112,
+   "split_share": 0.48222222222222216
+  },
+  {
+   "coupling": "C0",
+   "config": [
+    2,
+    8
+   ],
+   "n": 800,
+   "per_arm": 0.6897222222222222,
+   "centralized": 0.7091666666666665,
+   "per_arm_collision": 0.295,
+   "per_arm_timeout": 0.015277777777777777,
+   "centralized_collision": 0.29083333333333333,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.05833333333333334,
+   "all_same_2": 0.1416666666666667,
+   "committed_1": 0.3383333333333334,
+   "committed_2": 0.5272222222222221,
+   "split_share": 0.4461111111111111
+  },
+  {
+   "coupling": "C0",
+   "config": [
+    2,
+    16
+   ],
+   "n": 200,
+   "per_arm": 0.8069444444444445,
+   "centralized": 0.7594444444444445,
+   "per_arm_collision": 0.19305555555555556,
+   "per_arm_timeout": 0.0,
+   "centralized_collision": 0.24055555555555555,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.17999999999999997,
+   "all_same_2": 0.28388888888888886,
+   "committed_1": 0.5924999999999999,
+   "committed_2": 0.7452777777777778,
+   "split_share": 0.46166666666666667
+  },
+  {
+   "coupling": "C0",
+   "config": [
+    2,
+    16
+   ],
+   "n": 800,
+   "per_arm": 0.6425,
+   "centralized": 0.7174999999999999,
+   "per_arm_collision": 0.3575,
+   "per_arm_timeout": 0.0,
+   "centralized_collision": 0.2825,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.026111111111111113,
+   "all_same_2": 0.11777777777777777,
+   "committed_1": 0.23944444444444443,
+   "committed_2": 0.45444444444444443,
+   "split_share": 0.3838888888888889
+  },
+  {
+   "coupling": "C0",
+   "config": [
+    4,
+    4
+   ],
+   "n": 200,
+   "per_arm": 0.7351388888888888,
+   "centralized": 0.8019444444444445,
+   "per_arm_collision": 0.25125,
+   "per_arm_timeout": 0.01361111111111111,
+   "centralized_collision": 0.19791666666666666,
+   "centralized_timeout": 0.0001388888888888889,
+   "all_same_1": 0.007222222222222223,
+   "all_same_2": 0.02944444444444445,
+   "committed_1": 0.4463888888888889,
+   "committed_2": 0.6208333333333333,
+   "split_share": 0.8233333333333334
+  },
+  {
+   "coupling": "C0",
+   "config": [
+    4,
+    4
+   ],
+   "n": 800,
+   "per_arm": 0.8059722222222222,
+   "centralized": 0.71625,
+   "per_arm_collision": 0.18333333333333335,
+   "per_arm_timeout": 0.010694444444444444,
+   "centralized_collision": 0.28263888888888894,
+   "centralized_timeout": 0.0011111111111111111,
+   "all_same_1": 0.006111111111111111,
+   "all_same_2": 0.032777777777777774,
+   "committed_1": 0.4390277777777778,
+   "committed_2": 0.6569444444444444,
+   "split_share": 0.8388888888888887
+  },
+  {
+   "coupling": "C0",
+   "config": [
+    4,
+    8
+   ],
+   "n": 200,
+   "per_arm": 0.6856944444444445,
+   "centralized": 0.7855555555555555,
+   "per_arm_collision": 0.3025,
+   "per_arm_timeout": 0.011805555555555557,
+   "centralized_collision": 0.21444444444444444,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.0022222222222222222,
+   "all_same_2": 0.012777777777777777,
+   "committed_1": 0.35041666666666665,
+   "committed_2": 0.5583333333333333,
+   "split_share": 0.8327777777777778
+  },
+  {
+   "coupling": "C0",
+   "config": [
+    4,
+    8
+   ],
+   "n": 800,
+   "per_arm": 0.6526388888888889,
+   "centralized": 0.7405555555555555,
+   "per_arm_collision": 0.3338888888888889,
+   "per_arm_timeout": 0.013472222222222224,
+   "centralized_collision": 0.2594444444444444,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.0016666666666666668,
+   "all_same_2": 0.011666666666666665,
+   "committed_1": 0.3352777777777778,
+   "committed_2": 0.5080555555555555,
+   "split_share": 0.8055555555555557
+  },
+  {
+   "coupling": "C1",
+   "config": [
+    2,
+    8
+   ],
+   "n": 200,
+   "per_arm": 0.7566666666666668,
+   "centralized": 0.8938888888888888,
+   "per_arm_collision": 0.2283333333333333,
+   "per_arm_timeout": 0.015,
+   "centralized_collision": 0.1061111111111111,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.10111111111111111,
+   "all_same_2": 0.21333333333333335,
+   "committed_1": 0.4686111111111111,
+   "committed_2": 0.6699999999999999,
+   "split_share": 0.49055555555555547
+  },
+  {
+   "coupling": "C1",
+   "config": [
+    2,
+    8
+   ],
+   "n": 800,
+   "per_arm": 0.6761111111111111,
+   "centralized": 0.8719444444444444,
+   "per_arm_collision": 0.3036111111111111,
+   "per_arm_timeout": 0.02027777777777778,
+   "centralized_collision": 0.12805555555555556,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.05611111111111111,
+   "all_same_2": 0.13833333333333334,
+   "committed_1": 0.33805555555555555,
+   "committed_2": 0.5197222222222221,
+   "split_share": 0.4283333333333333
+  },
+  {
+   "coupling": "C1",
+   "config": [
+    2,
+    16
+   ],
+   "n": 200,
+   "per_arm": 0.8075,
+   "centralized": 0.8869444444444445,
+   "per_arm_collision": 0.1925,
+   "per_arm_timeout": 0.0,
+   "centralized_collision": 0.11305555555555556,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.16333333333333336,
+   "all_same_2": 0.27444444444444444,
+   "committed_1": 0.5822222222222222,
+   "committed_2": 0.7422222222222222,
+   "split_share": 0.4594444444444445
+  },
+  {
+   "coupling": "C1",
+   "config": [
+    2,
+    16
+   ],
+   "n": 800,
+   "per_arm": 0.6566666666666666,
+   "centralized": 0.853611111111111,
+   "per_arm_collision": 0.3433333333333333,
+   "per_arm_timeout": 0.0,
+   "centralized_collision": 0.1463888888888889,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.023333333333333334,
+   "all_same_2": 0.10611111111111111,
+   "committed_1": 0.23222222222222222,
+   "committed_2": 0.4380555555555555,
+   "split_share": 0.4038888888888889
+  },
+  {
+   "coupling": "C1",
+   "config": [
+    4,
+    4
+   ],
+   "n": 200,
+   "per_arm": 0.7184722222222222,
+   "centralized": 0.9759722222222221,
+   "per_arm_collision": 0.2702777777777778,
+   "per_arm_timeout": 0.011250000000000001,
+   "centralized_collision": 0.024027777777777776,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.007222222222222223,
+   "all_same_2": 0.04055555555555556,
+   "committed_1": 0.4627777777777778,
+   "committed_2": 0.6523611111111111,
+   "split_share": 0.7999999999999999
+  },
+  {
+   "coupling": "C1",
+   "config": [
+    4,
+    4
+   ],
+   "n": 800,
+   "per_arm": 0.7519444444444444,
+   "centralized": 0.9387500000000001,
+   "per_arm_collision": 0.23694444444444449,
+   "per_arm_timeout": 0.011111111111111112,
+   "centralized_collision": 0.06125,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.008333333333333333,
+   "all_same_2": 0.02666666666666667,
+   "committed_1": 0.43402777777777785,
+   "committed_2": 0.6443055555555556,
+   "split_share": 0.8338888888888888
+  },
+  {
+   "coupling": "C1",
+   "config": [
+    4,
+    8
+   ],
+   "n": 200,
+   "per_arm": 0.6988888888888889,
+   "centralized": 0.9459722222222221,
+   "per_arm_collision": 0.28625,
+   "per_arm_timeout": 0.014861111111111111,
+   "centralized_collision": 0.04805555555555555,
+   "centralized_timeout": 0.0059722222222222225,
+   "all_same_1": 0.0033333333333333335,
+   "all_same_2": 0.013333333333333334,
+   "committed_1": 0.3605555555555555,
+   "committed_2": 0.5645833333333333,
+   "split_share": 0.8477777777777779
+  },
+  {
+   "coupling": "C1",
+   "config": [
+    4,
+    8
+   ],
+   "n": 800,
+   "per_arm": 0.6334722222222222,
+   "centralized": 0.9718055555555556,
+   "per_arm_collision": 0.34833333333333333,
+   "per_arm_timeout": 0.018194444444444444,
+   "centralized_collision": 0.028194444444444442,
+   "centralized_timeout": 0.0,
+   "all_same_1": 0.0005555555555555556,
+   "all_same_2": 0.007777777777777778,
+   "committed_1": 0.3136111111111111,
+   "committed_2": 0.4794444444444444,
+   "split_share": 0.7911111111111112
+  }
+ ],
+ "provenance": {
+  "git_sha": "b0c79252cc96f3ccab2702e39a325100810c4846",
+  "git_dirty": false,
+  "argv": [
+   "scripts/narm_tierD_describe.py",
+   "--exp",
+   "d1"
+  ],
+  "torch_version": "2.14.1+cpu"
+ }
+}

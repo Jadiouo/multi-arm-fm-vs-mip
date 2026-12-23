@@ -1,0 +1,1 @@
+{"schedule": "linear", "ddim": 50, "steps": 6000, "bridge_frac": 0.051, "data_bridge_frac": 0.006, "frac_cluster0": 0.461, "mean_dist": 0.4955146327971704}

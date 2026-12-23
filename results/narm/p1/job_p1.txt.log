@@ -1,0 +1,17 @@
+11:13:07 [0s] preflight ok: tag narm-prerun2 -> fd3869325
+11:13:07 [0s] preflight ok: runner /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py
+11:13:07 [0s] preflight ok: runner tree HEAD == tag commit
+11:13:07 [0s] preflight ok: runner tree clean (git status --short -- dpm scripts tests data pyproject.toml)
+11:13:07 [0s] preflight ok: python /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python
+11:13:10 [3s] preflight ok: torch_version 2.14.1+cu130
+11:13:11 [4s] preflight ok: call list parses (2 calls)
+11:13:11 [4s] preflight ok: --out / --git-tag pairing
+11:13:11 [4s] job calls=/home/lex/Documents/diffusion-policy-multimodal/docs/narm/calls/p1.txt est=3600s/call dry=0 sha=fd3869325 logdir=/home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs
+11:13:11 [4s] start p1_c0 [2] want=84 have=0 watchdog=10800s
+11:54:56 [2509s] runner p1_c0 rc=0 secs=2505 rows=84/84 gpu_mem_peak=2228MiB (whole GPU incl. display) max_rss_kB=5232984 (largest single process; /usr/bin/time -v)
+11:54:57 [2510s] check ok p1_c0: rows=84/84, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+11:54:57 [2510s] start p1_c1 [3] want=12 have=0 watchdog=10800s
+12:00:48 [2861s] runner p1_c1 rc=0 secs=351 rows=12/12 gpu_mem_peak=2007MiB (whole GPU incl. display) max_rss_kB=2784828 (largest single process; /usr/bin/time -v)
+12:00:49 [2862s] check ok p1_c1: rows=12/12, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+12:00:49 [2862s] gpu memory.used peak over the job: 2228 MiB (whole GPU incl. display / other processes)
+12:00:49 [2862s] JOB FINISHED (wall 2862s, 2 calls listed, 2 run now). No result was printed.

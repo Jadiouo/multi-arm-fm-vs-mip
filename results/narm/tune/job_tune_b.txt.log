@@ -1,0 +1,23 @@
+14:07:23 [0s] preflight ok: tag narm-prerun2 -> fd3869325
+14:07:23 [0s] preflight ok: runner /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py
+14:07:23 [0s] preflight ok: runner tree HEAD == tag commit
+14:07:23 [0s] preflight ok: runner tree clean (git status --short -- dpm scripts tests data pyproject.toml)
+14:07:23 [0s] preflight ok: python /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python
+14:07:24 [1s] preflight ok: torch_version 2.14.1+cu130
+14:07:25 [2s] preflight ok: call list parses (4 calls)
+14:07:25 [2s] preflight ok: --out / --git-tag pairing
+14:07:25 [2s] job calls=/home/lex/Documents/diffusion-policy-multimodal/docs/narm/calls/tune_b.txt est=2000s/call dry=0 sha=fd3869325 logdir=/home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs
+14:07:25 [2s] start tune_FlowMatching_minmax_L [2] want=24 have=0 watchdog=6000s
+14:30:58 [1415s] runner tune_FlowMatching_minmax_L rc=0 secs=1413 rows=24/24 gpu_mem_peak=2654MiB (whole GPU incl. display) max_rss_kB=4416360 (largest single process; /usr/bin/time -v)
+14:30:59 [1416s] check ok tune_FlowMatching_minmax_L: rows=24/24, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+14:30:59 [1416s] start tune_FlowMatching_zscore_L [3] want=24 have=0 watchdog=6000s
+14:54:42 [2839s] runner tune_FlowMatching_zscore_L rc=0 secs=1423 rows=24/24 gpu_mem_peak=2654MiB (whole GPU incl. display) max_rss_kB=4417116 (largest single process; /usr/bin/time -v)
+14:54:43 [2840s] check ok tune_FlowMatching_zscore_L: rows=24/24, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+14:54:43 [2840s] start tune_MIP_minmax_L [4] want=24 have=0 watchdog=6000s
+15:27:37 [4814s] runner tune_MIP_minmax_L rc=0 secs=1974 rows=24/24 gpu_mem_peak=2674MiB (whole GPU incl. display) max_rss_kB=4416704 (largest single process; /usr/bin/time -v)
+15:27:38 [4815s] check ok tune_MIP_minmax_L: rows=24/24, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+15:27:38 [4815s] start tune_MIP_zscore_L [5] want=24 have=0 watchdog=6000s
+16:00:32 [6789s] runner tune_MIP_zscore_L rc=0 secs=1974 rows=24/24 gpu_mem_peak=2672MiB (whole GPU incl. display) max_rss_kB=4419860 (largest single process; /usr/bin/time -v)
+16:00:33 [6790s] check ok tune_MIP_zscore_L: rows=24/24, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+16:00:33 [6790s] gpu memory.used peak over the job: 2674 MiB (whole GPU incl. display / other processes)
+16:00:33 [6790s] JOB FINISHED (wall 6790s, 4 calls listed, 4 run now). No result was printed.

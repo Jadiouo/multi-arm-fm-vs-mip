@@ -1,0 +1,2 @@
+# tier D D3 (docs/narm/tierD_addendum_7.md): retrained centralized MIP, C1 and C0, configs 2x8,2x16,4x4,4x8,8x2,8x4, n 200,800, seed_idx 0-3; both passes on the evaluation starts; expected rows 96
+--exp d3 --min-avail-gb 8

@@ -1,0 +1,31 @@
+16:05:14 [0s] preflight ok: tag narm-frozen -> 5b1642dbb
+16:05:14 [0s] preflight ok: runner /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py
+16:05:14 [0s] preflight ok: runner tree HEAD == tag commit
+16:05:14 [0s] preflight ok: runner tree clean (git status --short -- dpm scripts tests data pyproject.toml)
+16:05:14 [0s] preflight ok: python /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python
+16:05:15 [1s] preflight ok: torch_version 2.14.1+cu130
+16:05:16 [2s] preflight ok: call list parses (2 calls)
+16:05:16 [2s] preflight ok: --out / --git-tag pairing
+16:05:16 [2s] job calls=/home/lex/Documents/diffusion-policy-multimodal/docs/narm/calls/s2.txt est=2800s/call dry=1 sha=5b1642dbb logdir=/home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs
+16:05:16 [2s] DRY: [2] s2_nc1 expected_rows=64 have=0 watchdog=8400s
+16:05:16 [2s] DRY:   /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py --tag s2_nc1 --out results/narm/s2 --coupling C0 --configs 4x4,2x4 --methods FlowMatching,MIP --method_cfg FlowMatching:act_norm=zscore,width=1024,steps=48000 --method_cfg MIP:act_norm=minmax,width=512,steps=24000 --n_demos 200,800 --train_base 170000 --eval_base 170500 --seeds 8 --seed_start 0 --lr 1e-3 --eval_eps 300 --T 60 --bar_half 0.16 --rho_train 0.017 --rho_eval 0.017 --extra_eval rho=0,rho=0.034,steps=1,steps=50 --extra_eval_eps 100 --mmd --device cuda --workers 2 --train_seed_offset 1000 > /dev/null 2> /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs/s2_nc1.err   (then: row check)
+16:05:16 [2s] DRY: [3] s2_nc2 expected_rows=64 have=0 watchdog=8400s
+16:05:16 [2s] DRY:   /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py --tag s2_nc2 --out results/narm/s2 --coupling C0 --configs 4x4,2x4 --methods FlowMatching,MIP --method_cfg FlowMatching:act_norm=zscore,width=1024,steps=48000 --method_cfg MIP:act_norm=minmax,width=512,steps=24000 --n_demos 200,800 --train_base 170000 --eval_base 170500 --seeds 8 --seed_start 0 --lr 1e-3 --eval_eps 300 --T 60 --bar_half 0.16 --rho_train 0.017 --rho_eval 0.017 --extra_eval rho=0,rho=0.034,steps=1,steps=50 --extra_eval_eps 100 --mmd --device cuda --workers 2 --arm_perm reverse > /dev/null 2> /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs/s2_nc2.err   (then: row check)
+16:05:16 [2s] DRY RUN done: nothing was run
+14:20:38 [0s] preflight ok: tag narm-frozen -> 5b1642dbb
+14:20:38 [0s] preflight ok: runner /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py
+14:20:38 [0s] preflight ok: runner tree HEAD == tag commit
+14:20:38 [0s] preflight ok: runner tree clean (git status --short -- dpm scripts tests data pyproject.toml)
+14:20:38 [0s] preflight ok: python /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python
+14:20:41 [3s] preflight ok: torch_version 2.14.1+cu130
+14:20:41 [3s] preflight ok: call list parses (2 calls)
+14:20:41 [3s] preflight ok: --out / --git-tag pairing
+14:20:41 [3s] job calls=/home/lex/Documents/diffusion-policy-multimodal/docs/narm/calls/s2.txt est=2800s/call dry=0 sha=5b1642dbb logdir=/home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs
+14:20:42 [4s] start s2_nc1 [2] want=64 have=0 watchdog=8400s
+15:04:37 [2639s] runner s2_nc1 rc=0 secs=2635 rows=64/64 gpu_mem_peak=2189MiB (whole GPU incl. display) max_rss_kB=3198492 (largest single process; /usr/bin/time -v)
+15:04:38 [2640s] check ok s2_nc1: rows=64/64, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+15:04:38 [2640s] start s2_nc2 [3] want=64 have=0 watchdog=8400s
+15:50:04 [5366s] runner s2_nc2 rc=0 secs=2726 rows=64/64 gpu_mem_peak=2196MiB (whole GPU incl. display) max_rss_kB=3272360 (largest single process; /usr/bin/time -v)
+15:50:05 [5367s] check ok s2_nc2: rows=64/64, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+15:50:05 [5367s] gpu memory.used peak over the job: 2196 MiB (whole GPU incl. display / other processes)
+15:50:05 [5367s] JOB FINISHED (wall 5367s, 2 calls listed, 2 run now). No result was printed.

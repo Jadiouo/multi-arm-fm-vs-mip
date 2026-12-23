@@ -1,0 +1,206 @@
+{
+ "args": {
+  "n_demos": 200,
+  "steps": 24000,
+  "eval_eps": 100,
+  "seeds": 3,
+  "methods": "BC-MLP,MIP,Diffusion,FlowMatching",
+  "out": "results/s0"
+ },
+ "rows": {
+  "BC-MLP": [
+   {
+    "success": 0.95,
+    "collision": 0.05,
+    "mode_tv": 0.21078947368421053,
+    "left_frac": 0.7157894736842105,
+    "frac_mode_defined": 0.95,
+    "switch": 0.0,
+    "jerk": 4.6762141990661625,
+    "n_params": 239776,
+    "final_loss": 0.0182624664157629,
+    "probe_left": 1.0,
+    "probe_right": 0.0,
+    "probe_mid": 0.0
+   },
+   {
+    "success": 0.99,
+    "collision": 0.01,
+    "mode_tv": 0.09075757575757581,
+    "left_frac": 0.5757575757575758,
+    "frac_mode_defined": 0.99,
+    "switch": 0.0,
+    "jerk": 4.4718464303016665,
+    "n_params": 239776,
+    "final_loss": 0.017723001539707184,
+    "probe_left": 0.0,
+    "probe_right": 1.0,
+    "probe_mid": 0.0
+   },
+   {
+    "success": 0.96,
+    "collision": 0.04,
+    "mode_tv": 0.018333333333333313,
+    "left_frac": 0.4583333333333333,
+    "frac_mode_defined": 0.96,
+    "switch": 0.0,
+    "jerk": 4.5064266538619995,
+    "n_params": 239776,
+    "final_loss": 0.020559260621666908,
+    "probe_left": 0.0,
+    "probe_right": 0.0,
+    "probe_mid": 1.0
+   }
+  ],
+  "MIP": [
+   {
+    "success": 1.0,
+    "collision": 0.0,
+    "mode_tv": 0.135,
+    "left_frac": 0.64,
+    "frac_mode_defined": 1.0,
+    "switch": 0.0,
+    "jerk": 3.1920709800720215,
+    "n_params": 239776,
+    "final_loss": 0.39757052063941956,
+    "probe_left": 0.0,
+    "probe_right": 0.0,
+    "probe_mid": 1.0
+   },
+   {
+    "success": 0.99,
+    "collision": 0.01,
+    "mode_tv": 0.020050505050505096,
+    "left_frac": 0.5050505050505051,
+    "frac_mode_defined": 0.99,
+    "switch": 0.0,
+    "jerk": 3.1698194432258604,
+    "n_params": 239776,
+    "final_loss": 0.3744116425514221,
+    "probe_left": 0.0,
+    "probe_right": 0.0,
+    "probe_mid": 1.0
+   },
+   {
+    "success": 1.0,
+    "collision": 0.0,
+    "mode_tv": 0.08000000000000002,
+    "left_frac": 0.52,
+    "frac_mode_defined": 1.0,
+    "switch": 0.0,
+    "jerk": 3.1821362936496733,
+    "n_params": 239776,
+    "final_loss": 0.37233439087867737,
+    "probe_left": 0.0,
+    "probe_right": 0.0,
+    "probe_mid": 1.0
+   }
+  ],
+  "Diffusion": [
+   {
+    "success": 0.92,
+    "collision": 0.07,
+    "mode_tv": 0.021129032258064506,
+    "left_frac": 0.4838709677419355,
+    "frac_mode_defined": 0.93,
+    "switch": 0.01,
+    "jerk": 7.798238248825073,
+    "n_params": 239776,
+    "final_loss": 0.03451535850763321,
+    "probe_left": 0.43,
+    "probe_right": 0.46,
+    "probe_mid": 0.11
+   },
+   {
+    "success": 0.81,
+    "collision": 0.18,
+    "mode_tv": 0.10036585365853656,
+    "left_frac": 0.5853658536585366,
+    "frac_mode_defined": 0.82,
+    "switch": 0.0,
+    "jerk": 8.374346656799316,
+    "n_params": 239776,
+    "final_loss": 0.048464711755514145,
+    "probe_left": 0.5233333333333333,
+    "probe_right": 0.44666666666666666,
+    "probe_mid": 0.03
+   },
+   {
+    "success": 0.82,
+    "collision": 0.18,
+    "mode_tv": 0.08634146341463417,
+    "left_frac": 0.35365853658536583,
+    "frac_mode_defined": 0.82,
+    "switch": 0.0,
+    "jerk": 9.179781103134156,
+    "n_params": 239776,
+    "final_loss": 0.03908226639032364,
+    "probe_left": 0.4033333333333333,
+    "probe_right": 0.5066666666666667,
+    "probe_mid": 0.09
+   }
+  ],
+  "FlowMatching": [
+   {
+    "success": 1.0,
+    "collision": 0.0,
+    "mode_tv": 0.015000000000000013,
+    "left_frac": 0.52,
+    "frac_mode_defined": 1.0,
+    "switch": 0.0,
+    "jerk": 6.927966532707214,
+    "n_params": 239776,
+    "final_loss": 0.16571559011936188,
+    "probe_left": 0.5133333333333333,
+    "probe_right": 0.4866666666666667,
+    "probe_mid": 0.0
+   },
+   {
+    "success": 1.0,
+    "collision": 0.0,
+    "mode_tv": 0.015000000000000013,
+    "left_frac": 0.47,
+    "frac_mode_defined": 1.0,
+    "switch": 0.0,
+    "jerk": 7.178139081001282,
+    "n_params": 239776,
+    "final_loss": 0.17145590484142303,
+    "probe_left": 0.45,
+    "probe_right": 0.5466666666666666,
+    "probe_mid": 0.0033333333333333335
+   },
+   {
+    "success": 1.0,
+    "collision": 0.0,
+    "mode_tv": 0.030000000000000027,
+    "left_frac": 0.41,
+    "frac_mode_defined": 1.0,
+    "switch": 0.0,
+    "jerk": 7.201982426643371,
+    "n_params": 239776,
+    "final_loss": 0.13458965718746185,
+    "probe_left": 0.47,
+    "probe_right": 0.53,
+    "probe_mid": 0.0
+   }
+  ]
+ },
+ "info": {
+  "0": {
+   "demo_left_frac": 0.505,
+   "corr_start_y_mode": 0.13851922287044802,
+   "n_samples": 12586
+  },
+  "1": {
+   "demo_left_frac": 0.485,
+   "corr_start_y_mode": 0.09894467733566518,
+   "n_samples": 12633
+  },
+  "2": {
+   "demo_left_frac": 0.44,
+   "corr_start_y_mode": 0.01880180051467782,
+   "n_samples": 12617
+  }
+ },
+ "demo_jerk": 9.671807773113251
+}

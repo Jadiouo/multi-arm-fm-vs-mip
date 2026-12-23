@@ -1,0 +1,20 @@
+[project]
+name = "dpm"
+version = "0.1.0"
+description = "Generative control policies vs action dimension: shared pipeline (S0)"
+requires-python = ">=3.12"
+dependencies = ["numpy", "matplotlib", "scipy", "mujoco"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["dpm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

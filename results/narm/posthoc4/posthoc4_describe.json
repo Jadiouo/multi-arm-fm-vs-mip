@@ -1,0 +1,344 @@
+{
+ "integrity_failures": [],
+ "repro_checked": true,
+ "z1": {
+  "8x4": {
+   "swapped": "8x4",
+   "mean": -0.019443822226425368,
+   "lo": -0.02642222430908388,
+   "hi": -0.012465420143766854,
+   "se": 0.003170581160287317
+  },
+  "1x32": {
+   "swapped": "1x32",
+   "mean": -0.018118847093386726,
+   "lo": -0.038650261271151676,
+   "hi": 0.0024125670843782275,
+   "se": 0.009328283784026113
+  }
+ },
+ "z2": {
+  "1x32": {
+   "left_out": "1x32",
+   "kept": [
+    "2x16",
+    "4x8",
+    "8x4"
+   ],
+   "main": {
+    "mean": -0.037419902623057555,
+    "lo": -0.04787448824304054,
+    "hi": -0.02696531700307457,
+    "se": 0.004749957341624105
+   },
+   "mip_L": {
+    "mean": -0.07267325800589114,
+    "lo": -0.08164228246448599,
+    "hi": -0.06370423354729629,
+    "se": 0.004075004512171004
+   }
+  },
+  "2x16": {
+   "left_out": "2x16",
+   "kept": [
+    "1x32",
+    "4x8",
+    "8x4"
+   ],
+   "main": {
+    "mean": 0.02312772779255783,
+    "lo": 0.014644096798965948,
+    "hi": 0.03161135878614971,
+    "se": 0.0038544698744078136
+   },
+   "mip_L": {
+    "mean": -0.04180786149824801,
+    "lo": -0.06792872129057197,
+    "hi": -0.015687001705924047,
+    "se": 0.011867803684435749
+   }
+  },
+  "4x8": {
+   "left_out": "4x8",
+   "kept": [
+    "1x32",
+    "2x16",
+    "8x4"
+   ],
+   "main": {
+    "mean": 0.012792945608941014,
+    "lo": 0.006243427011769769,
+    "hi": 0.01934246420611226,
+    "se": 0.0029757213796473545
+   },
+   "mip_L": {
+    "mean": -0.051251097267294286,
+    "lo": -0.07242862900746457,
+    "hi": -0.030073565527124008,
+    "se": 0.00962184212968003
+   }
+  },
+  "8x4": {
+   "left_out": "8x4",
+   "kept": [
+    "1x32",
+    "2x16",
+    "4x8"
+   ],
+   "main": {
+    "mean": 0.03492357266226007,
+    "lo": 0.019520297070382997,
+    "hi": 0.05032684825413715,
+    "se": 0.006998355041719479
+   },
+   "mip_L": {
+    "mean": -0.006570607622567185,
+    "lo": -0.04244604788118351,
+    "hi": 0.02930483263604914,
+    "se": 0.016299719284396556
+   }
+  }
+ },
+ "z3": {
+  "rows": [
+   {
+    "config": "1x32",
+    "N": 1,
+    "x": -1.0397207708399179,
+    "w": -0.4328085122666891,
+    "dAUC": -0.0700462962962963,
+    "contribution": -0.030316633289791697
+   },
+   {
+    "config": "2x16",
+    "N": 2,
+    "x": -0.3465735902799726,
+    "w": -0.14426950408889636,
+    "dAUC": 0.024236111111111153,
+    "contribution": 0.003496531731043397
+   },
+   {
+    "config": "4x8",
+    "N": 4,
+    "x": 0.3465735902799727,
+    "w": 0.14426950408889638,
+    "dAUC": -0.012523148148148136,
+    "contribution": 0.0018067083729651125
+   },
+   {
+    "config": "8x4",
+    "N": 8,
+    "x": 1.0397207708399179,
+    "w": 0.4328085122666891,
+    "dAUC": 0.07310763888888888,
+    "contribution": -0.03164160842283034
+   }
+  ],
+  "sum_contributions": -0.05665500160861353,
+  "sum_x2": 2.4022650695910066,
+  "sum_x2_frozen": 2.4022650695910066,
+  "weights_match_frozen": true,
+  "theta_32": 0.012197786196404973,
+  "theta_L_32": -0.04445721541220857,
+  "difference": -0.05665500160861354,
+  "max_per_seed_residual": 4.163336342344337e-17
+ },
+ "references": {
+  "theta_32": {
+   "mean": 0.012197786196404973,
+   "lo": 0.0047364407261920455,
+   "hi": 0.0196591316666179,
+   "se": 0.003390002624961938
+  },
+  "theta_L_32": {
+   "mean": -0.04445721541220857,
+   "lo": -0.06627057623039738,
+   "hi": -0.02264385459401975,
+   "se": 0.009910725984758848
+  }
+ },
+ "meta": {
+  "status": "post hoc description; not registered; no class, no verdict",
+  "S": 12,
+  "ns": [
+   50,
+   200,
+   800,
+   3200
+  ],
+  "block": 32,
+  "configs": [
+   "1x32",
+   "2x16",
+   "4x8",
+   "8x4"
+  ],
+  "z1_swapped": [
+   "8x4",
+   "1x32"
+  ],
+  "interval": "95% t over 12 per-seed values",
+  "field": "norm_success clipped to [0,1] before the AUC",
+  "slope": "frozen fixed-D OLS slope of G on ln N (analyze_narm.theta_series / lnN_weights)"
+ },
+ "inputs": [
+  {
+   "path": "main/m0_N1.jsonl",
+   "rows": 288,
+   "sha256": "9771432cbb19e0e38d0a2151270b25fde6e0b1848f4cfcfe53155f70d138915a",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N2.jsonl",
+   "rows": 288,
+   "sha256": "981695196564d4f4ccc10a557d6b574901ecbef2e867639bd334b5f7dc545916",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N4_s0.jsonl",
+   "rows": 144,
+   "sha256": "882d4724b3efa2a2092244474fc93e698ab73130b29f4e630d963bd6649a36aa",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N4_s6.jsonl",
+   "rows": 144,
+   "sha256": "d9a8eb1fe0363e2a25888af74057a0f0d2f641c68a0a6f714781d93aaf6aa193",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N8_s0.jsonl",
+   "rows": 96,
+   "sha256": "ad7c0c4d680cb209c9ca12e1de3727f3eab9f76b29cf814b45bbd91557dc0d10",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N8_s6.jsonl",
+   "rows": 96,
+   "sha256": "da89a13ffbbaf58dd3075b144f97a2060fc8bbc4a984ff5718a83fcf4bc76ef6",
+   "kind": "main"
+  },
+  {
+   "path": "c1/c1_D16.jsonl",
+   "rows": 192,
+   "sha256": "23da37a5666e342f388c98a84cfc1113f864da42f1bf905b5b513bddb570708d",
+   "kind": "c1"
+  },
+  {
+   "path": "c1/c1_D32.jsonl",
+   "rows": 192,
+   "sha256": "004f447c856430ddd0dc57fe52fa1a87166ba622b8b7f59d699a78561a528498",
+   "kind": "c1"
+  },
+  {
+   "path": "capmatch/cm_N1_s0.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "d93839fbab717cbd8c307a87ccbf006b062ca1520712ffdd066bdb29c6690a65"
+  },
+  {
+   "path": "capmatch/cm_N1_s6.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "136bd23d100d95196cf7aeb776fd39572510c36f4e0eecb01083469dd685f97e"
+  },
+  {
+   "path": "capmatch/cm_N2_s0.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "f6e3f2ebba7e645890d19226db0d59799ff5226a286502af4ab1f74e0b25ce4d"
+  },
+  {
+   "path": "capmatch/cm_N2_s6.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "a8f473e8936d0e6eff26a9c35628c8109d2af3d96ee0408d69ed67ad66d5e9fc"
+  },
+  {
+   "path": "capmatch/cm_N4_s0.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "91c411036a1d4e18e5fa04ca9c295b7b8113e632b1713a312a965ffeb6667946"
+  },
+  {
+   "path": "capmatch/cm_N4_s6.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "526a9e6dba1a8597721b80c6e5fbe3f4a950c0a8eac243a69497cc74b3e58578"
+  },
+  {
+   "path": "capmatch/cm_N8_s0.jsonl",
+   "kind": "capmatch",
+   "rows": 48,
+   "sha256": "68bfceb605da871d52671472dfade5c7e54fe264cda53853248af4faa26f87de"
+  },
+  {
+   "path": "capmatch/cm_N8_s6.jsonl",
+   "kind": "capmatch",
+   "rows": 48,
+   "sha256": "8df0de0f561df44eb8a84e4da4e08158b5b35a6a37cc7f7a055f588d4292d814"
+  },
+  {
+   "path": "capmatch/cm_c1_D16.jsonl",
+   "kind": "capmatch",
+   "rows": 96,
+   "sha256": "4ad4cc0089d1accf2d4b9d969a9386208752e89ced02ccd92c68b13d9d6c2b52"
+  },
+  {
+   "path": "capmatch/cm_c1_D32.jsonl",
+   "kind": "capmatch",
+   "rows": 96,
+   "sha256": "e45177d1b19346e49756b481bce3ab8e442d783d187ea84dcfde3b3b4f413b95"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_N1.txt",
+   "kind": "calls",
+   "rows": 2,
+   "sha256": "52801b906edbb9a80c5a2a57a0692d6065387399fc25a872cb7abf337bd8ec86"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_N2.txt",
+   "kind": "calls",
+   "rows": 2,
+   "sha256": "23d8030a3f254c94f8ea85ce963b81322fbf112504f98ad624a89f7bb444e70d"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_N4.txt",
+   "kind": "calls",
+   "rows": 2,
+   "sha256": "aea8ac43ac4ea27d972c3870d8d9a29a8ca8e746ab197125dc051ef3652c80bd"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_N8.txt",
+   "kind": "calls",
+   "rows": 2,
+   "sha256": "60960ca2a56b1c3252def6b3fe6dad40c0f32f6f7877f8101748056643e35679"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_c1_D16.txt",
+   "kind": "calls",
+   "rows": 1,
+   "sha256": "4e8008c10270fb3f1f9fbfa196e00be66fe92331637a64b9f8f25c34646f0e61"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_c1_D32.txt",
+   "kind": "calls",
+   "rows": 1,
+   "sha256": "9756a3bc5a4fa3755563c7716a86d7e936450dd9d0190a4edef6f7875c2003c6"
+  },
+  {
+   "path": "capmatch_describe/capmatch_describe.json",
+   "kind": "registered",
+   "rows": 1203,
+   "sha256": "37eac7462c5070fd43fba6f254013800d6647ba1e5daaea4424defad280dc611"
+  }
+ ],
+ "provenance": {
+  "git_sha": "f5905563edc87500121a2967efd701bc79e5ed98",
+  "git_dirty": false,
+  "argv": [
+   "scripts/narm_posthoc4_describe.py"
+  ],
+  "torch_version": "2.14.1+cpu"
+ }
+}

@@ -1,0 +1,2 @@
+# tier D D1 (docs/narm/tierD_addendum_7.md): per-arm MIP (own observation block in, own chunk out, one shared network) on the demos of the published centralized cells; C0 and C1, configs 2x8,4x4,2x16,4x8, n 200,800, seed_idx 0-5; expected rows 96
+--exp d1 --min-avail-gb 8

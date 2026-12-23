@@ -1,0 +1,2018 @@
+{
+ "meta": {
+  "args": {
+   "tag": "p0_small",
+   "out": "results/narm/p0",
+   "rho0": 0.033,
+   "n_pred": 3200,
+   "n_uni": 800,
+   "eval_eps": 300,
+   "n_chk": 20,
+   "rollout_eps": 30,
+   "only": null,
+   "run_tests": true
+  },
+  "total_secs": 464.411669254303,
+  "tests": {
+   "returncode": 0,
+   "tail": [
+    "........................................                                 [100%]",
+    "40 passed in 19.03s"
+   ]
+  },
+  "seeds": {
+   "demo": 220000,
+   "eval": 120500
+  }
+ },
+ "provenance": {
+  "git_sha": "e2df7783b06f4764dfd16968c798a233c7ded4e6",
+  "git_dirty": false,
+  "argv": [
+   "scripts/narm_p0.py",
+   "--tag",
+   "p0_small",
+   "--n_uni",
+   "800",
+   "--run_tests"
+  ],
+  "torch_version": "2.14.1+cpu"
+ },
+ "rows": [
+  {
+   "N": 1,
+   "k": 8,
+   "D": 8,
+   "coupling": "C0",
+   "sigma": 0.02422,
+   "b_side_cv_acc_max": 0.4990625,
+   "c_max_abs_corr": {
+    "goal_x": 0.0,
+    "goal_y": 0.0,
+    "side": 0.0
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03390050781605324,
+    "joint_norm_rms": 0.06593722781112968,
+    "null_frac": 0.7473868057262572,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.75
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": null,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": null,
+   "g_timing": {
+    "sec_per_demo": 0.0037605698903401693,
+    "sec_expert_eval": 1.1281709671020508,
+    "sec_zero_rollout": 0.09685111045837402,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 0.9685111045837402,
+    "mujoco_sec": 0.058992528152884915,
+    "sec_per_demo_train": 0.0038174751400947573
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9878249832055822,
+      "bc_max": 0.5631877792136358,
+      "sep_min": 6.072208283710343
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5631877792136358,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9224407756585217,
+      "bc_max": 0.4642761211602521,
+      "sep_min": 5.761855153188314,
+      "r2_goal_q0_min": 0.98893295026096
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 323.109375,
+   "secs": 7.898183584213257,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 2,
+   "k": 4,
+   "D": 8,
+   "coupling": "C0",
+   "sigma": 0.03206,
+   "b_side_cv_acc_max": 0.4996875,
+   "c_max_abs_corr": {
+    "goal_x": 0.013204046337992093,
+    "goal_y": 0.0057733177351682,
+    "side": 0.0175
+   },
+   "c_sides_all_equal": false,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.033057364429467426,
+    "joint_norm_rms": 0.06154519201399841,
+    "null_frac": 0.5049143544033765,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.5
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 0.49333333333333335,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.006576779683430989,
+    "sec_expert_eval": 1.9730339050292969,
+    "sec_zero_rollout": 0.16601037979125977,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 1.6601037979125977,
+    "mujoco_sec": 0.09256739862030372,
+    "sec_per_demo_train": 0.006624052524566651
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9899396987498891,
+      "bc_max": 0.5626240327787299,
+      "sep_min": 5.625286116676426
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9898365025880923,
+      "bc_max": 0.551652767850727,
+      "sep_min": 5.6600242182656935
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5626240327787299,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9512960909781648,
+      "bc_max": 0.493722763349577,
+      "sep_min": 5.464177578894925,
+      "r2_goal_q0_min": 0.9903291483347328
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9554715858981335,
+      "bc_max": 0.49075727657620916,
+      "sep_min": 5.477272882415271,
+      "r2_goal_q0_min": 0.9901893549492085
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 2,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 326.1796875,
+   "secs": 13.245242595672607,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 4,
+   "k": 2,
+   "D": 8,
+   "coupling": "C0",
+   "sigma": 0.04003,
+   "b_side_cv_acc_max": 0.5046875,
+   "c_max_abs_corr": {
+    "goal_x": 0.021436897858646747,
+    "goal_y": 0.029743331481588767,
+    "side": 0.0225
+   },
+   "c_sides_all_equal": false,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03306375746191599,
+    "joint_norm_rms": 0.05435850362681474,
+    "null_frac": 7.652638381469616e-33,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.0
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 0.15333333333333332,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.011254996458689371,
+    "sec_expert_eval": 3.3764989376068115,
+    "sec_zero_rollout": 0.31194138526916504,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 3.1194138526916504,
+    "mujoco_sec": 0.15832793779554777,
+    "sec_per_demo_train": 0.011277489066123962
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.991897505734206,
+      "bc_max": 0.5621818621506695,
+      "sep_min": 5.23547652592156
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9918260402966723,
+      "bc_max": 0.5514414941939328,
+      "sep_min": 5.276753454708033
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.991051971877346,
+      "bc_max": 0.5686809407780148,
+      "sep_min": 5.388624423722185
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9923676731715679,
+      "bc_max": 0.5507835717199183,
+      "sep_min": 5.322032105065994
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5686809407780148,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9769026478598545,
+      "bc_max": 0.5576528665604178,
+      "sep_min": 5.171936970356538,
+      "r2_goal_q0_min": 0.9919752767160301
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9767167473321878,
+      "bc_max": 0.5511184203418181,
+      "sep_min": 5.2133293084851315,
+      "r2_goal_q0_min": 0.9919993578060865
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9760505874732726,
+      "bc_max": 0.5572625685459004,
+      "sep_min": 5.3191192713763025,
+      "r2_goal_q0_min": 0.9912021483026523
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9788583799461367,
+      "bc_max": 0.5384142671284444,
+      "sep_min": 5.263015734677171,
+      "r2_goal_q0_min": 0.9925051589792636
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 4,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 354.3046875,
+   "secs": 22.35173201560974,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 1,
+   "k": 16,
+   "D": 16,
+   "coupling": "C0",
+   "sigma": 0.01767,
+   "b_side_cv_acc_max": 0.511875,
+   "c_max_abs_corr": {
+    "goal_x": 0.0,
+    "goal_y": 0.0,
+    "side": 0.0
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03414507965639426,
+    "joint_norm_rms": 0.06821357195038638,
+    "null_frac": 0.8710062866896642,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.875
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": null,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": null,
+   "g_timing": {
+    "sec_per_demo": 0.004954296747843425,
+    "sec_expert_eval": 1.4862890243530273,
+    "sec_zero_rollout": 0.12679815292358398,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 1.2679815292358398,
+    "mujoco_sec": 0.08925409484072588,
+    "sec_per_demo_train": 0.004960322082042694
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9853394048922962,
+      "bc_max": 0.5636765759602942,
+      "sep_min": 6.4315646049216655
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5636765759602942,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.8895480550113835,
+      "bc_max": 0.44307482593627934,
+      "sep_min": 5.954142866621641,
+      "r2_goal_q0_min": 0.9874516754180369
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 399.9140625,
+   "secs": 10.209977388381958,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 2,
+   "k": 8,
+   "D": 16,
+   "coupling": "C0",
+   "sigma": 0.02422,
+   "b_side_cv_acc_max": 0.4915625,
+   "c_max_abs_corr": {
+    "goal_x": 0.013204046337992093,
+    "goal_y": 0.0057733177351682,
+    "side": 0.0175
+   },
+   "c_sides_all_equal": false,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03356307654077346,
+    "joint_norm_rms": 0.0658715742704911,
+    "null_frac": 0.7485265278801949,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.75
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 0.49333333333333335,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.007727130254109701,
+    "sec_expert_eval": 2.31813907623291,
+    "sec_zero_rollout": 0.1909501552581787,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 1.909501552581787,
+    "mujoco_sec": 0.11769290751544759,
+    "sec_per_demo_train": 0.007592505216598511
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9878249832055822,
+      "bc_max": 0.5631877792136358,
+      "sep_min": 6.072208283710343
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9876832619999364,
+      "bc_max": 0.551946800028937,
+      "sep_min": 6.1002360994812825
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5631877792136358,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9224407756585217,
+      "bc_max": 0.4642761211602521,
+      "sep_min": 5.761855153188314,
+      "r2_goal_q0_min": 0.98893295026096
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9274546965240446,
+      "bc_max": 0.4127150393208519,
+      "sep_min": 5.790135880552646,
+      "r2_goal_q0_min": 0.988600282013927
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 2,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 400.5390625,
+   "secs": 15.14197325706482,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 4,
+   "k": 4,
+   "D": 16,
+   "coupling": "C0",
+   "sigma": 0.03206,
+   "b_side_cv_acc_max": 0.52,
+   "c_max_abs_corr": {
+    "goal_x": 0.021436897858646747,
+    "goal_y": 0.029743331481588767,
+    "side": 0.0225
+   },
+   "c_sides_all_equal": false,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03303079791038866,
+    "joint_norm_rms": 0.06153226349293304,
+    "null_frac": 0.5017484698752792,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.5
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 0.15333333333333332,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.013122604688008627,
+    "sec_expert_eval": 3.936781406402588,
+    "sec_zero_rollout": 0.33136892318725586,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 3.3136892318725586,
+    "mujoco_sec": 0.18247952018282376,
+    "sec_per_demo_train": 0.013248668313026428
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9899396987498891,
+      "bc_max": 0.5626240327787299,
+      "sep_min": 5.625286116676426
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9898365025880923,
+      "bc_max": 0.551652767850727,
+      "sep_min": 5.6600242182656935
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9890264059659125,
+      "bc_max": 0.5686478723297734,
+      "sep_min": 5.782626455160261
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9905945379646021,
+      "bc_max": 0.550917745504349,
+      "sep_min": 5.6923432627689206
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5686478723297734,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9512960909781648,
+      "bc_max": 0.493722763349577,
+      "sep_min": 5.464177578894925,
+      "r2_goal_q0_min": 0.9903291483347328
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9554715858981335,
+      "bc_max": 0.49075727657620916,
+      "sep_min": 5.477272882415271,
+      "r2_goal_q0_min": 0.9901893549492085
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9515662385993127,
+      "bc_max": 0.45332648485605864,
+      "sep_min": 5.596327680931901,
+      "r2_goal_q0_min": 0.9896136585859896
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9546790990488895,
+      "bc_max": 0.4745572519579763,
+      "sep_min": 5.516175373073146,
+      "r2_goal_q0_min": 0.9910339862778588
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 4,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 419.72265625,
+   "secs": 26.189937591552734,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 8,
+   "k": 2,
+   "D": 16,
+   "coupling": "C0",
+   "sigma": 0.04003,
+   "b_side_cv_acc_max": 0.5225,
+   "c_max_abs_corr": {
+    "goal_x": 0.04330802482611985,
+    "goal_y": 0.029743331481588767,
+    "side": 0.05
+   },
+   "c_sides_all_equal": false,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.033007537763921097,
+    "joint_norm_rms": 0.05422415105566655,
+    "null_frac": 7.666891178247353e-33,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.0
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 0.01,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.022085736592610677,
+    "sec_expert_eval": 6.625720977783203,
+    "sec_zero_rollout": 0.6193537712097168,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 6.193537712097168,
+    "mujoco_sec": 0.3127943515428342,
+    "sec_per_demo_train": 0.022394441068172455
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.991897505734206,
+      "bc_max": 0.5621818621506695,
+      "sep_min": 5.23547652592156
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9918260402966723,
+      "bc_max": 0.5514414941939328,
+      "sep_min": 5.276753454708033
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.991051971877346,
+      "bc_max": 0.5686809407780148,
+      "sep_min": 5.388624423722185
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9923676731715679,
+      "bc_max": 0.5507835717199183,
+      "sep_min": 5.322032105065994
+     },
+     {
+      "arm": 4,
+      "r2_goal_min": 0.9920049644738289,
+      "bc_max": 0.5286054930788517,
+      "sep_min": 5.206204272272241
+     },
+     {
+      "arm": 5,
+      "r2_goal_min": 0.99279980715444,
+      "bc_max": 0.5311095546891729,
+      "sep_min": 5.219851285028732
+     },
+     {
+      "arm": 6,
+      "r2_goal_min": 0.9916342237786013,
+      "bc_max": 0.5622485129735582,
+      "sep_min": 5.190399400484352
+     },
+     {
+      "arm": 7,
+      "r2_goal_min": 0.9917314190235236,
+      "bc_max": 0.5269112956338996,
+      "sep_min": 5.284187067148325
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5686809407780148,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9769026478598545,
+      "bc_max": 0.5576528665604178,
+      "sep_min": 5.171936970356538,
+      "r2_goal_q0_min": 0.9919752767160301
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9767167473321878,
+      "bc_max": 0.5511184203418181,
+      "sep_min": 5.2133293084851315,
+      "r2_goal_q0_min": 0.9919993578060865
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9760505874732726,
+      "bc_max": 0.5572625685459004,
+      "sep_min": 5.3191192713763025,
+      "r2_goal_q0_min": 0.9912021483026523
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9788583799461367,
+      "bc_max": 0.5384142671284444,
+      "sep_min": 5.263015734677171,
+      "r2_goal_q0_min": 0.9925051589792636
+     },
+     {
+      "arm": 4,
+      "r2_goal_min": 0.9774425709952924,
+      "bc_max": 0.5297652901376877,
+      "sep_min": 5.144580051371452,
+      "r2_goal_q0_min": 0.9920967692174038
+     },
+     {
+      "arm": 5,
+      "r2_goal_min": 0.9796731754870364,
+      "bc_max": 0.5154482303297184,
+      "sep_min": 5.166662681700137,
+      "r2_goal_q0_min": 0.9929452108365374
+     },
+     {
+      "arm": 6,
+      "r2_goal_min": 0.9782760117402026,
+      "bc_max": 0.4904450567696925,
+      "sep_min": 5.1283752126362385,
+      "r2_goal_q0_min": 0.9918512324744746
+     },
+     {
+      "arm": 7,
+      "r2_goal_min": 0.9774900976694829,
+      "bc_max": 0.4757228416767856,
+      "sep_min": 5.2221241144080475,
+      "r2_goal_q0_min": 0.9918731457799747
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 8,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 477.47265625,
+   "secs": 44.40919613838196,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 1,
+   "k": 32,
+   "D": 32,
+   "coupling": "C0",
+   "sigma": 0.01269,
+   "b_side_cv_acc_max": 0.52375,
+   "c_max_abs_corr": {
+    "goal_x": 0.0,
+    "goal_y": 0.0,
+    "side": 0.0
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03308493018733214,
+    "joint_norm_rms": 0.0689500732015098,
+    "null_frac": 0.9359556459769042,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.9375
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": null,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": null,
+   "g_timing": {
+    "sec_per_demo": 0.008448608716328939,
+    "sec_expert_eval": 2.5345826148986816,
+    "sec_zero_rollout": 0.22405624389648438,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 2.2405624389648438,
+    "mujoco_sec": 0.18450010652304627,
+    "sec_per_demo_train": 0.00851024329662323
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9828817190555955,
+      "bc_max": 0.5631579917023266,
+      "sep_min": 6.6219209213858194
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5631579917023266,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.8321418514210179,
+      "bc_max": 0.45542414316296154,
+      "sep_min": 5.895284903050187,
+      "r2_goal_q0_min": 0.9865965034431725
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 597.32421875,
+   "secs": 17.382361888885498,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 2,
+   "k": 16,
+   "D": 32,
+   "coupling": "C0",
+   "sigma": 0.01767,
+   "b_side_cv_acc_max": 0.53,
+   "c_max_abs_corr": {
+    "goal_x": 0.013204046337992093,
+    "goal_y": 0.0057733177351682,
+    "side": 0.0175
+   },
+   "c_sides_all_equal": false,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03403585913070105,
+    "joint_norm_rms": 0.06807723520388645,
+    "null_frac": 0.8718958695380392,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.875
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 0.49333333333333335,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.00984628677368164,
+    "sec_expert_eval": 2.953886032104492,
+    "sec_zero_rollout": 0.25347375869750977,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 2.5347375869750977,
+    "mujoco_sec": 0.17982256156392395,
+    "sec_per_demo_train": 0.009957815408706666
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9853394048922962,
+      "bc_max": 0.5636765759602942,
+      "sep_min": 6.4315646049216655
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9851381506504107,
+      "bc_max": 0.5522052492619525,
+      "sep_min": 6.4550655172659965
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5636765759602942,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.8895480550113835,
+      "bc_max": 0.44307482593627934,
+      "sep_min": 5.954142866621641,
+      "r2_goal_q0_min": 0.9874516754180369
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.8923678991904251,
+      "bc_max": 0.46422060999486436,
+      "sep_min": 5.954026091339779,
+      "r2_goal_q0_min": 0.9867191222735519
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 2,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 598.94921875,
+   "secs": 19.879337549209595,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 4,
+   "k": 8,
+   "D": 32,
+   "coupling": "C0",
+   "sigma": 0.02422,
+   "b_side_cv_acc_max": 0.515625,
+   "c_max_abs_corr": {
+    "goal_x": 0.021436897858646747,
+    "goal_y": 0.029743331481588767,
+    "side": 0.0225
+   },
+   "c_sides_all_equal": false,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.033035963405041176,
+    "joint_norm_rms": 0.06577200653513081,
+    "null_frac": 0.7518979747317174,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.75
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 0.15333333333333332,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.01512280543645223,
+    "sec_expert_eval": 4.536841630935669,
+    "sec_zero_rollout": 0.3863561153411865,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 3.8635611534118652,
+    "mujoco_sec": 0.23519608221249655,
+    "sec_per_demo_train": 0.015115966498851776
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9878249832055822,
+      "bc_max": 0.5631877792136358,
+      "sep_min": 6.072208283710343
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9876832619999364,
+      "bc_max": 0.551946800028937,
+      "sep_min": 6.1002360994812825
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9868363887905477,
+      "bc_max": 0.568556004864655,
+      "sep_min": 6.240144233029281
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9886630856501915,
+      "bc_max": 0.5509958313910359,
+      "sep_min": 6.169240548107559
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.568556004864655,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9224407756585217,
+      "bc_max": 0.4642761211602521,
+      "sep_min": 5.761855153188314,
+      "r2_goal_q0_min": 0.98893295026096
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9274546965240446,
+      "bc_max": 0.4127150393208519,
+      "sep_min": 5.790135880552646,
+      "r2_goal_q0_min": 0.988600282013927
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9250265536677236,
+      "bc_max": 0.5184348915162967,
+      "sep_min": 5.907320730641162,
+      "r2_goal_q0_min": 0.9877955227231211
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9288817421506791,
+      "bc_max": 0.5004020176511949,
+      "sep_min": 5.853565233041905,
+      "r2_goal_q0_min": 0.9894533995736325
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 4,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 623.57421875,
+   "secs": 30.226472854614258,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 8,
+   "k": 4,
+   "D": 32,
+   "coupling": "C0",
+   "sigma": 0.03206,
+   "b_side_cv_acc_max": 0.5096875,
+   "c_max_abs_corr": {
+    "goal_x": 0.04330802482611985,
+    "goal_y": 0.029743331481588767,
+    "side": 0.05
+   },
+   "c_sides_all_equal": false,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03297272142566114,
+    "joint_norm_rms": 0.061443306802635406,
+    "null_frac": 0.5021362499631266,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.5
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 0.01,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.02610286235809326,
+    "sec_expert_eval": 7.8308587074279785,
+    "sec_zero_rollout": 0.6613326072692871,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 6.613326072692871,
+    "mujoco_sec": 0.3649386889592279,
+    "sec_per_demo_train": 0.026332227289676668
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9899396987498891,
+      "bc_max": 0.5626240327787299,
+      "sep_min": 5.625286116676426
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9898365025880923,
+      "bc_max": 0.551652767850727,
+      "sep_min": 5.6600242182656935
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9890264059659125,
+      "bc_max": 0.5686478723297734,
+      "sep_min": 5.782626455160261
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9905945379646021,
+      "bc_max": 0.550917745504349,
+      "sep_min": 5.6923432627689206
+     },
+     {
+      "arm": 4,
+      "r2_goal_min": 0.9902078337820025,
+      "bc_max": 0.5284200335157669,
+      "sep_min": 5.559958336141223
+     },
+     {
+      "arm": 5,
+      "r2_goal_min": 0.9911806064066615,
+      "bc_max": 0.5319581620404815,
+      "sep_min": 5.624267537317969
+     },
+     {
+      "arm": 6,
+      "r2_goal_min": 0.9896733628853625,
+      "bc_max": 0.5622342235914471,
+      "sep_min": 5.5518602277922815
+     },
+     {
+      "arm": 7,
+      "r2_goal_min": 0.9898660869045636,
+      "bc_max": 0.5268349899310584,
+      "sep_min": 5.637419764013452
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5686478723297734,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9512960909781648,
+      "bc_max": 0.493722763349577,
+      "sep_min": 5.464177578894925,
+      "r2_goal_q0_min": 0.9903291483347328
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9554715858981335,
+      "bc_max": 0.49075727657620916,
+      "sep_min": 5.477272882415271,
+      "r2_goal_q0_min": 0.9901893549492085
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9515662385993127,
+      "bc_max": 0.45332648485605864,
+      "sep_min": 5.596327680931901,
+      "r2_goal_q0_min": 0.9896136585859896
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9546790990488895,
+      "bc_max": 0.4745572519579763,
+      "sep_min": 5.516175373073146,
+      "r2_goal_q0_min": 0.9910339862778588
+     },
+     {
+      "arm": 4,
+      "r2_goal_min": 0.9514643634188111,
+      "bc_max": 0.5018265244188693,
+      "sep_min": 5.3983956343972785,
+      "r2_goal_q0_min": 0.9905545151452898
+     },
+     {
+      "arm": 5,
+      "r2_goal_min": 0.9560713826046476,
+      "bc_max": 0.5037471909061053,
+      "sep_min": 5.459745223156631,
+      "r2_goal_q0_min": 0.9914999083965633
+     },
+     {
+      "arm": 6,
+      "r2_goal_min": 0.956332195188203,
+      "bc_max": 0.4152661728574005,
+      "sep_min": 5.3867923885466285,
+      "r2_goal_q0_min": 0.9901639599233962
+     },
+     {
+      "arm": 7,
+      "r2_goal_min": 0.9553323206368034,
+      "bc_max": 0.44123929191818406,
+      "sep_min": 5.473925076458846,
+      "r2_goal_q0_min": 0.9902117709082413
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 8,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 663.37890625,
+   "secs": 52.4238064289093,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 2,
+   "k": 8,
+   "D": 16,
+   "coupling": "C1",
+   "sigma": 0.02422,
+   "b_side_cv_acc_max": 0.4915625,
+   "c_max_abs_corr": {
+    "goal_x": 0.013204046337992093,
+    "goal_y": 0.0057733177351682
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03356307654077346,
+    "joint_norm_rms": 0.0658715742704911,
+    "null_frac": 0.7485265278801949,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.75
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.007599952220916748,
+    "sec_expert_eval": 2.2799856662750244,
+    "sec_zero_rollout": 0.19075965881347656,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 1.9075965881347656,
+    "mujoco_sec": 0.11782637651776895,
+    "sec_per_demo_train": 0.0075949388742446895
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9878249832055822,
+      "bc_max": 0.5631877792136358,
+      "sep_min": 6.072208283710343
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9879881278397196,
+      "bc_max": 0.548907720490968,
+      "sep_min": 6.053719475237891
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5631877792136358,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9224407756585217,
+      "bc_max": 0.4642761211602521,
+      "sep_min": 5.761855153188314,
+      "r2_goal_q0_min": 0.98893295026096
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9265737765231172,
+      "bc_max": 0.4060414491516447,
+      "sep_min": 5.754397332844493,
+      "r2_goal_q0_min": 0.9889328907605659
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 672.87890625,
+   "secs": 15.060061931610107,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 4,
+   "k": 4,
+   "D": 16,
+   "coupling": "C1",
+   "sigma": 0.03206,
+   "b_side_cv_acc_max": 0.504375,
+   "c_max_abs_corr": {
+    "goal_x": 0.021436897858646747,
+    "goal_y": 0.029743331481588767
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03303079791038866,
+    "joint_norm_rms": 0.06153226349293304,
+    "null_frac": 0.5017484698752792,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.5
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.013126513163248699,
+    "sec_expert_eval": 3.9379539489746094,
+    "sec_zero_rollout": 0.32898640632629395,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 3.2898640632629395,
+    "mujoco_sec": 0.18428786034928635,
+    "sec_per_demo_train": 0.013098307251930237
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9899396987498891,
+      "bc_max": 0.5626240327787299,
+      "sep_min": 5.625286116676426
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9901520460845615,
+      "bc_max": 0.5479683675779745,
+      "sep_min": 5.637426181504127
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9880579459705644,
+      "bc_max": 0.575475788864627,
+      "sep_min": 5.707870379445295
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9904533443504785,
+      "bc_max": 0.5390280324416297,
+      "sep_min": 5.711959243826085
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.575475788864627,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9512960909781648,
+      "bc_max": 0.493722763349577,
+      "sep_min": 5.464177578894925,
+      "r2_goal_q0_min": 0.9903291483347328
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9552621798060248,
+      "bc_max": 0.5169627461157851,
+      "sep_min": 5.4612770055269095,
+      "r2_goal_q0_min": 0.9905015330059371
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9487428108214093,
+      "bc_max": 0.5314648153907716,
+      "sep_min": 5.517955591934579,
+      "r2_goal_q0_min": 0.9885912605735321
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9537997957495937,
+      "bc_max": 0.5323464864629255,
+      "sep_min": 5.526219815472556,
+      "r2_goal_q0_min": 0.9907696870459262
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 672.87890625,
+   "secs": 25.80478549003601,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 2,
+   "k": 16,
+   "D": 32,
+   "coupling": "C1",
+   "sigma": 0.01767,
+   "b_side_cv_acc_max": 0.500625,
+   "c_max_abs_corr": {
+    "goal_x": 0.013204046337992093,
+    "goal_y": 0.0057733177351682
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03403585913070105,
+    "joint_norm_rms": 0.06807723520388645,
+    "null_frac": 0.8718958695380392,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.875
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.009860936800638835,
+    "sec_expert_eval": 2.9582810401916504,
+    "sec_zero_rollout": 0.25327110290527344,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 2.5327110290527344,
+    "mujoco_sec": 0.17928650011890568,
+    "sec_per_demo_train": 0.009985236525535584
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9853394048922962,
+      "bc_max": 0.5636765759602942,
+      "sep_min": 6.4315646049216655
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.985434824318238,
+      "bc_max": 0.5500601980730139,
+      "sep_min": 6.383718026220115
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5636765759602942,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.8895480550113835,
+      "bc_max": 0.44307482593627934,
+      "sep_min": 5.954142866621641,
+      "r2_goal_q0_min": 0.9874516754180369
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.8913487162512108,
+      "bc_max": 0.48711520149822574,
+      "sep_min": 5.890051964140283,
+      "r2_goal_q0_min": 0.9872430213765188
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 673.00390625,
+   "secs": 19.783734560012817,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 4,
+   "k": 8,
+   "D": 32,
+   "coupling": "C1",
+   "sigma": 0.02422,
+   "b_side_cv_acc_max": 0.5028125,
+   "c_max_abs_corr": {
+    "goal_x": 0.021436897858646747,
+    "goal_y": 0.029743331481588767
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.033035963405041176,
+    "joint_norm_rms": 0.06577200653513081,
+    "null_frac": 0.7518979747317174,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.75
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.015003119309743245,
+    "sec_expert_eval": 4.500935792922974,
+    "sec_zero_rollout": 0.38213109970092773,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 3.8213109970092773,
+    "mujoco_sec": 0.23540449622669257,
+    "sec_per_demo_train": 0.015184648334980011
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9878249832055822,
+      "bc_max": 0.5631877792136358,
+      "sep_min": 6.072208283710343
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9879881278397196,
+      "bc_max": 0.548907720490968,
+      "sep_min": 6.053719475237891
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9853996721025882,
+      "bc_max": 0.5758406994569668,
+      "sep_min": 6.141001615933642
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9884765107515889,
+      "bc_max": 0.5390436349093369,
+      "sep_min": 6.173330463804247
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5758406994569668,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9224407756585217,
+      "bc_max": 0.4642761211602521,
+      "sep_min": 5.761855153188314,
+      "r2_goal_q0_min": 0.98893295026096
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9265737765231172,
+      "bc_max": 0.4060414491516447,
+      "sep_min": 5.754397332844493,
+      "r2_goal_q0_min": 0.9889328907605659
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9164531450158595,
+      "bc_max": 0.4658324196842639,
+      "sep_min": 5.822282044616279,
+      "r2_goal_q0_min": 0.9865246733555996
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9294347928762643,
+      "bc_max": 0.471272121184661,
+      "sep_min": 5.833991957264422,
+      "r2_goal_q0_min": 0.9892123246449898
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 679.00390625,
+   "secs": 29.843076705932617,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 8,
+   "k": 2,
+   "D": 16,
+   "coupling": "C1",
+   "sigma": 0.04003,
+   "b_side_cv_acc_max": 0.5078125,
+   "c_max_abs_corr": {
+    "goal_x": 0.04330802482611985,
+    "goal_y": 0.029743331481588767
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.033007537763921097,
+    "joint_norm_rms": 0.05422415105566655,
+    "null_frac": 7.666891178247353e-33,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.0
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.022076818148295086,
+    "sec_expert_eval": 6.623045444488525,
+    "sec_zero_rollout": 0.5983221530914307,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 5.983221530914307,
+    "mujoco_sec": 0.3140874817618169,
+    "sec_per_demo_train": 0.022246583700180053
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.991897505734206,
+      "bc_max": 0.5621818621506695,
+      "sep_min": 5.23547652592156
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9921375534564157,
+      "bc_max": 0.5473249333038612,
+      "sep_min": 5.27692020776854
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9904968510794616,
+      "bc_max": 0.5750926860793549,
+      "sep_min": 5.333142444287992
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9922670272915004,
+      "bc_max": 0.5389608292680678,
+      "sep_min": 5.33488504928894
+     },
+     {
+      "arm": 4,
+      "r2_goal_min": 0.9922904231680786,
+      "bc_max": 0.536853336276018,
+      "sep_min": 5.224666954815625
+     },
+     {
+      "arm": 5,
+      "r2_goal_min": 0.9916101646438479,
+      "bc_max": 0.538659427618775,
+      "sep_min": 5.141742976417897
+     },
+     {
+      "arm": 6,
+      "r2_goal_min": 0.991937446053149,
+      "bc_max": 0.5543706155451373,
+      "sep_min": 5.181084363618063
+     },
+     {
+      "arm": 7,
+      "r2_goal_min": 0.9921932897358166,
+      "bc_max": 0.5186030116471545,
+      "sep_min": 5.324773889697759
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.5750926860793549,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9769026478598545,
+      "bc_max": 0.5576528665604178,
+      "sep_min": 5.171936970356538,
+      "r2_goal_q0_min": 0.9919752767160301
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9768195248613938,
+      "bc_max": 0.5418174237972566,
+      "sep_min": 5.212369691018834,
+      "r2_goal_q0_min": 0.9923710514322586
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9750961848133478,
+      "bc_max": 0.5593401817167111,
+      "sep_min": 5.262558066559106,
+      "r2_goal_q0_min": 0.9906128338088813
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9780813787464098,
+      "bc_max": 0.5384284566986115,
+      "sep_min": 5.2687119823339215,
+      "r2_goal_q0_min": 0.992352055722687
+     },
+     {
+      "arm": 4,
+      "r2_goal_min": 0.9785595057633493,
+      "bc_max": 0.5026770310658085,
+      "sep_min": 5.1663846930725645,
+      "r2_goal_q0_min": 0.9924387384672063
+     },
+     {
+      "arm": 5,
+      "r2_goal_min": 0.9777388452012348,
+      "bc_max": 0.5025360045630124,
+      "sep_min": 5.089434383915206,
+      "r2_goal_q0_min": 0.9917252545792552
+     },
+     {
+      "arm": 6,
+      "r2_goal_min": 0.9793819310305077,
+      "bc_max": 0.5229164966234231,
+      "sep_min": 5.1202238293841456,
+      "r2_goal_q0_min": 0.9920635724653473
+     },
+     {
+      "arm": 7,
+      "r2_goal_min": 0.9777672629366938,
+      "bc_max": 0.5259394945301389,
+      "sep_min": 5.26147349798193,
+      "r2_goal_q0_min": 0.9922859631001221
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 682.12890625,
+   "secs": 43.65742325782776,
+   "pass_except_bc": true,
+   "pass": false
+  },
+  {
+   "N": 8,
+   "k": 4,
+   "D": 32,
+   "coupling": "C1",
+   "sigma": 0.03206,
+   "b_side_cv_acc_max": 0.4896875,
+   "c_max_abs_corr": {
+    "goal_x": 0.04330802482611985,
+    "goal_y": 0.029743331481588767
+   },
+   "c_sides_all_equal": true,
+   "c_side_balance_arm_means": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_spread": {
+    "ee_rms": 0.03297272142566114,
+    "joint_norm_rms": 0.061443306802635406,
+    "null_frac": 0.5021362499631266,
+    "rho0": 0.033,
+    "within_10pct": true,
+    "null_frac_expected": 0.5
+   },
+   "a_expert": {
+    "s_arm": 1.0,
+    "min_p_arm": 1.0,
+    "s_joint": 1.0,
+    "s_pair": 1.0,
+    "kappa": 1.0,
+    "pass_arm": true,
+    "pass_joint": true
+   },
+   "i_expert_s_pair_ok": true,
+   "g_timing": {
+    "sec_per_demo": 0.026163888772328694,
+    "sec_expert_eval": 7.849166631698608,
+    "sec_zero_rollout": 0.6620335578918457,
+    "rollout_eps": 30,
+    "sec_rollout_per_300_eps": 6.620335578918457,
+    "mujoco_sec": 0.3678297452570405,
+    "sec_per_demo_train": 0.026317913830280305
+   },
+   "d_unimodality": {
+    "per_arm": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9899396987498891,
+      "bc_max": 0.5626240327787299,
+      "sep_min": 5.625286116676426
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9901520460845615,
+      "bc_max": 0.5479683675779745,
+      "sep_min": 5.637426181504127
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9880579459705644,
+      "bc_max": 0.575475788864627,
+      "sep_min": 5.707870379445295
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9904533443504785,
+      "bc_max": 0.5390280324416297,
+      "sep_min": 5.711959243826085
+     },
+     {
+      "arm": 4,
+      "r2_goal_min": 0.990536193498999,
+      "bc_max": 0.5368582200093048,
+      "sep_min": 5.566272680115764
+     },
+     {
+      "arm": 5,
+      "r2_goal_min": 0.9896567429805927,
+      "bc_max": 0.5386747220313354,
+      "sep_min": 5.508599924797998
+     },
+     {
+      "arm": 6,
+      "r2_goal_min": 0.9901253881789223,
+      "bc_max": 0.5543660043327437,
+      "sep_min": 5.525291765405855
+     },
+     {
+      "arm": 7,
+      "r2_goal_min": 0.9904498298542603,
+      "bc_max": 0.5183855049652828,
+      "sep_min": 5.667139752959542
+     }
+    ],
+    "n_demos": 800,
+    "demo_success": 1.0,
+    "ok": false,
+    "ok_without_bc": true,
+    "bc_max_over_arms": 0.575475788864627,
+    "jittered_descriptive": [
+     {
+      "arm": 0,
+      "r2_goal_min": 0.9512960909781648,
+      "bc_max": 0.493722763349577,
+      "sep_min": 5.464177578894925,
+      "r2_goal_q0_min": 0.9903291483347328
+     },
+     {
+      "arm": 1,
+      "r2_goal_min": 0.9552621798060248,
+      "bc_max": 0.5169627461157851,
+      "sep_min": 5.4612770055269095,
+      "r2_goal_q0_min": 0.9905015330059371
+     },
+     {
+      "arm": 2,
+      "r2_goal_min": 0.9487428108214093,
+      "bc_max": 0.5314648153907716,
+      "sep_min": 5.517955591934579,
+      "r2_goal_q0_min": 0.9885912605735321
+     },
+     {
+      "arm": 3,
+      "r2_goal_min": 0.9537997957495937,
+      "bc_max": 0.5323464864629255,
+      "sep_min": 5.526219815472556,
+      "r2_goal_q0_min": 0.9907696870459262
+     },
+     {
+      "arm": 4,
+      "r2_goal_min": 0.955391525440736,
+      "bc_max": 0.4929480292992501,
+      "sep_min": 5.404827508376172,
+      "r2_goal_q0_min": 0.9909196793056876
+     },
+     {
+      "arm": 5,
+      "r2_goal_min": 0.9532746151048272,
+      "bc_max": 0.524384800436323,
+      "sep_min": 5.3450954479888955,
+      "r2_goal_q0_min": 0.9900271292607367
+     },
+     {
+      "arm": 6,
+      "r2_goal_min": 0.9565725136830681,
+      "bc_max": 0.5520551937942619,
+      "sep_min": 5.36708411701797,
+      "r2_goal_q0_min": 0.9904160254532213
+     },
+     {
+      "arm": 7,
+      "r2_goal_min": 0.9542170009222034,
+      "bc_max": 0.4635537635313245,
+      "sep_min": 5.500038387162356,
+      "r2_goal_q0_min": 0.990793025993894
+     }
+    ],
+    "demo_success_jittered": 1.0
+   },
+   "f_matches_first_platform": {
+    "arms_checked": 1,
+    "all_equal": true
+   },
+   "g_rss_mb_peak": 713.875,
+   "secs": 51.40459728240967,
+   "pass_except_bc": true,
+   "pass": false
+  }
+ ]
+}

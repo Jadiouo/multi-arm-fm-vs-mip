@@ -1,0 +1,1 @@
+{"schedule": "cosine", "ddim": 50, "steps": 6000, "bridge_frac": 0.029, "data_bridge_frac": 0.006, "frac_cluster0": 0.458, "mean_dist": 0.512434113911178}

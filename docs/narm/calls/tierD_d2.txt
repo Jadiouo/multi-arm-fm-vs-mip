@@ -1,0 +1,2 @@
+# tier D D2 (docs/narm/tierD_addendum_7.md): retrained FM at (8,4), n 800,3200, C1 seed_idx 0-5 and C0 seed_idx 0-2, closed-loop path recorded; expected rows 18
+--exp d2 --min-avail-gb 8

@@ -1,0 +1,10 @@
+.venv/
+.venv-gpu/
+.scratch/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+results/**/*.pt
+results/**/*.npz
+.claude/worktrees/

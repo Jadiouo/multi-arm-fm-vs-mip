@@ -1,0 +1,108 @@
+{
+ "values": {
+  "n_timeout_arms": 1894,
+  "goal_rebuild_consistent": 25034,
+  "goal_rebuild_inconsistent": 0,
+  "goal_tol": 0.02,
+  "bar_x": 0.8,
+  "final_x_min": 0.8474088311195374,
+  "final_x_median": 0.8977026343345642,
+  "final_x_max": 0.9411672949790955,
+  "closest_pct": {
+   "0": 0.020003607785986158,
+   "5": 0.02069524615067642,
+   "25": 0.023268405922675733,
+   "50": 0.027482623306419946,
+   "75": 0.03437898982240929,
+   "95": 0.046333185890879806,
+   "100": 0.07819034038395023
+  },
+  "final_dist_pct": {
+   "0": 0.02015479746542662,
+   "5": 0.023247136895917234,
+   "25": 0.03211207250328992,
+   "50": 0.04012981937887663,
+   "75": 0.05118632610217489,
+   "95": 0.06967598686554792,
+   "100": 0.12459014215782187
+  },
+  "closest_share_below": {
+   "0.03": 0.6029567053854277,
+   "0.04": 0.8907074973600845,
+   "0.05": 0.9630411826821542
+  },
+  "rates_same_side": {
+   "FM": {
+    "800": {
+     "fail": 0.12079861111111113,
+     "collision": 0.06364583333333333,
+     "timeout": 0.057152777777777775
+    },
+    "3200": {
+     "fail": 0.13524305555555552,
+     "collision": 0.06746527777777779,
+     "timeout": 0.06777777777777778
+    }
+   },
+   "MIP": {
+    "800": {
+     "fail": 0.015347222222222226,
+     "collision": 0.007152777777777778,
+     "timeout": 0.008194444444444445
+    },
+    "3200": {
+     "fail": 0.014131944444444433,
+     "collision": 0.014027777777777776,
+     "timeout": 0.00010416666666666667
+    }
+   }
+  },
+  "rates_independent": {
+   "FM": {
+    "800": {
+     "fail": 0.08538194444444445,
+     "collision": 0.08482638888888888,
+     "timeout": 0.0005555555555555556
+    },
+    "3200": {
+     "fail": 0.09104166666666669,
+     "collision": 0.08878472222222222,
+     "timeout": 0.0022569444444444447
+    }
+   },
+   "MIP": {
+    "800": {
+     "fail": 0.26739583333333333,
+     "collision": 0.2668402777777778,
+     "timeout": 0.0005555555555555556
+    },
+    "3200": {
+     "fail": 0.3197569444444444,
+     "collision": 0.31892361111111106,
+     "timeout": 0.0008333333333333334
+    }
+   }
+  },
+  "d2_arm_counts_same_side": {
+   "n_arms_total": 28800,
+   "n_collision": 1872,
+   "n_timeout": 1894,
+   "n_failed": 2434,
+   "n_episodes": 3600
+  }
+ },
+ "provenance": {
+  "git_sha": "249e0d0b7c242d9c0bd91cc5416dcdc4fd6cd68c",
+  "git_dirty": false,
+  "argv": [
+   "scripts/narm_tierD_d2_timeouts.py"
+  ],
+  "inputs": {
+   "results/narm/tierD/d2.jsonl": "d7811ea4efc6ef8b552579c5e26dfad4e26ac573dc4b34c1be370c64decb54b9",
+   "results/narm/tierC/e2_s0.jsonl": "29f70c91efc6c209493569a64fdf4d8b8bcf2878f1be1bdf76d00c799e2cc4e1",
+   "results/narm/tierC/e2_s6.jsonl": "b533a181f67c3a4e74ce2517e62ff6047a6f742fa842d44c3ff25cb3609e1eaf",
+   "results/narm/main/m0_N8_s0.jsonl": "ad7c0c4d680cb209c9ca12e1de3727f3eab9f76b29cf814b45bbd91557dc0d10",
+   "results/narm/main/m0_N8_s6.jsonl": "da89a13ffbbaf58dd3075b144f97a2060fc8bbc4a984ff5718a83fcf4bc76ef6"
+  }
+ }
+}

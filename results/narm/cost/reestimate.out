@@ -1,0 +1,13 @@
+train factor FM L/M=2.499 MIP M/S=1.038
+P1 wall/sum(secs)=0.557
+J4a N=1 cells=288 sum_secs=5.63h wall(P1 coef)=3.14h wall(coef 0.6)=3.38h
+J4b N=2 cells=288 sum_secs=5.84h wall(P1 coef)=3.26h wall(coef 0.6)=3.51h
+J4c N=4 (每半) cells=144 sum_secs=3.11h wall(P1 coef)=1.73h wall(coef 0.6)=1.86h
+J4d N=8 (每半) cells=96 sum_secs=2.42h wall(P1 coef)=1.35h wall(coef 0.6)=1.45h
+width x2 factor (S->M, assumed to hold one step up): FM 1.008 MIP 1.038
+J5a c1_D16 sum=4.02h wall(P1 coef)=2.24h wall(0.6)=2.41h
+J5b c1_D32 sum=4.02h wall(P1 coef)=2.24h wall(0.6)=2.41h
+J6 s1_width2 sum=1.34h wall(P1 coef)=0.75h wall(0.6)=0.81h
+J6 s1_steps2 sum=2.42h wall(P1 coef)=1.35h wall(0.6)=1.45h
+J7 s2_nc1 sum=1.28h wall(P1 coef)=0.71h wall(0.6)=0.77h
+J7 s2_nc2 sum=1.28h wall(P1 coef)=0.71h wall(0.6)=0.77h

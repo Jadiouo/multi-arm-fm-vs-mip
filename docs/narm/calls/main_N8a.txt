@@ -1,0 +1,2 @@
+# J4d main C0 N=8 seed_idx 0-5
+--tag m0_N8_s0 --out results/narm/main --coupling C0 --configs 8x2,8x4 --methods FlowMatching,MIP --method_cfg FlowMatching:act_norm=zscore,width=1024,steps=48000 --method_cfg MIP:act_norm=minmax,width=512,steps=24000 --n_demos 50,200,800,3200 --train_base 170000 --eval_base 170500 --seeds 6 --seed_start 0 --lr 1e-3 --eval_eps 300 --T 60 --bar_half 0.16 --rho_train 0.017 --rho_eval 0.017 --extra_eval rho=0,rho=0.034,steps=1,steps=50 --extra_eval_eps 100 --mmd --device cuda --workers 2

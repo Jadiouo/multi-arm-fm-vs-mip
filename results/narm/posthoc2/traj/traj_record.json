@@ -1,0 +1,150 @@
+{
+ "status": "post hoc illustration; one seed; no statistics",
+ "cell": {
+  "n_arms": 4,
+  "n_links": 4,
+  "n_demos": 800,
+  "seed_idx": 0,
+  "coupling": "C0"
+ },
+ "k_episodes": 4,
+ "methods": [
+  "FlowMatching",
+  "MIP"
+ ],
+ "call_file": "docs/narm/calls/main_N4a.txt",
+ "call_tag": "m0_N4_s0",
+ "runner": {
+  "worktree": ".claude/worktrees/narm-run",
+  "sha": "5b1642dbb9c9c59fefbb2eede610719fa55f79b0",
+  "dirty": false
+ },
+ "same_cell_check_passed": true,
+ "bar_constants_equal_runner": true,
+ "checks": {
+  "FlowMatching": {
+   "settings_equal": {
+    "method": true,
+    "n_arms": true,
+    "n_links": true,
+    "n_demos": true,
+    "seed_idx": true,
+    "coupling": true,
+    "seed": true,
+    "eval_seed": true,
+    "demo_seed": true,
+    "act_norm": true,
+    "width": true,
+    "steps": true,
+    "lr": true,
+    "sample_steps": true,
+    "sigma_train": true,
+    "sigma_eval": true,
+    "rho_train": true,
+    "rho_eval": true,
+    "bar_half": true,
+    "T": true,
+    "eval_eps": true,
+    "probe_n": true,
+    "device": true,
+    "train_seed_offset": true,
+    "arm_perm": true,
+    "git_sha": true,
+    "torch_version": true,
+    "n_chunks": true,
+    "n_params": true,
+    "demo_sha": true,
+    "expert_success": true
+   },
+   "settings_all_equal": true,
+   "norm_success_mine": 0.9891666666666666,
+   "norm_success_main": 0.9891666666666666,
+   "norm_success_abs_diff": 0.0,
+   "norm_success_equal": true,
+   "info": {
+    "s_arm_abs_diff": 0.0,
+    "final_loss_abs_diff": 0.0
+   }
+  },
+  "MIP": {
+   "settings_equal": {
+    "method": true,
+    "n_arms": true,
+    "n_links": true,
+    "n_demos": true,
+    "seed_idx": true,
+    "coupling": true,
+    "seed": true,
+    "eval_seed": true,
+    "demo_seed": true,
+    "act_norm": true,
+    "width": true,
+    "steps": true,
+    "lr": true,
+    "sample_steps": true,
+    "sigma_train": true,
+    "sigma_eval": true,
+    "rho_train": true,
+    "rho_eval": true,
+    "bar_half": true,
+    "T": true,
+    "eval_eps": true,
+    "probe_n": true,
+    "device": true,
+    "train_seed_offset": true,
+    "arm_perm": true,
+    "git_sha": true,
+    "torch_version": true,
+    "n_chunks": true,
+    "n_params": true,
+    "demo_sha": true,
+    "expert_success": true
+   },
+   "settings_all_equal": true,
+   "norm_success_mine": 0.6925,
+   "norm_success_main": 0.6925,
+   "norm_success_abs_diff": 0.0,
+   "norm_success_equal": true,
+   "info": {
+    "s_arm_abs_diff": 0.0,
+    "final_loss_abs_diff": 0.0
+   }
+  }
+ },
+ "rows": {
+  "FlowMatching": {
+   "secs_demo": 10.20954155921936,
+   "secs_train": 56.93063259124756,
+   "secs_eval": 3.3562300205230713,
+   "secs_probe": 5.29824423789978,
+   "secs_probe16": 5.304245948791504,
+   "secs": 70.93896436691284
+  },
+  "MIP": {
+   "secs_demo": 10.20954155921936,
+   "secs_train": 41.190239906311035,
+   "secs_eval": 3.20369291305542,
+   "secs_probe": 0.07052850723266602,
+   "secs_probe16": 0.02807140350341797,
+   "secs": 44.543294191360474
+  }
+ },
+ "wall_secs": 130.12698912620544,
+ "device": "NVIDIA GeForce RTX 5070 Ti",
+ "torch_version": "2.14.1+cu130",
+ "provenance": {
+  "git_sha": "39f07ecfca288a38f9aa3339dbdb6d6dbc3eb416",
+  "git_dirty": false,
+  "argv": [
+   "scripts/narm_traj_figure.py",
+   "--min-avail-gb",
+   "7"
+  ]
+ },
+ "npz": "/home/lex/Documents/diffusion-policy-multimodal/results/narm/posthoc2/traj/traj_data.npz",
+ "npz_sha256": "7142caf437b7ae1db34240c9601e800985ad6f88e6ffb15617d1430d8e6bc9ba",
+ "main_rows_file": {
+  "path": "results/narm/main/m0_N4_s0.jsonl",
+  "sha256": "882d4724b3efa2a2092244474fc93e698ab73130b29f4e630d963bd6649a36aa"
+ }
+}

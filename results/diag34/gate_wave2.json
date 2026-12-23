@@ -1,0 +1,29 @@
+{
+ "ALL34": {
+  "status": "GATE_FALSE",
+  "gate": false
+ },
+ "C12": {
+  "status": "GATE_FALSE",
+  "gate": false
+ },
+ "W12": {
+  "status": "GATE_FALSE",
+  "gate": false
+ },
+ "S12": {
+  "status": "GATE_FALSE",
+  "gate": false
+ },
+ "WS34": {
+  "status": "GATE_FALSE",
+  "gate": false
+ },
+ "_order": [
+  "ALL34",
+  "WS34",
+  "C12",
+  "W12",
+  "S12"
+ ]
+}

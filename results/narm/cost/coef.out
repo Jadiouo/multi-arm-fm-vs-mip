@@ -1,0 +1,10 @@
+N=1 measured 49.0s model 59.0s coef 0.830
+N=2 measured 50.1s model 65.1s coef 0.769
+N=4 measured 51.9s model 77.8s coef 0.667
+N=8 measured 62.6s model 105.0s coef 0.596
+J4a model×coef 6.00h wall(0.6) 3.60h
+J4b model×coef 6.02h wall(0.6) 3.61h
+J4c (每半) model×coef 3.03h wall(0.6) 1.82h
+J4d (每半) model×coef 2.31h wall(0.6) 1.39h
+J5a model×coef 4.01h wall(0.6) 2.41h
+J5b model×coef 4.14h wall(0.6) 2.49h

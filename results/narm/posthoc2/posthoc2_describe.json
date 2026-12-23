@@ -1,0 +1,356 @@
+{
+ "integrity_failures": [],
+ "repro_checked": true,
+ "ns3": {
+  "ns": [
+   50,
+   200,
+   800
+  ],
+  "weights": [
+   0.24999999999999994,
+   0.5,
+   0.25000000000000006
+  ],
+  "theta": {
+   "pooled": {
+    "mean": -0.0003005614668518863,
+    "lo": -0.005405867096953814,
+    "hi": 0.004804744163250041,
+    "se": 0.00231955477150485,
+    "excludes_zero": false
+   },
+   "blocks": {
+    "8": {
+     "mean": -0.02743875724468499,
+     "lo": -0.04695811262278117,
+     "hi": -0.007919401866588807,
+     "se": 0.008868462964685998,
+     "excludes_zero": true
+    },
+    "16": {
+     "mean": -0.0007150858232184513,
+     "lo": -0.010716205006967723,
+     "hi": 0.009286033360530821,
+     "se": 0.004543928493971705,
+     "excludes_zero": false
+    },
+    "32": {
+     "mean": 0.010969241200647914,
+     "lo": 0.0017860677605426832,
+     "hi": 0.020152414640753145,
+     "se": 0.004172301388766695,
+     "excludes_zero": true
+    }
+   }
+  },
+  "theta_L": {
+   "pooled": {
+    "mean": -0.05851712600202946,
+    "lo": -0.07193277395624606,
+    "hi": -0.045101478047812865,
+    "se": 0.006095292325214058,
+    "excludes_zero": true
+   },
+   "blocks": {
+    "8": {
+     "mean": -0.03878495261834304,
+     "lo": -0.057323057846766286,
+     "hi": -0.020246847389919796,
+     "se": 0.0084226398090078,
+     "excludes_zero": true
+    },
+    "16": {
+     "mean": -0.042020997744781526,
+     "lo": -0.05291542599622922,
+     "hi": -0.031126569493333832,
+     "se": 0.00494979632256771,
+     "excludes_zero": true
+    },
+    "32": {
+     "mean": -0.082906123612752,
+     "lo": -0.11144115545830804,
+     "hi": -0.05437109176719595,
+     "se": 0.012964663443877098,
+     "excludes_zero": true
+    }
+   }
+  }
+ },
+ "ns4": {
+  "ns": [
+   50,
+   200,
+   800,
+   3200
+  ],
+  "weights": [
+   0.16666666666666663,
+   0.33333333333333337,
+   0.33333333333333337,
+   0.16666666666666663
+  ],
+  "theta": {
+   "pooled": {
+    "mean": -0.001716052912014184,
+    "lo": -0.007738870099153468,
+    "hi": 0.0043067642751251,
+    "se": 0.002736418807516413,
+    "excludes_zero": false
+   },
+   "blocks": {
+    "8": {
+     "mean": -0.02614884761611247,
+     "lo": -0.04524962396595876,
+     "hi": -0.007048071266266179,
+     "se": 0.008678284931758025,
+     "excludes_zero": true
+    },
+    "16": {
+     "mean": -0.005856774138794037,
+     "lo": -0.017086086810415582,
+     "hi": 0.005372538532827507,
+     "se": 0.00510194837985823,
+     "excludes_zero": false
+    },
+    "32": {
+     "mean": 0.012197786196404973,
+     "lo": 0.0047364407261920455,
+     "hi": 0.0196591316666179,
+     "se": 0.003390002624961938,
+     "excludes_zero": true
+    }
+   }
+  },
+  "theta_L": {
+   "pooled": {
+    "mean": -0.025353264196332118,
+    "lo": -0.03583124270732286,
+    "hi": -0.014875285685341374,
+    "se": 0.0047605857145145355,
+    "excludes_zero": true
+   },
+   "blocks": {
+    "8": {
+     "mean": -7.514036671297843e-05,
+     "lo": -0.020763989671100606,
+     "hi": 0.02061370893767465,
+     "se": 0.00939981317435427,
+     "excludes_zero": false
+    },
+    "16": {
+     "mean": -0.016360562512303337,
+     "lo": -0.027282699065721745,
+     "hi": -0.00543842595888493,
+     "se": 0.004962385367906642,
+     "excludes_zero": true
+    },
+    "32": {
+     "mean": -0.04445721541220857,
+     "lo": -0.06627057623039738,
+     "hi": -0.02264385459401975,
+     "se": 0.009910725984758848,
+     "excludes_zero": true
+    }
+   }
+  }
+ },
+ "meta": {
+  "status": "post hoc description; not registered; no class, no verdict",
+  "S": 12,
+  "ns_used": [
+   50,
+   200,
+   800
+  ],
+  "ns_registered": [
+   50,
+   200,
+   800,
+   3200
+  ],
+  "weights_used": [
+   0.24999999999999994,
+   0.5,
+   0.25000000000000006
+  ],
+  "weights_registered": [
+   0.16666666666666663,
+   0.33333333333333337,
+   0.33333333333333337,
+   0.16666666666666663
+  ],
+  "interval": "95% t over 12 per-seed values",
+  "formula": "四個 n 的 AUC（凍結定義）＝(y50＋2·y200＋2·y800＋y3200)／6；不用 n＝3200 的 AUC^(3)＝(y50＋2·y200＋y800)／4（log2 軸上三點間距都是 2，梯形積分＝y50＋2·y200＋y800，除以 log2(800/50)＝4）。",
+  "read": [
+   "theta_32",
+   "theta^L_32"
+  ]
+ },
+ "inputs": [
+  {
+   "path": "main/m0_N1.jsonl",
+   "rows": 288,
+   "sha256": "9771432cbb19e0e38d0a2151270b25fde6e0b1848f4cfcfe53155f70d138915a",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N2.jsonl",
+   "rows": 288,
+   "sha256": "981695196564d4f4ccc10a557d6b574901ecbef2e867639bd334b5f7dc545916",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N4_s0.jsonl",
+   "rows": 144,
+   "sha256": "882d4724b3efa2a2092244474fc93e698ab73130b29f4e630d963bd6649a36aa",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N4_s6.jsonl",
+   "rows": 144,
+   "sha256": "d9a8eb1fe0363e2a25888af74057a0f0d2f641c68a0a6f714781d93aaf6aa193",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N8_s0.jsonl",
+   "rows": 96,
+   "sha256": "ad7c0c4d680cb209c9ca12e1de3727f3eab9f76b29cf814b45bbd91557dc0d10",
+   "kind": "main"
+  },
+  {
+   "path": "main/m0_N8_s6.jsonl",
+   "rows": 96,
+   "sha256": "da89a13ffbbaf58dd3075b144f97a2060fc8bbc4a984ff5718a83fcf4bc76ef6",
+   "kind": "main"
+  },
+  {
+   "path": "c1/c1_D16.jsonl",
+   "rows": 192,
+   "sha256": "23da37a5666e342f388c98a84cfc1113f864da42f1bf905b5b513bddb570708d",
+   "kind": "c1"
+  },
+  {
+   "path": "c1/c1_D32.jsonl",
+   "rows": 192,
+   "sha256": "004f447c856430ddd0dc57fe52fa1a87166ba622b8b7f59d699a78561a528498",
+   "kind": "c1"
+  },
+  {
+   "path": "capmatch/cm_N1_s0.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "d93839fbab717cbd8c307a87ccbf006b062ca1520712ffdd066bdb29c6690a65"
+  },
+  {
+   "path": "capmatch/cm_N1_s6.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "136bd23d100d95196cf7aeb776fd39572510c36f4e0eecb01083469dd685f97e"
+  },
+  {
+   "path": "capmatch/cm_N2_s0.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "f6e3f2ebba7e645890d19226db0d59799ff5226a286502af4ab1f74e0b25ce4d"
+  },
+  {
+   "path": "capmatch/cm_N2_s6.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "a8f473e8936d0e6eff26a9c35628c8109d2af3d96ee0408d69ed67ad66d5e9fc"
+  },
+  {
+   "path": "capmatch/cm_N4_s0.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "91c411036a1d4e18e5fa04ca9c295b7b8113e632b1713a312a965ffeb6667946"
+  },
+  {
+   "path": "capmatch/cm_N4_s6.jsonl",
+   "kind": "capmatch",
+   "rows": 72,
+   "sha256": "526a9e6dba1a8597721b80c6e5fbe3f4a950c0a8eac243a69497cc74b3e58578"
+  },
+  {
+   "path": "capmatch/cm_N8_s0.jsonl",
+   "kind": "capmatch",
+   "rows": 48,
+   "sha256": "68bfceb605da871d52671472dfade5c7e54fe264cda53853248af4faa26f87de"
+  },
+  {
+   "path": "capmatch/cm_N8_s6.jsonl",
+   "kind": "capmatch",
+   "rows": 48,
+   "sha256": "8df0de0f561df44eb8a84e4da4e08158b5b35a6a37cc7f7a055f588d4292d814"
+  },
+  {
+   "path": "capmatch/cm_c1_D16.jsonl",
+   "kind": "capmatch",
+   "rows": 96,
+   "sha256": "4ad4cc0089d1accf2d4b9d969a9386208752e89ced02ccd92c68b13d9d6c2b52"
+  },
+  {
+   "path": "capmatch/cm_c1_D32.jsonl",
+   "kind": "capmatch",
+   "rows": 96,
+   "sha256": "e45177d1b19346e49756b481bce3ab8e442d783d187ea84dcfde3b3b4f413b95"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_N1.txt",
+   "kind": "calls",
+   "rows": 2,
+   "sha256": "52801b906edbb9a80c5a2a57a0692d6065387399fc25a872cb7abf337bd8ec86"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_N2.txt",
+   "kind": "calls",
+   "rows": 2,
+   "sha256": "23d8030a3f254c94f8ea85ce963b81322fbf112504f98ad624a89f7bb444e70d"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_N4.txt",
+   "kind": "calls",
+   "rows": 2,
+   "sha256": "aea8ac43ac4ea27d972c3870d8d9a29a8ca8e746ab197125dc051ef3652c80bd"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_N8.txt",
+   "kind": "calls",
+   "rows": 2,
+   "sha256": "60960ca2a56b1c3252def6b3fe6dad40c0f32f6f7877f8101748056643e35679"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_c1_D16.txt",
+   "kind": "calls",
+   "rows": 1,
+   "sha256": "4e8008c10270fb3f1f9fbfa196e00be66fe92331637a64b9f8f25c34646f0e61"
+  },
+  {
+   "path": "docs/narm/calls/capmatch_c1_D32.txt",
+   "kind": "calls",
+   "rows": 1,
+   "sha256": "9756a3bc5a4fa3755563c7716a86d7e936450dd9d0190a4edef6f7875c2003c6"
+  },
+  {
+   "path": "narm_summary.json",
+   "kind": "registered",
+   "rows": 3205,
+   "sha256": "64133ec6bb4e1d21a57eb320df82e040abe29fdde2804b838e600e60ac29823b"
+  },
+  {
+   "path": "capmatch_describe/capmatch_describe.json",
+   "kind": "registered",
+   "rows": 1203,
+   "sha256": "37eac7462c5070fd43fba6f254013800d6647ba1e5daaea4424defad280dc611"
+  }
+ ],
+ "provenance": {
+  "git_sha": "cf05dbf1e9357676ed749fc8f2f257f5987e54b7",
+  "git_dirty": false,
+  "argv": [
+   "scripts/narm_posthoc2_describe.py"
+  ],
+  "torch_version": "2.14.1+cpu"
+ }
+}

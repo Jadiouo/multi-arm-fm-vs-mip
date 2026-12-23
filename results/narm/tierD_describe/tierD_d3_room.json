@@ -1,0 +1,73 @@
+{
+ "values": {
+  "C1_N2": {
+   "first": 0.5022916666666667,
+   "second": 0.6822916666666667,
+   "rise": 0.18000000000000005,
+   "room": 0.49770833333333336,
+   "room_min_seed": 0.48750000000000004,
+   "room_max_seed": 0.5116666666666667,
+   "rise_over_room_of_means": 0.3616575973210549
+  },
+  "C1_N4": {
+   "first": 0.6554166666666666,
+   "second": 0.7941666666666667,
+   "rise": 0.13874999999999998,
+   "room": 0.34458333333333335,
+   "room_min_seed": 0.3041666666666667,
+   "room_max_seed": 0.38416666666666666,
+   "rise_over_room_of_means": 0.40266021765417165
+  },
+  "C1_N8": {
+   "first": 0.7839583333333333,
+   "second": 0.8841666666666667,
+   "rise": 0.10020833333333332,
+   "room": 0.21604166666666666,
+   "room_min_seed": 0.20499999999999996,
+   "room_max_seed": 0.22499999999999998,
+   "rise_over_room_of_means": 0.463837994214079
+  },
+  "C0_N2": {
+   "first": 0.15437499999999998,
+   "second": 0.26166666666666666,
+   "rise": 0.10729166666666667,
+   "room": 0.8456250000000001,
+   "room_min_seed": 0.8316666666666667,
+   "room_max_seed": 0.87,
+   "rise_over_room_of_means": 0.12687854151268785
+  },
+  "C0_N4": {
+   "first": 0.03333333333333333,
+   "second": 0.06375,
+   "rise": 0.030416666666666668,
+   "room": 0.9666666666666667,
+   "room_min_seed": 0.9525,
+   "room_max_seed": 0.9825,
+   "rise_over_room_of_means": 0.03146551724137931
+  },
+  "C0_N8": {
+   "first": 0.0,
+   "second": 0.001875,
+   "rise": 0.001875,
+   "room": 1.0,
+   "room_min_seed": 1.0,
+   "room_max_seed": 1.0,
+   "rise_over_room_of_means": 0.001875
+  },
+  "H3b_max_possible_d8_minus_d2_by_seed": [
+   0.056666666666666615,
+   0.020000000000000018,
+   0.03583333333333333,
+   0.031666666666666676
+  ]
+ },
+ "provenance": {
+  "git_sha": "b0eaefb2001272cda047d9c7be49aef039283d71",
+  "git_dirty": false,
+  "argv": [
+   "scripts/narm_tierD_d3_room.py"
+  ],
+  "input": "results/narm/tierD/d3.jsonl",
+  "input_sha256": "ebaffb4c25640648390d6cab5aa62d2d2a7605ee64eb3c31874cf52ca36750df"
+ }
+}

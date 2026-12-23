@@ -1,0 +1,25 @@
+02:03:05 [0s] preflight ok: tag narm-prerun -> 0b36c6537
+02:03:05 [0s] preflight ok: runner /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py
+02:03:05 [0s] preflight ok: runner tree HEAD == tag commit
+02:03:05 [0s] preflight ok: runner tree clean (git status --short -- dpm scripts tests data pyproject.toml)
+02:03:05 [0s] preflight ok: python /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python
+02:03:06 [1s] preflight ok: torch_version 2.14.1+cu130
+02:03:07 [2s] preflight ok: call list parses (2 calls)
+02:03:07 [2s] preflight ok: --out / --git-tag pairing
+02:03:07 [2s] job calls=/home/lex/Documents/diffusion-policy-multimodal/docs/narm/calls/p1.txt est=3600s/call dry=1 sha=0b36c6537 logdir=/home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs
+02:03:07 [2s] DRY: [2] p1_c0 expected_rows=84 have=0 watchdog=10800s
+02:03:07 [2s] DRY:   /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py --tag p1_c0 --out results/narm/p1 --coupling C0 --configs 1x8,2x4,4x4,8x2,1x32,2x16,8x4 --methods FlowMatching,MIP --method_cfg FlowMatching:act_norm=zscore,width=512 --method_cfg MIP:act_norm=minmax,width=256 --n_demos 200,800 --train_base 150000 --eval_base 150500 --seeds 3 --seed_start 0 --steps 24000 --lr 1e-3 --eval_eps 300 --T 60 --bar_half 0.16 --rho_train 0.017 --rho_eval 0.017 --extra_eval rho=0,rho=0.034,steps=1,steps=50 --extra_eval_eps 100 --mmd --device cuda --workers 2 > /dev/null 2> /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs/p1_c0.err   (then: row check)
+02:03:07 [2s] DRY: [3] p1_c1 expected_rows=12 have=0 watchdog=10800s
+02:03:07 [2s] DRY:   /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py --tag p1_c1 --out results/narm/p1 --coupling C1 --configs 4x4 --methods FlowMatching,MIP --method_cfg FlowMatching:act_norm=zscore,width=512 --method_cfg MIP:act_norm=minmax,width=256 --n_demos 200,800 --train_base 150000 --eval_base 150500 --seeds 3 --seed_start 0 --steps 24000 --lr 1e-3 --eval_eps 300 --T 60 --bar_half 0.16 --rho_train 0.017 --rho_eval 0.017 --extra_eval rho=0,rho=0.034,steps=1,steps=50 --extra_eval_eps 100 --mmd --device cuda --workers 2 > /dev/null 2> /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs/p1_c1.err   (then: row check)
+02:03:07 [2s] DRY RUN done: nothing was run
+02:30:06 [0s] preflight ok: tag narm-prerun -> 0b36c6537
+02:30:06 [0s] preflight ok: runner /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py
+02:30:06 [0s] preflight ok: runner tree HEAD == tag commit
+02:30:06 [0s] preflight ok: runner tree clean (git status --short -- dpm scripts tests data pyproject.toml)
+02:30:06 [0s] preflight ok: python /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python
+02:30:06 [0s] preflight ok: torch_version 2.14.1+cu130
+02:30:07 [1s] preflight ok: call list parses (2 calls)
+02:30:07 [1s] preflight ok: --out / --git-tag pairing
+02:30:07 [1s] job calls=/home/lex/Documents/diffusion-policy-multimodal/docs/narm/calls/p1.txt est=3600s/call dry=0 sha=0b36c6537 logdir=/home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs
+02:30:07 [1s] start p1_c0 [2] want=84 have=0 watchdog=10800s
+02:48:31 [1105s] TERM/INT: runner process group stopped; re-submit the same job to resume

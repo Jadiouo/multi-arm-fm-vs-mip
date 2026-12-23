@@ -1,0 +1,81 @@
+{
+ "cells": {
+  "(8,2) n=50": {
+   "fm_c0": 0.5006597222222222,
+   "fm_c1": 0.9003125000000001,
+   "mip_c0": 0.40673611111111113,
+   "mip_c1": 0.7535416666666667,
+   "seeds_mip_above_fm_c1": 0,
+   "seeds_fm_c1_below_c0": 0
+  },
+  "(8,2) n=200": {
+   "fm_c0": 0.9146180555555556,
+   "fm_c1": 0.9952430555555556,
+   "mip_c0": 0.7145833333333332,
+   "mip_c1": 0.9133680555555558,
+   "seeds_mip_above_fm_c1": 0,
+   "seeds_fm_c1_below_c0": 0
+  },
+  "(8,2) n=800": {
+   "fm_c0": 0.985451388888889,
+   "fm_c1": 0.99375,
+   "mip_c0": 0.7847569444444443,
+   "mip_c1": 0.977951388888889,
+   "seeds_mip_above_fm_c1": 0,
+   "seeds_fm_c1_below_c0": 0
+  },
+  "(8,2) n=3200": {
+   "fm_c0": 0.9824999999999999,
+   "fm_c1": 0.9921875,
+   "mip_c0": 0.7203472222222222,
+   "mip_c1": 0.9496180555555555,
+   "seeds_mip_above_fm_c1": 0,
+   "seeds_fm_c1_below_c0": 0
+  },
+  "(8,4) n=50": {
+   "fm_c0": 0.43006944444444445,
+   "fm_c1": 0.8462500000000001,
+   "mip_c0": 0.3629513888888889,
+   "mip_c1": 0.7295138888888889,
+   "seeds_mip_above_fm_c1": 0,
+   "seeds_fm_c1_below_c0": 0
+  },
+  "(8,4) n=200": {
+   "fm_c0": 0.8461111111111111,
+   "fm_c1": 0.9181250000000002,
+   "mip_c0": 0.6747222222222223,
+   "mip_c1": 0.8845138888888889,
+   "seeds_mip_above_fm_c1": 0,
+   "seeds_fm_c1_below_c0": 0
+  },
+  "(8,4) n=800": {
+   "fm_c0": 0.9146180555555555,
+   "fm_c1": 0.8792013888888889,
+   "mip_c0": 0.7326041666666666,
+   "mip_c1": 0.9846527777777777,
+   "seeds_mip_above_fm_c1": 12,
+   "seeds_fm_c1_below_c0": 12
+  },
+  "(8,4) n=3200": {
+   "fm_c0": 0.9089583333333332,
+   "fm_c1": 0.8647569444444444,
+   "mip_c0": 0.6802430555555555,
+   "mip_c1": 0.9858680555555556,
+   "seeds_mip_above_fm_c1": 12,
+   "seeds_fm_c1_below_c0": 12
+  }
+ },
+ "provenance": {
+  "git_sha": "d1cd2b9791b02f82b078497c3c7b550ff17a1af9",
+  "git_dirty": false,
+  "argv": [
+   "scripts/narm_tierC_e2_counts.py"
+  ],
+  "inputs": {
+   "results/narm/main/m0_N8_s0.jsonl": "ad7c0c4d680cb209c9ca12e1de3727f3eab9f76b29cf814b45bbd91557dc0d10",
+   "results/narm/main/m0_N8_s6.jsonl": "da89a13ffbbaf58dd3075b144f97a2060fc8bbc4a984ff5718a83fcf4bc76ef6",
+   "results/narm/tierC/e2_s0.jsonl": "29f70c91efc6c209493569a64fdf4d8b8bcf2878f1be1bdf76d00c799e2cc4e1",
+   "results/narm/tierC/e2_s6.jsonl": "b533a181f67c3a4e74ce2517e62ff6047a6f742fa842d44c3ff25cb3609e1eaf"
+  }
+ }
+}

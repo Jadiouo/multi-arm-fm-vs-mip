@@ -1,0 +1,26 @@
+16:05:10 [0s] preflight ok: tag narm-frozen -> 5b1642dbb
+16:05:10 [0s] preflight ok: runner /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py
+16:05:10 [0s] preflight ok: runner tree HEAD == tag commit
+16:05:10 [0s] preflight ok: runner tree clean (git status --short -- dpm scripts tests data pyproject.toml)
+16:05:10 [0s] preflight ok: python /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python
+16:05:11 [1s] preflight ok: torch_version 2.14.1+cu130
+16:05:12 [2s] preflight ok: call list parses (1 calls)
+16:05:12 [2s] preflight ok: --out / --git-tag pairing
+16:05:12 [2s] job calls=/home/lex/Documents/diffusion-policy-multimodal/docs/narm/calls/c1_D32.txt est=9000s/call dry=1 sha=5b1642dbb logdir=/home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs
+16:05:12 [2s] DRY: [2] c1_D32 expected_rows=192 have=0 watchdog=27000s
+16:05:12 [2s] DRY:   /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py --tag c1_D32 --out results/narm/c1 --coupling C1 --configs 2x16,4x8 --methods FlowMatching,MIP --method_cfg FlowMatching:act_norm=zscore,width=1024,steps=48000 --method_cfg MIP:act_norm=minmax,width=512,steps=24000 --n_demos 50,200,800,3200 --train_base 170000 --eval_base 170500 --seeds 12 --seed_start 0 --lr 1e-3 --eval_eps 300 --T 60 --bar_half 0.16 --rho_train 0.017 --rho_eval 0.017 --extra_eval rho=0,rho=0.034,steps=1,steps=50 --extra_eval_eps 100 --mmd --device cuda --workers 2 > /dev/null 2> /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs/c1_D32.err   (then: row check)
+16:05:12 [2s] DRY RUN done: nothing was run
+08:03:38 [0s] preflight ok: tag narm-frozen -> 5b1642dbb
+08:03:38 [0s] preflight ok: runner /home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/scripts/run_s2.py
+08:03:38 [0s] preflight ok: runner tree HEAD == tag commit
+08:03:38 [0s] preflight ok: runner tree clean (git status --short -- dpm scripts tests data pyproject.toml)
+08:03:39 [1s] preflight ok: python /home/lex/Documents/diffusion-policy-multimodal/.venv-gpu/bin/python
+08:03:40 [2s] preflight ok: torch_version 2.14.1+cu130
+08:03:40 [2s] preflight ok: call list parses (1 calls)
+08:03:40 [2s] preflight ok: --out / --git-tag pairing
+08:03:40 [2s] job calls=/home/lex/Documents/diffusion-policy-multimodal/docs/narm/calls/c1_D32.txt est=9000s/call dry=0 sha=5b1642dbb logdir=/home/lex/Documents/diffusion-policy-multimodal/.claude/worktrees/narm-run/.scratch/narm_logs
+08:03:41 [3s] start c1_D32 [2] want=192 have=0 watchdog=27000s
+10:44:12 [9634s] runner c1_D32 rc=0 secs=9632 rows=192/192 gpu_mem_peak=3155MiB (whole GPU incl. display) max_rss_kB=4705820 (largest single process; /usr/bin/time -v)
+10:44:13 [9635s] check ok c1_D32: rows=192/192, fields ok (rho_train/rho_eval, bar_half, T, eval_eps, coupling, method cfg, seed map, git_dirty=False, git_sha, torch_version, argv, no duplicates)
+10:44:13 [9635s] gpu memory.used peak over the job: 3155 MiB (whole GPU incl. display / other processes)
+10:44:13 [9635s] JOB FINISHED (wall 9635s, 1 calls listed, 1 run now). No result was printed.

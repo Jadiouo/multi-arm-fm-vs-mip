@@ -1,0 +1,22 @@
+# results/s1/pilot_r0.jsonl: 96 cells, seeds/cell = [3]
+
+## n_links=3   s-bar (norm success) per demo count; AUC; probe middle (seed mean) | never
+method            10     25    100    400    AUC | mid  10 mid  25 mid 100 mid 400
+BC-MLP         0.927  0.987  0.337  0.060  0.561 |   0.000   0.000   1.000   1.000  never=0.00,0.33,0.00,0.00
+Diffusion      0.980  0.977  0.980  0.973  0.978 |   0.031   0.042   0.042   0.047  never=0.04,0.05,0.05,0.05
+FlowMatching   0.967  0.957  0.950  0.933  0.951 |   0.013   0.047   0.041   0.047  never=0.05,0.06,0.07,0.07
+MIP            0.983  0.933  0.107  0.003  0.454 |   0.333   0.333   1.000   1.000  never=0.00,0.00,0.00,0.00
+
+## n_links=8   s-bar (norm success) per demo count; AUC; probe middle (seed mean) | never
+method            10     25    100    400    AUC | mid  10 mid  25 mid 100 mid 400
+BC-MLP         0.990  0.977  0.117  0.027  0.477 |   0.333   0.333   1.000   1.000  never=0.00,0.00,0.00,0.00
+Diffusion      0.787  0.800  0.683  0.773  0.749 |   0.117   0.092   0.122   0.073  never=0.07,0.10,0.12,0.11
+FlowMatching   0.747  0.787  0.797  0.763  0.781 |   0.104   0.096   0.105   0.067  never=0.11,0.10,0.11,0.14
+MIP            0.863  0.857  0.043  0.000  0.391 |   0.333   0.333   1.000   1.000  never=0.00,0.00,0.00,0.00
+
+K1 (min over methods of s-bar at n_demos=10, need <0.9 for every n_links): {3: np.float64(0.9266666666666667), 8: np.float64(0.7466666666666667)} -> False
+K2 (max over methods at n_demos=400, need >=0.5): {3: np.float64(0.9733333333333333), 8: np.float64(0.7733333333333334)} -> True
+pooled min-over-methods s-bar: {10: np.float64(0.8566666666666667), 25: np.float64(0.8716666666666667), 100: np.float64(0.07500000000000001), 400: np.float64(0.0016666666666666668)}; m* = None
+grid by 10.5: [10, 50, 200, 800, 3200]
+cell secs: mean 345, train 343, eval 1, probe 1, demo/group 2
+final loss mean by method: {'BC-MLP': 0.0008, 'Diffusion': 0.0377, 'FlowMatching': 0.0619, 'MIP': 0.0051}

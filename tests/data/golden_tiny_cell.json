@@ -1,0 +1,62 @@
+{
+ "BC-MLP": {
+  "success": 0.0,
+  "collision": 1.0,
+  "timeout": 0.0,
+  "probe_y": [
+   0.0409,
+   0.0409,
+   0.0409,
+   0.0409,
+   0.0409,
+   0.0409,
+   0.0409,
+   0.0409
+  ],
+  "final_loss": 0.2873211205005646,
+  "loss_curve": [
+   0.50544,
+   0.28732
+  ],
+  "expert_success": 1.0,
+  "demo_success": 1.0,
+  "probe_top": 0.0,
+  "probe_mid": 1.0,
+  "probe_bottom": 0.0,
+  "probe_never": 0.0,
+  "probe_mid_ci": [
+   1.0,
+   1.0
+  ]
+ },
+ "FlowMatching": {
+  "success": 0.0,
+  "collision": 1.0,
+  "timeout": 0.0,
+  "probe_y": [
+   0.1064,
+   -0.0064,
+   null,
+   0.0563,
+   null,
+   null,
+   -0.0215,
+   null
+  ],
+  "final_loss": 1.2563666105270386,
+  "loss_curve": [
+   1.49293,
+   1.25637
+  ],
+  "expert_success": 1.0,
+  "demo_success": 1.0,
+  "probe_top": 0.125,
+  "probe_mid": 0.375,
+  "probe_bottom": 0.0,
+  "probe_never": 0.5,
+  "probe_mid_ci": [
+   0.125,
+   0.75
+  ]
+ }
+}
