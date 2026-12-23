@@ -22,6 +22,14 @@ The practical point: a policy comparison on multi-robot data can change with how
 - **Same-side demonstrations.** All arms follow arm 1's side. Each single arm still goes above and below equally often, regardless of its goal.
 - **Methods.** FM is flow matching with 20 integration steps. MIP (Minimal Iterative Policy, Pan et al.) is a regression policy that runs its network twice.
 
+![Four arms following expert demonstrations: with independent sides two pass above the bar and two below; with same side all four pass above.](docs/assets/narm_demos.gif)
+
+*Expert demonstrations for 4 arms with 4 links each. Each arm steers its tip around its own bar to its own goal; the two demonstration sets share goals and start poses and differ only in the sides taken.*
+
+![A 4-link planar arm at its start pose, with two expert paths going above and below a bar to the goal.](docs/assets/narm_scene.png)
+
+*One arm in detail. Only the arm tip must avoid the bar; the links may cross it. Drawn by `scripts/narm_fig_scene.py` from expert demonstrations only (no trained policy).*
+
 ## Key findings
 
 ### 1. Cross-arm agreement changes the policy comparison
